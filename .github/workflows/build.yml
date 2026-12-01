@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13', cache: pip }
-      - name: Install (headless OpenCV: the app never opens OpenCV windows; smaller app)
+      - name: Install (headless OpenCV, smaller app; the app opens no OpenCV windows)
         shell: bash
         run: |
           python -m pip install -r requirements.txt -r packaging/requirements-build.txt
