@@ -50,6 +50,7 @@ def test_compose_rejects_unknown_blend_mode(rng):
         compose(a, a, np.eye(3), mode='pyramidd')
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='chmod cannot make a folder read-only on Windows')
 def test_save_raises_when_the_file_cannot_be_written(tmp_path, rng):
     ro = tmp_path / 'ro'
     ro.mkdir()
@@ -74,6 +75,7 @@ def test_load_treats_non_positive_width_as_no_resize(width, tmp_path, rng):
     assert load(tmp_path / 'a.png', width=width).shape == (20, 30, 3)
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='chmod cannot make a folder read-only on Windows')
 def test_cli_exits_cleanly_when_output_cannot_be_written(tmp_path):
     base = Path(__file__).resolve().parent.parent / 'data' / 'synth' / 'lab7'
     ro = tmp_path / 'ro'

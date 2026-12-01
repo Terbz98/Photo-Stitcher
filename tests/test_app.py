@@ -536,6 +536,7 @@ def test_s3_port_in_use_is_one_line_exit_1(capsys):
     assert err == 'FAILED: port %d is in use (is Seamline already running? try --port %d)\n' % (port, port + 1)
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='Windows has no SIGTERM: terminate() is TerminateProcess')
 def test_s3_sigterm_cleans_up_like_ctrl_c(tmp_path):
     env = dict(os.environ, TMPDIR=str(tmp_path), PYTHONUNBUFFERED='1')
     p = subprocess.Popen([sys.executable, app.__file__, '--port', '0', '--no-browser'], env=env, text=True,

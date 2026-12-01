@@ -7,7 +7,6 @@ import argparse
 import errno
 import http.server
 import json
-import math
 import os
 import re
 import secrets
@@ -26,6 +25,8 @@ import cv2
 import numpy as np
 
 import stitch
+from photos import (HEIC_BRANDS, HEIC_EXTS, ID_RE, MAX_PHOTOS, MIN_PHOTOS, PHOTO_EXTS,  # noqa: F401 (re-exported)
+                    check_photo, failure_message, parse_job)
 
 CODE = Path(__file__).resolve().parent
 GUI_DIR = CODE / 'gui'
@@ -33,20 +34,15 @@ MAX_JSON_BYTES = 1 << 20
 DEFAULT_PORT = 8765
 JOB_TIMEOUT_S = 300
 KILL_GRACE_S = 2                        # terminate, then kill after this long
-MIN_PHOTOS, MAX_PHOTOS = 2, 30
-ID_RE = re.compile('[0-9a-f]{32}')
 CHROME_MAC = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 HOST_RE = re.compile(r'(localhost|127\.0\.0\.1)(:\d{1,5})?', re.IGNORECASE)
 ORIGIN_RE = re.compile(r'http://' + HOST_RE.pattern, re.IGNORECASE)
 REQUEST_TIMEOUT_S = 60                  # a client that stalls this long is dropped
 MAX_UPLOAD_BYTES = 64 * 1024 * 1024
-PHOTO_EXTS = ('.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff', '.webp')
-HEIC_EXTS = ('.heic', '.heif')
 MAX_SHARED_FILES = 2000                 # files listed from one folder picked in the desktop app
-HEIC_BRANDS = (b'heic', b'heix', b'hevc', b'heim', b'heis', b'mif1', b'msf1')   # ISO-BMFF brands of HEIC/HEIF
 CONTENT_TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
                  '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
-                 '.ico': 'image/x-icon'}
+                 '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json'}
 
 
 def open_browser(url):
@@ -65,35 +61,6 @@ def stitch_cmd(paths, out, blend, fov):
     if fov is not None:
         cmd += ['--fov', str(fov)]
     return cmd
-
-
-def parse_job(req, photos):
-    """Validated (ids, blend, fov) of a POST /api/jobs body; ValueError with the reason if bad."""
-    if not isinstance(req, dict):
-        raise ValueError('body must be a JSON object')
-    ids, blend, fov = req.get('photos'), req.get('blend'), req.get('fov')
-    if not isinstance(ids, list) or not MIN_PHOTOS <= len(ids) <= MAX_PHOTOS:
-        raise ValueError('photos must be a list of %d to %d ids' % (MIN_PHOTOS, MAX_PHOTOS))
-    if not all(isinstance(i, str) and ID_RE.fullmatch(i) and i in photos for i in ids):
-        raise ValueError('unknown photo id')
-    if len(set(ids)) != len(ids):
-        raise ValueError('duplicate photo id')
-    if blend not in stitch.BLEND_MODES:
-        raise ValueError('blend must be one of %s' % ', '.join(stitch.BLEND_MODES))
-    if fov is not None and not (isinstance(fov, (int, float)) and not isinstance(fov, bool)
-                                and math.isfinite(fov) and 0 < fov < 180):
-        raise ValueError('fov must be null or a number of degrees, 0 < fov < 180')
-    return ids, blend, fov
-
-
-def failure_message(stderr, code, names):
-    """The `FAILED: ...` line of stitch.py (else its last line), with stored paths replaced by upload names."""
-    lines = [l.strip() for l in stderr.splitlines() if l.strip()]
-    failed = [l for l in lines if l.startswith('FAILED: ')]
-    msg = failed[-1][len('FAILED: '):] if failed else lines[-1] if lines else 'stitch failed (exit %d)' % code
-    for path, name in names:
-        msg = msg.replace(str(path), name)
-    return msg
 
 
 class Job:
@@ -272,22 +239,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         data = self.read_body(MAX_UPLOAD_BYTES)
         if data is None:
             return
+        try:
+            w, h = check_photo(name, data)
+        except ValueError as e:
+            return self.error(400, str(e))
         ext = Path(name).suffix.lower()
-        if not data:
-            return self.error(400, '%s: empty upload' % name)
-        if ext in HEIC_EXTS or (data[4:8] == b'ftyp' and data[8:12] in HEIC_BRANDS):
-            return self.error(400, '%s: HEIC is not supported. Export the photo as JPEG, or on iPhone set '
-                                   'Settings > Camera > Formats > Most Compatible.' % name)
-        if ext not in PHOTO_EXTS:
-            return self.error(400, '%s: unsupported type. Accepted: %s' % (name, ' '.join(PHOTO_EXTS)))
-        try:                                # uint8 decode (EXIF-rotated, as stitch.load): 3 bytes/px, freed at once
-            img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
-        except cv2.error:
-            img = None
-        if img is None:
-            return self.error(400, '%s: not a readable image' % name)
-        h, w = img.shape[:2]
-        del img
         pid = secrets.token_hex(16)
         path = self.server.work_dir / 'photos' / (pid + ext)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -387,7 +343,7 @@ def main(argv=None):
     try:
         server = make_server(args.port)
     except OSError as e:
-        if e.errno != errno.EADDRINUSE:
+        if e.errno not in (errno.EADDRINUSE, errno.EACCES):     # Windows reports a taken port as EACCES
             raise
         print('FAILED: port %d is in use (is Seamline already running? try --port %d)'
               % (args.port, args.port + 1), file=sys.stderr)
