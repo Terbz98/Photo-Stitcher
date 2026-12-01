@@ -116,7 +116,8 @@ def test_components_use_tokens_not_raw_colours():
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='node not installed')
 def test_js_logic():
-    r = subprocess.run(['node', '--test', str(Path(__file__).parent / 'gui' / 'logic.test.mjs')],
+    js = Path(__file__).parent / 'gui'
+    r = subprocess.run(['node', '--test', str(js / 'logic.test.mjs'), str(js / 'webapi.test.mjs')],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
 

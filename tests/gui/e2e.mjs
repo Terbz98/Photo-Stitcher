@@ -173,6 +173,21 @@ async function main() {
   check('camera stopped on leaving', (await ev(`!document.querySelector('#video').srcObject`)) === true);
   check('the shot is in the tray', /camera_01\.jpg/.test(await names()), await names());
 
+  // 7. desktop "Choose a folder" (pywebview bridge faked): a big folder reads only the photos that fit
+  await reset();
+  await ev(`(() => { window.pywebview = { api: { pick_folder: async () => [
+    ...Array.from({ length: 40 }, (_, k) => ({ name: 'IMG_' + (k + 1) + '.jpg', size: 1, modified: k, url: '/gui/icon-192.png?' + k })),
+    { name: 'notes.txt', size: 1, modified: 0, url: null }] } }; return true; })()`);
+  await ev(`document.querySelector('#btn-folder').click(); true`);
+  check('a big folder adds the first 30 photos', await until(`document.querySelectorAll('#strip .thumb').length === 30`, 10000),
+    String(await ev(`document.querySelectorAll('#strip .thumb').length`)));
+  check('a big folder reads only those 30', (await ev(`__calls.filter(c => c.startsWith('GET /gui/icon-192.png')).length`)) === 30,
+    String(await ev(`__calls.filter(c => c.startsWith('GET /gui/icon-192.png')).length`)));
+  check('the rest are named in a message', /At most 30 photos at once: 10 photos not added/.test(
+    await ev(`document.querySelector('#toast').textContent`)), await ev(`document.querySelector('#toast').textContent`));
+  check('folder photos in natural order', (await names()).startsWith('IMG_1.jpg,IMG_2.jpg,IMG_3.jpg'), await names());
+  check('folder photos load', await until(`document.querySelectorAll('#strip .thumb[data-state="ready"]').length === 30`, 30000));
+
   check('no page errors', pageErrors.length === 0, pageErrors.join(' | '));
 }
 

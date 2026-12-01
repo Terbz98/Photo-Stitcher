@@ -38,8 +38,10 @@ def site_server(tmp_path):
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
+    class Backlog(http.server.ThreadingHTTPServer):
+        request_queue_size = 128            # the worker fetches its modules at once; the default 5 drops some
     handler = functools.partial(Quiet, directory=str(site))
-    return http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    return Backlog(('127.0.0.1', 0), handler)
 
 
 @pytest.mark.parametrize('version', ['server', 'web'])

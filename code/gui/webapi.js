@@ -39,7 +39,17 @@ function boot() {
     if (data.error) w.rej(new Error(data.error));
     else w.res(data);
   };
-  worker.onerror = (e) => { e.preventDefault(); stopWorker(e.message || 'the stitcher stopped'); setStatus('failed'); };
+  worker.onerror = (e) => {
+    e.preventDefault();
+    const why = e.message || 'unknown error';
+    if (web.status === 'ready') {         // crashed while working (e.g. out of memory): not a download problem
+      stopWorker(`the stitcher stopped (${why}) -- try fewer or smaller photos`);
+      setStatus('idle');
+    } else {
+      stopWorker(why);
+      setStatus('failed');
+    }
+  };
 }
 
 function failAll(why) {
@@ -50,6 +60,7 @@ function failAll(why) {
 function stopWorker(why) {             // cancel / timeout: the only way to stop Python mid-stitch
   worker?.terminate();
   worker = null;
+  loaded = new Set();                   // the next worker holds no photos
   failAll(why);
 }
 
@@ -130,6 +141,7 @@ async function postJob(opts) {
     try {
       for (const pid of req.ids) {
         if (!loaded.has(pid)) await sendPhoto(pid, photos.get(pid).name, photos.get(pid).blob);
+        if (job.state !== 'running') return;          // cancelled or timed out meanwhile: start nothing new
       }
       const r = await call({ op: 'stitch', job: { id, photos: req.ids, blend: req.blend, fov: req.fov } });
       if (r.result.state === 'done') {

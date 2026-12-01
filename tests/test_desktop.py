@@ -182,3 +182,79 @@ def test_real_window_quit_from_the_menu_removes_the_temp_dir():
     line = [l for l in r.stdout.splitlines() if l.startswith('WORKDIR ')]
     assert line, r.stdout + r.stderr
     assert not Path(line[0][len('WORKDIR '):]).exists()
+
+
+# --- review 2026-12-01 ----------------------------------------------------------------------------
+
+def test_save_renamed_target_never_overwrites_silently(srv, done_job, tmp_path):
+    """The dialog confirmed 'holiday', not 'holiday.jpg': an existing holiday.jpg is left alone."""
+    (tmp_path / 'holiday.jpg').write_bytes(b'keep me')
+    r = FakeBridge(srv, str(tmp_path / 'holiday')).save_pano(done_job, 'x.jpg')
+    assert 'already exists' in r['error']
+    assert (tmp_path / 'holiday.jpg').read_bytes() == b'keep me'
+
+
+def test_save_confirmed_jpg_name_may_replace(srv, done_job, tmp_path):
+    """The Save panel itself asked about replacing a name the user typed with .jpg."""
+    (tmp_path / 'p.JPG').write_bytes(b'old')
+    assert FakeBridge(srv, str(tmp_path / 'p.JPG')).save_pano(done_job, 'x.jpg')['name'] == 'p.JPG'
+    assert (tmp_path / 'p.JPG').read_bytes()[:3] == b'\xff\xd8\xff'
+
+
+def test_pick_folder_skips_symlinks_out_of_the_folder(srv, folder, tmp_path):
+    outside = tmp_path / 'outside.jpg'
+    outside.write_bytes(b'private')
+    try:
+        (folder / 'evil.jpg').symlink_to(outside)
+    except OSError:
+        pytest.skip('cannot create symlinks here')
+    files = FakeBridge(srv, str(folder)).pick_folder()
+    assert 'evil.jpg' not in [f['name'] for f in files]
+    assert outside not in srv.shared.values()
+
+
+def test_a_new_pick_revokes_the_old_urls(srv, folder):
+    old = [f['url'] for f in FakeBridge(srv, str(folder)).pick_folder() if f['url']]
+    FakeBridge(srv, str(folder)).pick_folder()
+    assert all(req(srv, 'GET', u)[0] == 404 for u in old)
+
+
+def test_no_job_starts_after_the_server_closed(srv, chain_jpgs):
+    """A POST /api/jobs still in a handler thread when the window closes must not leave a stitch running."""
+    ids = upload_all(srv, chain_jpgs[:2])
+    srv.server_close()
+    assert srv.start_job(ids, 'feather', None) is None
+    assert srv.current is None
+
+
+def test_self_test_fails_when_the_page_is_missing(tmp_path, monkeypatch):
+    """A bundle without its gui/ folder must not pass the release self-test."""
+    make = app.make_server
+    monkeypatch.setattr(app, 'make_server', lambda port=0: make(port, gui_dir=tmp_path))
+    assert desktop.self_test([str(SEA / 'a.jpg'), str(SEA / 'b.jpg')]) == 1
+
+
+def test_a_burst_of_requests_is_served(srv):
+    """The page reads up to 30 folder photos at once and the web worker fetches 11 modules at once: a listen
+    backlog of 5 (the socketserver default) drops connections on macOS."""
+    import socket
+    import threading
+    port = srv.server_address[1]
+    results = []
+    gate = threading.Barrier(60)
+
+    def get():
+        gate.wait()
+        try:
+            with socket.create_connection(('127.0.0.1', port), timeout=10) as s:
+                s.sendall(b'GET / HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nConnection: close\r\n\r\n' % port)
+                results.append(s.recv(12))
+        except OSError as e:
+            results.append(repr(e).encode())
+
+    ts = [threading.Thread(target=get) for _ in range(60)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert all(r.startswith(b'HTTP/1.1 200') for r in results), [r for r in results if not r.startswith(b'HTTP/1.1 200')][:3]

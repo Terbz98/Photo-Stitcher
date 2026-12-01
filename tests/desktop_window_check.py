@@ -50,6 +50,13 @@ def steps(w):
                                          "document.querySelector('#toast').textContent")
     except Exception as e:
         result['error'] = str(e)
+        try:                            # what the page showed when it stopped (CI has no screen to look at)
+            result['page'] = w.evaluate_js(
+                "JSON.stringify({screen: document.querySelector('.screen[data-active]')?.id,"
+                " thumbs: [...document.querySelectorAll('#strip .thumb')].map(t => t.dataset.state),"
+                " toast: document.querySelector('#toast').hidden ? '' : document.querySelector('#toast').textContent})")
+        except Exception as e2:
+            result['page'] = 'unavailable: %s' % e2
     finally:
         w.destroy()
 

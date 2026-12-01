@@ -76,9 +76,12 @@ class Job:
 
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 128                # listen backlog; the default 5 resets bursts (a folder of photos)
 
     def __init__(self, port, gui_dir, work_dir):
         self.current, self.own_work_dir = None, False    # server_close() runs even if the bind below fails
+        self.job_lock = threading.Lock()    # one job start (cancel + launch) at a time
+        self.closed = False                 # set by server_close: no new stitch after that
         super().__init__(('127.0.0.1', port), Handler)
         self.gui_dir = Path(gui_dir)
         self.own_work_dir = work_dir is None
@@ -88,10 +91,12 @@ class Server(http.server.ThreadingHTTPServer):
         self.shared = {}                    # token -> path of a file in a folder picked in the desktop app
         self.jobs = {}                      # id -> Job
         self.current = None                 # the job that may still be running
-        self.job_lock = threading.Lock()    # one job start (cancel + launch) at a time
 
     def start_job(self, ids, blend, fov):
+        """The new job's id, or None once the server is closing."""
         with self.job_lock:
+            if self.closed:
+                return None
             if self.current:
                 self.cancel(self.current)
             jid = secrets.token_hex(16)
@@ -144,14 +149,19 @@ class Server(http.server.ThreadingHTTPServer):
 
     def share_folder(self, folder):
         """Every visible file under folder (at most MAX_SHARED_FILES): {name, size, modified (ms), url}; url is
-        None unless the extension is a photo type. Only these files can then be read, by their url."""
+        None unless the extension is a photo type. Only these files, from the latest pick, can then be read, by their
+        url; symbolic links are left out (they can point outside the folder)."""
         out = []
+        with self.lock:
+            self.shared = {}                # only the latest pick can be read
         for root, dirs, files in os.walk(folder):
             dirs[:] = sorted(d for d in dirs if not d.startswith('.'))
             for f in sorted(files):
                 if f.startswith('.'):
                     continue
                 path = Path(root) / f
+                if path.is_symlink():       # may point outside the picked folder
+                    continue
                 try:
                     st = path.stat()
                 except OSError:
@@ -169,6 +179,8 @@ class Server(http.server.ThreadingHTTPServer):
 
     def server_close(self):
         super().server_close()
+        with self.job_lock:                 # waits for a start in progress; none after this
+            self.closed = True
         if self.current:
             self.cancel(self.current)
         if self.own_work_dir:
@@ -261,7 +273,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 ids, blend, fov = parse_job(json.loads(data), self.server.photos)
         except ValueError as e:              # includes bad JSON and bad UTF-8
             return self.error(400, str(e))
-        self.send_json(202, {'id': self.server.start_job(ids, blend, fov)})
+        jid = self.server.start_job(ids, blend, fov)
+        if jid is None:
+            return self.error(503, 'Seamline is closing')
+        self.send_json(202, {'id': jid})
 
     def find_job(self, jid):
         with self.server.lock:

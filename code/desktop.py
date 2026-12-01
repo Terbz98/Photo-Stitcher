@@ -50,6 +50,8 @@ class Bridge:
         path = Path(path)
         if path.suffix.lower() not in ('.jpg', '.jpeg'):
             path = path.with_name(path.name + '.jpg')
+            if path.exists():               # the panel confirmed replacing the typed name, not this one
+                return {'error': '%s already exists: choose another name' % path.name}
         try:
             shutil.copyfile(job.pano, path)
         except OSError as e:
@@ -94,6 +96,8 @@ def self_test(images):
         return r.read()
 
     try:
+        for page in ('/', '/gui/app.js', '/gui/app.css'):      # the bundle carries the GUI files
+            call('GET', page)
         ids = []
         for p in images:
             data = Path(p).read_bytes()

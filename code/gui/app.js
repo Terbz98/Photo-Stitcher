@@ -523,8 +523,10 @@ function backToMenu() {
 async function pickFolderNative() {
   try {
     const list = await native().pick_folder();
+    // read at most MAX_PHOTOS photos, the ones addFiles keeps first; the rest only count for its messages
+    const read = new Set(naturalSort(list.filter((f) => f.url)).slice(0, MAX_PHOTOS));
     const files = await Promise.all(list.map(async (f) => {
-      if (!f.url) return new File([], f.name);     // counted for the "skipped" toast, never uploaded
+      if (!read.has(f)) return new File([], f.name, { lastModified: f.modified });   // never uploaded
       const r = await fetch(f.url);
       if (!r.ok) throw new Error(`${f.name} could not be read`);
       return new File([await r.blob()], f.name, { lastModified: f.modified });
