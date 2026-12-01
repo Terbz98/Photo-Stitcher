@@ -1,4 +1,5 @@
-"""Draws the app icon (icon.png 1024 px, icon.icns, icon.ico) from the favicon's three-card mark.
+"""Draws the app icon (icon.png 1024 px, icon.icns, icon.ico, and code/gui/icon-192/512.png for the web app)
+from the favicon's three-card mark.
 macOS shape: rounded square, 824 px body centred on a 1024 px canvas, with a soft drop shadow."""
 from pathlib import Path
 
@@ -34,3 +35,5 @@ if __name__ == '__main__':
     icon.save(HERE / 'icon.png')
     icon.save(HERE / 'icon.icns')
     icon.save(HERE / 'icon.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    for n in (192, 512):
+        icon.resize((n, n), Image.LANCZOS).save(HERE.parent / 'code' / 'gui' / ('icon-%d.png' % n))

@@ -4,6 +4,7 @@ import {
   isAccepted, isHeic, naturalSort, move, formatBytes, explainError, canStitch, stitchLabel, countLabel,
   downloadName, blendHelp, dropIndex, restoreCleared, MAX_PHOTOS,
 } from './logic.js';
+import { web } from './webapi.js';       // web version (GitHub Pages): answers /api/... in the page
 
 const $ = (s) => document.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -82,6 +83,9 @@ function addFiles(files, { camera = false } = {}) {
   else if (heic) toast(`${countLabel(heic)} in HEIC format skipped. On iPhone, set Camera › Formats › Most Compatible, or export as JPEG.`);
   else if (other) toast(`${countLabel(other)} skipped: only JPG, PNG, BMP, TIFF and WebP are supported.`);
   else if (dupes) toast(`${countLabel(dupes)} already added.`);
+  else if (added.length && web.on && web.status === 'loading') {
+    toast('Loading the stitcher. The first visit downloads about 30 MB.');
+  }
   return added;
 }
 
@@ -687,6 +691,9 @@ function updateCamHint() {
 
 // ---------------------------------------------------------------- wiring
 function wire() {
+  addEventListener('seamline-web', (e) => {
+    if (e.detail === 'failed') toast('Could not load the stitcher. Check the internet connection, then add the photos again.');
+  });
   const fileInput = $('#file-input');
   const folderInput = $('#folder-input');
   const take = (input) => { addFiles([...input.files]); input.value = ''; };

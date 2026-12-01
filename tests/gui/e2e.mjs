@@ -9,6 +9,7 @@ import { join } from 'node:path';
 
 const [URL_, IMG] = process.argv.slice(2);
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const SLOW = Number(process.env.E2E_SLOW || 1);   // wait multiplier (web version: Pyodide / WebAssembly)
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), 'seamline-e2e-'));
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
@@ -33,6 +34,7 @@ const ev = async (expr) => {
   return r.result.value;
 };
 const until = async (expr, ms = 20000) => {
+  ms *= SLOW;
   const t = Date.now();
   while (Date.now() - t < ms) { if (await ev(expr)) return true; await sleep(100); }
   return false;
