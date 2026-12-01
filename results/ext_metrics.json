@@ -1,0 +1,4599 @@
+{
+ "quick": false,
+ "ghosting": {
+  "tolerance": 0.05,
+  "overlap_px": 200,
+  "rows": [
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.008316666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.018114490196078598,
+     "feather": 0.014182649704041364,
+     "pyramid": 0.0037745884631905082,
+     "seam": 0.0028830988039926244
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07953333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.2808596775807739e-14,
+     "feather": 0.06503930184176283,
+     "pyramid": 6.223882578992655e-05,
+     "seam": 6.448348803901947e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08785,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.018114490196082033,
+     "feather": 0.077497206482973,
+     "pyramid": 0.00377550029802676,
+     "seam": 0.0028854427167783812
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.10671666666666667,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.10208333333333333,
+      "partial": 0.6995833333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.2605240925130563e-14,
+     "feather": 0.0878706714561794,
+     "pyramid": 0.01084269865665627,
+     "seam": 0.001746948461954774
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08831666666666667,
+     "pyramid": 0.10336666666666666,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.10083333333333333,
+      "partial": 0.7022916666666666
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.018114490196081995,
+     "feather": 0.10018131992023191,
+     "pyramid": 0.013621924605960685,
+     "seam": 0.0029614481718953727
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07518333333333334,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.251605300881901e-14,
+     "feather": 0.0581909859670583,
+     "pyramid": 0.00016315638031496975,
+     "seam": 8.885261333004412e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0835,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.0181144901960819,
+     "feather": 0.07054251223492097,
+     "pyramid": 0.0037780680149483185,
+     "seam": 0.0028166574244275363
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.021066666666666668,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.23255213725490326,
+     "feather": 0.03301566607821078,
+     "pyramid": 4.009532880366503e-06,
+     "seam": 3.7228053481114243e-06
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.029316666666666668,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.24861065882352942,
+     "feather": 0.04565387554152032,
+     "pyramid": 0.00377495499784536,
+     "seam": 0.002882973399168929
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.06626553385620909,
+     "feather": 0.0030789662153947565,
+     "pyramid": 0.0018585128593344373,
+     "seam": 0.0016788378238599998
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.010933333333333333,
+     "pyramid": 0.00015,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.008427322875817139,
+     "feather": 0.014496965796781964,
+     "pyramid": 0.0051137930617154185,
+     "seam": 0.003362431455121461
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07713333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.1381451336944792e-14,
+     "feather": 0.058366151707016665,
+     "pyramid": 5.5425558785075765e-05,
+     "seam": 5.727470660438429e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08806666666666667,
+     "pyramid": 0.00015,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.008427322875821742,
+     "feather": 0.07132276810961881,
+     "pyramid": 0.005113595573623128,
+     "seam": 0.003359436095782081
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.10006666666666666,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.1,
+      "partial": 0.705
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.1550390273858586e-14,
+     "feather": 0.07964170738344126,
+     "pyramid": 0.009683934467344875,
+     "seam": 0.0015874175579847973
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.09093333333333334,
+     "pyramid": 0.09715,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.09958333333333333,
+      "partial": 0.7060416666666667
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.008427322875821885,
+     "feather": 0.09243141856580799,
+     "pyramid": 0.013941847008143023,
+     "seam": 0.0035399650339625176
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07111666666666666,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48875,
+      "partial": 0.51125
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.1313357658101116e-14,
+     "feather": 0.05210074919033293,
+     "pyramid": 0.00014776366918182503,
+     "seam": 7.931059430796796e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08205,
+     "pyramid": 0.00015,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48875,
+      "partial": 0.51125
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.008427322875821718,
+     "feather": 0.06491246086079089,
+     "pyramid": 0.005114729723950764,
+     "seam": 0.003359334774475237
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.017566666666666668,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.20398955686274636,
+     "feather": 0.028841629110808585,
+     "pyramid": 3.494450828249405e-06,
+     "seam": 3.255164721547345e-06
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.028383333333333333,
+     "pyramid": 0.00015,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.211080785620915,
+     "feather": 0.04194781582526002,
+     "pyramid": 0.005113752014980864,
+     "seam": 0.003362429574745598
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 0,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.07710856130718943,
+     "feather": 0.0035821206659225296,
+     "pyramid": 0.0022008676770748203,
+     "seam": 0.0018534786183364912
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.06858333333333333,
+     "pyramid": 0.00095,
+     "seam": 5e-05
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.06535587973856209,
+     "feather": 0.05312161791707338,
+     "pyramid": 0.013163507667714971,
+     "seam": 0.009370787712771472
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07993333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.8584069468493186e-14,
+     "feather": 0.08312424268029933,
+     "pyramid": 7.891594591716695e-05,
+     "seam": 8.11860388891224e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14848333333333333,
+     "pyramid": 0.0009666666666666667,
+     "seam": 0.00011666666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.06535587973856319,
+     "feather": 0.1246622910467774,
+     "pyramid": 0.01316507567178085,
+     "seam": 0.010180417452844525
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.12418333333333334,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11104166666666666,
+      "partial": 0.7008333333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.0160123570533984e-14,
+     "feather": 0.12052520362595866,
+     "pyramid": 0.014610164224946844,
+     "seam": 0.0024288526230460627
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14735,
+     "pyramid": 0.11726666666666667,
+     "seam": 6.666666666666667e-05
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11,
+      "partial": 0.7025
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.06535587973856326,
+     "feather": 0.16209983562746227,
+     "pyramid": 0.0230594138877589,
+     "seam": 0.009928066859840693
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0797,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.488125,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.9847780826272773e-14,
+     "feather": 0.07786055693368982,
+     "pyramid": 0.0002149581870052288,
+     "seam": 0.00011824022428056895
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14688333333333334,
+     "pyramid": 0.001,
+     "seam": 5e-05
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.488125,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.06535587973856327,
+     "feather": 0.1178008124228347,
+     "pyramid": 0.013178850898766047,
+     "seam": 0.009370890321016468
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.02405,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.29237282875817416,
+     "feather": 0.04116681135848926,
+     "pyramid": 4.937260532148676e-06,
+     "seam": 4.6179864612161395e-06
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.09256666666666667,
+     "pyramid": 0.0009666666666666667,
+     "seam": 5e-05
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.004791666666666666
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.3405888470588233,
+     "feather": 0.08262922861004887,
+     "pyramid": 0.013163626957665969,
+     "seam": 0.009379337402863064
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.05794920261437907,
+     "feather": 0.00968204681801284,
+     "pyramid": 0.0029441655358520436,
+     "seam": 0.002448121638127653
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.06975,
+     "pyramid": 0.0011833333333333333,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.022147707189542603,
+     "feather": 0.0557913086146563,
+     "pyramid": 0.016106245730613478,
+     "seam": 0.010790805254718466
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07995,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.7775526421163572e-14,
+     "feather": 0.07909634985213318,
+     "pyramid": 7.55170874172457e-05,
+     "seam": 7.636636380580739e-05
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14861666666666667,
+     "pyramid": 0.0011833333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.0221477071895434,
+     "feather": 0.11720416302558291,
+     "pyramid": 0.01610669373873431,
+     "seam": 0.010791925121322684
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11875,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.10291666666666667,
+      "partial": 0.7077083333333334
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.8226970858551776e-14,
+     "feather": 0.11395164103259868,
+     "pyramid": 0.015197532892971865,
+     "seam": 0.0022242725132367055
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14391666666666666,
+     "pyramid": 0.11243333333333333,
+     "seam": 0.00016666666666666666
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.10375,
+      "partial": 0.7066666666666667
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.022147707189543477,
+     "feather": 0.15147575793723134,
+     "pyramid": 0.02418618214995022,
+     "seam": 0.012085472889659315
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0793,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.9730675426821163e-14,
+     "feather": 0.0777007815462174,
+     "pyramid": 0.00022724065304535987,
+     "seam": 0.00012170478132444808
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.14853333333333332,
+     "pyramid": 0.0011833333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.022147707189543456,
+     "feather": 0.1179917886447596,
+     "pyramid": 0.016106278455907137,
+     "seam": 0.01391549056161574
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.02365,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2788778444444482,
+     "feather": 0.04078453058161558,
+     "pyramid": 4.859818325990648e-06,
+     "seam": 4.474124178195325e-06
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0934,
+     "pyramid": 0.0011833333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2944446915032681,
+     "feather": 0.080586172560286,
+     "pyramid": 0.0161067643338867,
+     "seam": 0.010791810371267984
+    }
+   },
+   {
+    "image": "sea",
+    "y0": 116,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.06685619111111102,
+     "feather": 0.00998801111699847,
+     "pyramid": 0.003016564719939195,
+     "seam": 0.002211140270039003
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.05201666666666667,
+     "pyramid": 0.0011,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.01966505882352946,
+     "feather": 0.0636740382341833,
+     "pyramid": 0.0032829342732772953,
+     "seam": 0.0011392937678676163
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07921666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5122916666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.8460649675589025e-14,
+     "feather": 0.0770919325257961,
+     "pyramid": 8.481485204260062e-05,
+     "seam": 7.344436267155004e-05
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.12333333333333334,
+     "pyramid": 0.0010666666666666667,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5122916666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01966505882352946,
+     "feather": 0.12071266074339576,
+     "pyramid": 0.0032862306914831023,
+     "seam": 0.0011378101154031117
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11456666666666666,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.12125,
+      "partial": 0.6954166666666667
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.9357339805144608e-14,
+     "feather": 0.10875611001171673,
+     "pyramid": 0.011733978534423635,
+     "seam": 0.0021576981121831447
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.13176666666666667,
+     "pyramid": 0.1138,
+     "seam": 0.00015
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.121875,
+      "partial": 0.6939583333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01966505882352946,
+     "feather": 0.15779639947481117,
+     "pyramid": 0.014215931748596974,
+     "seam": 0.0017864395721041526
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07873333333333334,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.4891666666666667,
+      "partial": 0.5108333333333334
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.979051182191919e-14,
+     "feather": 0.07784046254550309,
+     "pyramid": 0.00021322676295531417,
+     "seam": 0.00011831589454378436
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.13075,
+     "pyramid": 0.0011166666666666666,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.4891666666666667,
+      "partial": 0.5108333333333334
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01966505882352946,
+     "feather": 0.1244076381866485,
+     "pyramid": 0.0033001108202906247,
+     "seam": 0.0014967584154537653
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0223,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2513930718954296,
+     "feather": 0.03574529478711295,
+     "pyramid": 4.9117960000311674e-06,
+     "seam": 4.356678543309658e-06
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07443333333333334,
+     "pyramid": 0.0011,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0027083333333333334
+     },
+     "feather": {
+      "present": 0.9989583333333333,
+      "partial": 0.0010416666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.25973681568627444,
+     "feather": 0.08699528671337975,
+     "pyramid": 0.0032833699737204063,
+     "seam": 0.001139452836512231
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.04752992862745112,
+     "feather": 0.01146427176255393,
+     "pyramid": 0.0018747612413183422,
+     "seam": 0.0010001914075256605
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.01424231895424845,
+     "feather": 0.0044105818719881555,
+     "pyramid": 0.0011733782264998196,
+     "seam": 0.0011595679562174206
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07978333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.3350339352532122e-14,
+     "feather": 0.07808019453643482,
+     "pyramid": 7.39641688103739e-05,
+     "seam": 7.637907337612853e-05
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07978333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5125
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.014242318954248543,
+     "feather": 0.08049106018433468,
+     "pyramid": 0.0011731971310437116,
+     "seam": 0.001163326185337723
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11498333333333334,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11,
+      "partial": 0.701875
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.4996430023709686e-14,
+     "feather": 0.10485016201332274,
+     "pyramid": 0.012627614520142862,
+     "seam": 0.0021510792398870622
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11171666666666667,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11041666666666666,
+      "partial": 0.7016666666666667
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.014242318954248568,
+     "feather": 0.10794496441537428,
+     "pyramid": 0.013139468519608585,
+     "seam": 0.001479956258249239
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07921666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48875,
+      "partial": 0.51125
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.5721220621619143e-14,
+     "feather": 0.07647549534031414,
+     "pyramid": 0.0002149487199195132,
+     "seam": 0.00011709813592654717
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07921666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48875,
+      "partial": 0.51125
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.014242318954248571,
+     "feather": 0.0801127837888788,
+     "pyramid": 0.0011887141593139887,
+     "seam": 0.0012344829075514522
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.02145,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.24261076209150417,
+     "feather": 0.0369182157065663,
+     "pyramid": 4.3884680658194215e-06,
+     "seam": 4.115322782855905e-06
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.021683333333333332,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2568026627450981,
+     "feather": 0.04003314601908978,
+     "pyramid": 0.0011734296448088393,
+     "seam": 0.0011594396419955138
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 0,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.06952594169934652,
+     "feather": 0.002626945887492156,
+     "pyramid": 0.0013209806202169505,
+     "seam": 0.0007316420540154476
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.06191666666666667,
+     "pyramid": 0.0004166666666666667,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.017803681045751894,
+     "feather": 0.09328874301727316,
+     "pyramid": 0.007541542118521172,
+     "seam": 0.0011540332878523752
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5120833333333333
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.161441454059017e-14,
+     "feather": 0.07621368031138928,
+     "pyramid": 8.09754195901504e-05,
+     "seam": 8.42599766102408e-05
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.13115,
+     "pyramid": 0.0004333333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5120833333333333
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01780368104575207,
+     "feather": 0.12896435550059054,
+     "pyramid": 0.007541798257254985,
+     "seam": 0.0011540306904022544
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.10721666666666667,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.09604166666666666,
+      "partial": 0.7108333333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.786149931663298e-14,
+     "feather": 0.09929372292834522,
+     "pyramid": 0.01346698355521864,
+     "seam": 0.0018402731058875547
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.13091666666666665,
+     "pyramid": 0.10593333333333334,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.094375,
+      "partial": 0.7139583333333334
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.017803681045751946,
+     "feather": 0.14711205007543213,
+     "pyramid": 0.0147664329788882,
+     "seam": 0.0013758624534797052
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07638333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.9236325495460466e-14,
+     "feather": 0.06648771832358134,
+     "pyramid": 0.0001837354416043621,
+     "seam": 0.00010314073889057843
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.1383,
+     "pyramid": 0.0004333333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48833333333333334,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01780368104575196,
+     "feather": 0.11903151020878894,
+     "pyramid": 0.007544404968591327,
+     "seam": 0.0015588004889345378
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.025966666666666666,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2923968666666724,
+     "feather": 0.046014284583112415,
+     "pyramid": 9.705522138484231e-06,
+     "seam": 9.195520721376069e-06
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08806666666666667,
+     "pyramid": 0.0004166666666666667,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.01375
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.29748007450980396,
+     "feather": 0.1021889337581931,
+     "pyramid": 0.007541836696610433,
+     "seam": 0.0011540332878523752
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.056896016470588326,
+     "feather": 0.01748720366329564,
+     "pyramid": 0.00308499372601954,
+     "seam": 0.0012522135242783105
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.012992100653594855,
+     "feather": 0.0039056974550525712,
+     "pyramid": 0.0012249592409105036,
+     "seam": 0.0012295755869653872
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07555,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5122916666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.0791645355112678e-14,
+     "feather": 0.06639311751536413,
+     "pyramid": 6.009288113663793e-05,
+     "seam": 6.369697590428612e-05
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07555,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5122916666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.012992100653595053,
+     "feather": 0.0689713992230249,
+     "pyramid": 0.0012252583119624968,
+     "seam": 0.00156317619944096
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.10975,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11395833333333333,
+      "partial": 0.7085416666666666
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.4246844444916935e-14,
+     "feather": 0.10296186516942979,
+     "pyramid": 0.011113370149638426,
+     "seam": 0.0021081295120446005
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.1078,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.11375,
+      "partial": 0.7091666666666666
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.012992100653595066,
+     "feather": 0.10507191215206753,
+     "pyramid": 0.011701966998777357,
+     "seam": 0.0014243788580897998
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07323333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48895833333333333,
+      "partial": 0.5110416666666666
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.3135141122925613e-14,
+     "feather": 0.06610041414596549,
+     "pyramid": 0.00017646047385090383,
+     "seam": 0.00010083110606246106
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07323333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48895833333333333,
+      "partial": 0.5110416666666666
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01299210065359506,
+     "feather": 0.06794828604578154,
+     "pyramid": 0.0012460884492441254,
+     "seam": 0.0012285246810736232
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.016483333333333332,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2166080862745099,
+     "feather": 0.03050665084979963,
+     "pyramid": 3.6755925786711533e-06,
+     "seam": 3.419186463827495e-06
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.01615,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.002916666666666667
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.21418027581699353,
+     "feather": 0.03303761515660907,
+     "pyramid": 0.001225409596693661,
+     "seam": 0.0013867539448654991
+    }
+   },
+   {
+    "image": "lab5",
+    "y0": 116,
+    "x0": 100,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.08728264679738579,
+     "feather": 0.0030227875382518384,
+     "pyramid": 0.0018886181384551329,
+     "seam": 0.001151649335862565
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.04416666666666667,
+     "pyramid": 0.0012,
+     "seam": 0.00013333333333333334
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.00914009673202836,
+     "feather": 0.054781844630529,
+     "pyramid": 0.01240563347011313,
+     "seam": 0.010179440266122957
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07188333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.3129360156941919e-14,
+     "feather": 0.06804010331796685,
+     "pyramid": 0.00011102315109939425,
+     "seam": 0.00011652647287007802
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11496666666666666,
+     "pyramid": 0.0012166666666666667,
+     "seam": 0.0004166666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.009140096732031972,
+     "feather": 0.08587696267433612,
+     "pyramid": 0.012408969286933252,
+     "seam": 0.011537683540751976
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11208333333333333,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.13458333333333333,
+      "partial": 0.71
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.650365174382662e-14,
+     "feather": 0.11427980428408001,
+     "pyramid": 0.015824350926003553,
+     "seam": 0.003665434066599137
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11141666666666666,
+     "pyramid": 0.10803333333333333,
+     "seam": 0.00011666666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.13583333333333333,
+      "partial": 0.708125
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.009140096732034492,
+     "feather": 0.1373423639312821,
+     "pyramid": 0.020793905105673378,
+     "seam": 0.010267329189620105
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07696666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48895833333333333,
+      "partial": 0.5110416666666666
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.8163828369629117e-14,
+     "feather": 0.08163701928784288,
+     "pyramid": 0.0003784599576481118,
+     "seam": 0.0001718938973836408
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11596666666666666,
+     "pyramid": 0.0013166666666666667,
+     "seam": 0.00013333333333333334
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48895833333333333,
+      "partial": 0.5110416666666666
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.009140096732034995,
+     "feather": 0.09061939128407975,
+     "pyramid": 0.012433570152232131,
+     "seam": 0.010233459230923512
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.014083333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.19984679215686457,
+     "feather": 0.034399359516600295,
+     "pyramid": 5.2945212289394385e-06,
+     "seam": 4.6004225023537215e-06
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.05925,
+     "pyramid": 0.0012,
+     "seam": 0.0001
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.005416666666666667
+     },
+     "feather": {
+      "present": 0.9991666666666666,
+      "partial": 0.0008333333333333334
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.20505052810457552,
+     "feather": 0.05922544216332285,
+     "pyramid": 0.012406596263055054,
+     "seam": 0.010454233911396351
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.08484728549019603,
+     "feather": 0.010669648529860506,
+     "pyramid": 0.00465892336753326,
+     "seam": 0.0038721781447669883
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.044983333333333334,
+     "pyramid": 0.0024,
+     "seam": 0.00025
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.020675703267974865,
+     "feather": 0.04986933551400463,
+     "pyramid": 0.017770376418389834,
+     "seam": 0.0080501835817326
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07348333333333333,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.4318436482770498e-14,
+     "feather": 0.07056143403414757,
+     "pyramid": 0.00011955788459668602,
+     "seam": 0.0001269528776787233
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11748333333333333,
+     "pyramid": 0.0024,
+     "seam": 0.0002666666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.5116666666666667
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.020675703267976974,
+     "feather": 0.08809170209066325,
+     "pyramid": 0.017766445647268057,
+     "seam": 0.008050183585372015
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.11808333333333333,
+     "seam": 0.00105
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.12333333333333334,
+      "partial": 0.6977083333333334
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.7379945862113407e-14,
+     "feather": 0.11866110862320464,
+     "pyramid": 0.01831065154528062,
+     "seam": 0.003958634619462135
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11415,
+     "pyramid": 0.11431666666666666,
+     "seam": 0.00021666666666666666
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.12416666666666666,
+      "partial": 0.695625
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.020675703267979132,
+     "feather": 0.13940956554820355,
+     "pyramid": 0.024176022457797697,
+     "seam": 0.008057988338803015
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07576666666666666,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48854166666666665,
+      "partial": 0.5114583333333333
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 1.8260352720641157e-14,
+     "feather": 0.07964748217925839,
+     "pyramid": 0.00035311780807198467,
+     "seam": 0.00018469831602133154
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.1185,
+     "pyramid": 0.00235,
+     "seam": 0.0001
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.48854166666666665,
+      "partial": 0.5114583333333333
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.02067570326797856,
+     "feather": 0.08989602510680686,
+     "pyramid": 0.01778205042630064,
+     "seam": 0.009793607906047073
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.016516666666666666,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.23704813202614575,
+     "feather": 0.03315464914379817,
+     "pyramid": 6.168800061111216e-06,
+     "seam": 5.342526028978566e-06
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.061566666666666665,
+     "pyramid": 0.0024,
+     "seam": 0.0002666666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.004583333333333333
+     },
+     "feather": {
+      "present": 0.99875,
+      "partial": 0.00125
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.23968696732026165,
+     "feather": 0.05673750189391069,
+     "pyramid": 0.017769553430277894,
+     "seam": 0.0080501835817326
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 0,
+    "x0": 24,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.07629239790849676,
+     "feather": 0.009687123228371185,
+     "pyramid": 0.004495081430340734,
+     "seam": 0.003911812308695325
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08671666666666666,
+     "pyramid": 0.00345,
+     "seam": 0.00013333333333333334
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.017563512418302854,
+     "feather": 0.09703236569226914,
+     "pyramid": 0.015374076913926392,
+     "seam": 0.012504654750665038
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.150665424106394e-14,
+     "feather": 0.08826434908867671,
+     "pyramid": 0.00024991530290252004,
+     "seam": 0.0002425423542042699
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.16655,
+     "pyramid": 0.00345,
+     "seam": 0.0004166666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01756351241830421,
+     "feather": 0.1533807677344916,
+     "pyramid": 0.0153723184304295,
+     "seam": 0.01290356851188654
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.12673333333333334,
+     "seam": 0.00385
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.129375,
+      "partial": 0.6933333333333334
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.3985790205867848e-14,
+     "feather": 0.13031584421363723,
+     "pyramid": 0.02508704407544256,
+     "seam": 0.005775393746707155
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.15596666666666667,
+     "pyramid": 0.12363333333333333,
+     "seam": 0.0004166666666666667
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.13,
+      "partial": 0.6927083333333334
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.01756351241830447,
+     "feather": 0.20318986942706146,
+     "pyramid": 0.034218953733039605,
+     "seam": 0.013137709494754277
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07998333333333334,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.488125,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.528068451917072e-14,
+     "feather": 0.09476361114641717,
+     "pyramid": 0.0009972735450982629,
+     "seam": 0.0003531100007845319
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.16185,
+     "pyramid": 0.003416666666666667,
+     "seam": 0.00013333333333333334
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.488125,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.017563512418304093,
+     "feather": 0.14988089174219918,
+     "pyramid": 0.015209423628953101,
+     "seam": 0.013007103831875845
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0246,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.2740917660130787,
+     "feather": 0.045772259366816385,
+     "pyramid": 1.152518549314397e-05,
+     "seam": 8.761544238872467e-06
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11245,
+     "pyramid": 0.00345,
+     "seam": 0.00013333333333333334
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0025
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.28706426666666834,
+     "feather": 0.11630545092540363,
+     "pyramid": 0.015367913362600145,
+     "seam": 0.012485662864132782
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 0,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.0614594363398693,
+     "feather": 0.017061350343228074,
+     "pyramid": 0.007048342648856682,
+     "seam": 0.005144185807225151
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": null,
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.0861,
+     "pyramid": 0.004383333333333334,
+     "seam": 0.00025
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.029553679738562762,
+     "feather": 0.09023862754811354,
+     "pyramid": 0.02090748447212287,
+     "seam": 0.00948664207686286
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "left",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.07996666666666667,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.268174363606601e-14,
+     "feather": 0.08921316150371432,
+     "pyramid": 0.00025147168741566396,
+     "seam": 0.0002792865393569725
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "left",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.1658,
+     "pyramid": 0.00435,
+     "seam": 0.00025
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 0.511875
+     },
+     "pyramid": {
+      "present": 0.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.029553679738563533,
+     "feather": 0.15099494973857172,
+     "pyramid": 0.020891830174466986,
+     "seam": 0.009486937389252005
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "centre",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.12813333333333332,
+     "seam": 0.0039
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.12270833333333334,
+      "partial": 0.6839583333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.4985407261664723e-14,
+     "feather": 0.12904718788176187,
+     "pyramid": 0.026200681159678052,
+     "seam": 0.005673534396403137
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "centre",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.15495,
+     "pyramid": 0.12468333333333333,
+     "seam": 0.00025
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.0,
+      "partial": 1.0
+     },
+     "pyramid": {
+      "present": 0.123125,
+      "partial": 0.6833333333333333
+     },
+     "seam": {
+      "present": 0.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.0295536797385637,
+     "feather": 0.19650262053467987,
+     "pyramid": 0.03295953878114072,
+     "seam": 0.010467551646611672
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "right",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.08,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.489375,
+      "partial": 0.510625
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 2.6606243973039307e-14,
+     "feather": 0.09545078429880217,
+     "pyramid": 0.0009263645394018368,
+     "seam": 0.0003458863357747027
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "right",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.1642,
+     "pyramid": 0.004483333333333333,
+     "seam": 0.0001
+    },
+    "object": {
+     "overwrite": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 0.489375,
+      "partial": 0.510625
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.02955367973856373,
+     "feather": 0.14991136790115872,
+     "pyramid": 0.020995064637089972,
+     "seam": 0.012998658106744276
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "edge",
+    "misreg_px": 0,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.02565,
+     "pyramid": 0.0,
+     "seam": 0.0
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.3092041137254978,
+     "feather": 0.04298540364597084,
+     "pyramid": 1.2771705299004611e-05,
+     "seam": 9.75156576579543e-06
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": "edge",
+    "misreg_px": 4,
+    "gain": 1.0,
+    "ghost": {
+     "overwrite": 0.0,
+     "feather": 0.11176666666666667,
+     "pyramid": 0.004383333333333334,
+     "seam": 0.00025
+    },
+    "object": {
+     "overwrite": {
+      "present": 0.5,
+      "partial": 0.0014583333333333334
+     },
+     "feather": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "pyramid": {
+      "present": 1.0,
+      "partial": 0.0
+     },
+     "seam": {
+      "present": 1.0,
+      "partial": 0.0
+     }
+    },
+    "seam_visibility": {
+     "overwrite": 0.3162312261437919,
+     "feather": 0.11032317602449489,
+     "pyramid": 0.02085293889584274,
+     "seam": 0.009488504447848196
+    }
+   },
+   {
+    "image": "lab7",
+    "y0": 93,
+    "x0": 24,
+    "object_position": null,
+    "misreg_px": 0,
+    "gain": 1.2,
+    "ghost": {
+     "overwrite": null,
+     "feather": null,
+     "pyramid": null,
+     "seam": null
+    },
+    "object": null,
+    "seam_visibility": {
+     "overwrite": 0.04919277908496729,
+     "feather": 0.01585840012311935,
+     "pyramid": 0.006189005071586743,
+     "seam": 0.005234600780187355
+    }
+   }
+  ],
+  "summary": {
+   "moving_object": {
+    "cases": 48,
+    "ghost": {
+     "overwrite": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "feather": {
+      "median": 0.07921666666666667,
+      "max": 0.08
+     },
+     "pyramid": {
+      "median": 0.0,
+      "max": 0.12813333333333332
+     },
+     "seam": {
+      "median": 0.0,
+      "max": 0.0039
+     }
+    },
+    "seam_visibility": {
+     "overwrite": {
+      "median": 1.9296832650302536e-14,
+      "max": 0.3092041137254978
+     },
+     "feather": {
+      "median": 0.07739635703600675,
+      "max": 0.13031584421363723
+     },
+     "pyramid": {
+      "median": 0.0001698084270829368,
+      "max": 0.026200681159678052
+     },
+     "seam": {
+      "median": 0.00010983360588032823,
+      "max": 0.005775393746707155
+     }
+    },
+    "objects_cut": {
+     "overwrite": 12,
+     "feather": 36,
+     "pyramid": 12,
+     "seam": 0
+    },
+    "objects_measured": {
+     "overwrite": 48,
+     "feather": 48,
+     "pyramid": 48,
+     "seam": 48
+    }
+   },
+   "misregistration": {
+    "cases": 12,
+    "ghost": {
+     "overwrite": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "feather": {
+      "median": 0.0485,
+      "max": 0.08671666666666666
+     },
+     "pyramid": {
+      "median": 0.001025,
+      "max": 0.004383333333333334
+     },
+     "seam": {
+      "median": 0.0,
+      "max": 0.00025
+     }
+    },
+    "seam_visibility": {
+     "overwrite": {
+      "median": 0.017959085620915246,
+      "max": 0.06535587973856209
+     },
+     "feather": {
+      "median": 0.05395173127380119,
+      "max": 0.09703236569226914
+     },
+     "pyramid": {
+      "median": 0.009973587794317151,
+      "max": 0.02090748447212287
+     },
+     "seam": {
+      "median": 0.00570630751842703,
+      "max": 0.012504654750665038
+     }
+    }
+   },
+   "both": {
+    "cases": 48,
+    "ghost": {
+     "overwrite": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "feather": {
+      "median": 0.11210833333333334,
+      "max": 0.16655
+     },
+     "pyramid": {
+      "median": 0.0011916666666666666,
+      "max": 0.12468333333333333
+     },
+     "seam": {
+      "median": 0.0,
+      "max": 0.0004166666666666667
+     }
+    },
+    "seam_visibility": {
+     "overwrite": {
+      "median": 0.020170381045753215,
+      "max": 0.3405888470588233
+     },
+     "feather": {
+      "median": 0.10363042295513031,
+      "max": 0.20318986942706146
+     },
+     "pyramid": {
+      "median": 0.013164351314723408,
+      "max": 0.034218953733039605
+     },
+     "seam": {
+      "median": 0.005795074307847559,
+      "max": 0.01391549056161574
+     }
+    },
+    "objects_cut": {
+     "overwrite": 12,
+     "feather": 36,
+     "pyramid": 12,
+     "seam": 0
+    },
+    "objects_measured": {
+     "overwrite": 48,
+     "feather": 48,
+     "pyramid": 48,
+     "seam": 48
+    }
+   },
+   "gain": {
+    "cases": 12,
+    "seam_visibility": {
+     "overwrite": {
+      "median": 0.06656086248366005,
+      "max": 0.08728264679738579
+     },
+     "feather": {
+      "median": 0.009837567172684827,
+      "max": 0.01748720366329564
+     },
+     "pyramid": {
+      "median": 0.002980365127895619,
+      "max": 0.007048342648856682
+     },
+     "seam": {
+      "median": 0.0020323094441877473,
+      "max": 0.005234600780187355
+     }
+    }
+   }
+  }
+ },
+ "cylinder": {
+  "rows": [
+   {
+    "base": "sea",
+    "seed": 0,
+    "views": 3,
+    "yaw_step_deg": 20.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 105.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      417,
+      818
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      254,
+      577
+     ],
+     "centre_error_px_max": 0.1654674229221115
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 0,
+    "views": 3,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 135.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      691,
+      1533
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      259,
+      741
+     ],
+     "centre_error_px_max": 0.696372237493938
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 0,
+    "views": 4,
+    "yaw_step_deg": 30.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 155.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      255,
+      854
+     ],
+     "centre_error_px_max": 0.6637318658977512
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 0,
+    "views": 4,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 170.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      255,
+      929
+     ],
+     "centre_error_px_max": 2.766638569277573
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 1,
+    "views": 3,
+    "yaw_step_deg": 20.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 105.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      414,
+      819
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      253,
+      577
+     ],
+     "centre_error_px_max": 0.1178993647306203
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 1,
+    "views": 3,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 135.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      678,
+      1548
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      256,
+      741
+     ],
+     "centre_error_px_max": 0.4036757030446975
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 1,
+    "views": 4,
+    "yaw_step_deg": 30.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 155.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      258,
+      851
+     ],
+     "centre_error_px_max": 0.7696662944479736
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 1,
+    "views": 4,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 170.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      256,
+      940
+     ],
+     "centre_error_px_max": 2.2745486263331607
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 2,
+    "views": 3,
+    "yaw_step_deg": 20.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 105.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      417,
+      819
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      254,
+      577
+     ],
+     "centre_error_px_max": 0.1477728265744063
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 2,
+    "views": 3,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 135.0,
+    "planar": {
+     "status": "ok",
+     "canvas": [
+      667,
+      1526
+     ]
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      257,
+      739
+     ],
+     "centre_error_px_max": 1.2673577029499767
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 2,
+    "views": 4,
+    "yaw_step_deg": 30.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 155.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      254,
+      841
+     ],
+     "centre_error_px_max": 2.4006444064449854
+    }
+   },
+   {
+    "base": "sea",
+    "seed": 2,
+    "views": 4,
+    "yaw_step_deg": 35.0,
+    "fov_deg": 65.0,
+    "focal_px": 313.9371154234981,
+    "total_view_deg": 170.0,
+    "planar": {
+     "status": "failed",
+     "reason": "homography sends part of an image to infinity"
+    },
+    "cylinder": {
+     "status": "ok",
+     "canvas": [
+      253,
+      927
+     ],
+     "centre_error_px_max": 2.643226700004881
+    }
+   }
+  ]
+ }
+}

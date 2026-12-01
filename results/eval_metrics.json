@@ -1,0 +1,609 @@
+{
+ "config": {
+  "sets": [
+   "synth_sea",
+   "synth_lab7"
+  ],
+  "seeds": 3,
+  "quick": false
+ },
+ "machine": {
+  "processor": "arm",
+  "python": "3.13.14"
+ },
+ "blend_ablation": {
+  "sets": {
+   "synth_sea": {
+    "kind": "synthetic",
+    "chain": "gain 1.15 per image, 3 views, overlap 40%, no rotation (scene = ground truth)",
+    "seeds": [
+     {
+      "seed": 0,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.04699722271596537,
+        "gain_on": 0.002311268548856431
+       },
+       "feather": {
+        "gain_off": 0.002163256376085687,
+        "gain_on": 0.002163256376085687
+       },
+       "pyramid": {
+        "gain_off": 0.0025602041186813286,
+        "gain_on": 0.0025571466727746595
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 0.39740737560770495
+     },
+     {
+      "seed": 1,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.04734219330563495,
+        "gain_on": 0.002087432689930425
+       },
+       "feather": {
+        "gain_off": 0.002827972033013489,
+        "gain_on": 0.0019409331138609725
+       },
+       "pyramid": {
+        "gain_off": 0.002605724093475566,
+        "gain_on": 0.002500850259464981
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 1.148854940221152
+     },
+     {
+      "seed": 2,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.04671244238055898,
+        "gain_on": 0.0021222348435719525
+       },
+       "feather": {
+        "gain_off": 0.0028859109465068774,
+        "gain_on": 0.0025825385876449307
+       },
+       "pyramid": {
+        "gain_off": 0.0022989045081990523,
+        "gain_on": 0.0026976992925546524
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 0.6554520469733485
+     }
+    ],
+    "summary": {
+     "overwrite": {
+      "seam_step_gain_off": {
+       "median": 0.04699722271596537,
+       "max": 0.04734219330563495
+      },
+      "seam_step_gain_on": {
+       "median": 0.0021222348435719525,
+       "max": 0.002311268548856431
+      }
+     },
+     "feather": {
+      "seam_step_gain_off": {
+       "median": 0.002827972033013489,
+       "max": 0.0028859109465068774
+      },
+      "seam_step_gain_on": {
+       "median": 0.002163256376085687,
+       "max": 0.0025825385876449307
+      }
+     },
+     "pyramid": {
+      "seam_step_gain_off": {
+       "median": 0.0025602041186813286,
+       "max": 0.002605724093475566
+      },
+      "seam_step_gain_on": {
+       "median": 0.0025571466727746595,
+       "max": 0.0026976992925546524
+      }
+     },
+     "overlap_misalignment_px": {
+      "median": 0.6554520469733485,
+      "max": 1.148854940221152
+     }
+    }
+   },
+   "synth_lab7": {
+    "kind": "synthetic",
+    "chain": "gain 1.15 per image, 3 views, overlap 40%, no rotation (scene = ground truth)",
+    "seeds": [
+     {
+      "seed": 0,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.047303054333864406,
+        "gain_on": 0.002146347721582449
+       },
+       "feather": {
+        "gain_off": 0.005213106959218977,
+        "gain_on": 0.0022362853403813327
+       },
+       "pyramid": {
+        "gain_off": 0.005707343374242322,
+        "gain_on": 0.0024846320146293863
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 0.24702061115734547
+     },
+     {
+      "seed": 1,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.047034660482323805,
+        "gain_on": 0.0022391099223931996
+       },
+       "feather": {
+        "gain_off": 0.005320649788013277,
+        "gain_on": 0.0020709032287793954
+       },
+       "pyramid": {
+        "gain_off": 0.005668564497568563,
+        "gain_on": 0.0025373924776091006
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 0.25993701348784304
+     },
+     {
+      "seed": 2,
+      "steps": {
+       "overwrite": {
+        "gain_off": 0.04652211283781369,
+        "gain_on": 0.0022399722425675878
+       },
+       "feather": {
+        "gain_off": 0.0053590461193071945,
+        "gain_on": 0.0025766093543106655
+       },
+       "pyramid": {
+        "gain_off": 0.005896278707014718,
+        "gain_on": 0.003182276349488839
+       }
+      },
+      "estimation_error": null,
+      "overlap_misalignment_px": 0.27512260582902853
+     }
+    ],
+    "summary": {
+     "overwrite": {
+      "seam_step_gain_off": {
+       "median": 0.047034660482323805,
+       "max": 0.047303054333864406
+      },
+      "seam_step_gain_on": {
+       "median": 0.0022391099223931996,
+       "max": 0.0022399722425675878
+      }
+     },
+     "feather": {
+      "seam_step_gain_off": {
+       "median": 0.005320649788013277,
+       "max": 0.0053590461193071945
+      },
+      "seam_step_gain_on": {
+       "median": 0.0022362853403813327,
+       "max": 0.0025766093543106655
+      }
+     },
+     "pyramid": {
+      "seam_step_gain_off": {
+       "median": 0.005707343374242322,
+       "max": 0.005896278707014718
+      },
+      "seam_step_gain_on": {
+       "median": 0.0025373924776091006,
+       "max": 0.003182276349488839
+      }
+     },
+     "overlap_misalignment_px": {
+      "median": 0.25993701348784304,
+      "max": 0.27512260582902853
+     }
+    }
+   }
+  }
+ },
+ "gain_ablation": {
+  "sets": {
+   "synth_sea": {
+    "kind": "synthetic",
+    "mode": "feather",
+    "rows": [
+     {
+      "gain": 1.15,
+      "seed": 0,
+      "seam_step_gain_off": 0.002163256376085687,
+      "seam_step_gain_on": 0.002163256376085687,
+      "gain_est_rel_err": 0.0001399230837002552
+     },
+     {
+      "gain": 1.15,
+      "seed": 1,
+      "seam_step_gain_off": 0.002827972033013489,
+      "seam_step_gain_on": 0.0019409331138609725,
+      "gain_est_rel_err": 0.0003877740710759303
+     },
+     {
+      "gain": 1.15,
+      "seed": 2,
+      "seam_step_gain_off": 0.0028859109465068774,
+      "seam_step_gain_on": 0.0025825385876449307,
+      "gain_est_rel_err": 0.00020192655471440446
+     },
+     {
+      "gain": 1.2,
+      "seed": 0,
+      "seam_step_gain_off": 0.0025690261604747735,
+      "seam_step_gain_on": 0.002182707667370021,
+      "gain_est_rel_err": 0.00014234636952470403
+     },
+     {
+      "gain": 1.2,
+      "seed": 1,
+      "seam_step_gain_off": 0.003247199100056819,
+      "seam_step_gain_on": 0.0019409331138609725,
+      "gain_est_rel_err": 0.0003772131988705185
+     },
+     {
+      "gain": 1.2,
+      "seed": 2,
+      "seam_step_gain_off": 0.0032554917631404585,
+      "seam_step_gain_on": 0.0026939185457714346,
+      "gain_est_rel_err": 0.00019925944332555012
+     },
+     {
+      "gain": 1.3,
+      "seed": 0,
+      "seam_step_gain_off": 0.0034630895856224246,
+      "seam_step_gain_on": 0.0023645774993779787,
+      "gain_est_rel_err": 0.0001466265755345475
+     },
+     {
+      "gain": 1.3,
+      "seed": 1,
+      "seam_step_gain_off": 0.004021692362669953,
+      "seam_step_gain_on": 0.00204996599549398,
+      "gain_est_rel_err": 0.0003585284519128651
+     },
+     {
+      "gain": 1.3,
+      "seed": 2,
+      "seam_step_gain_off": 0.003941543169922016,
+      "seam_step_gain_on": 0.0029166769176334397,
+      "gain_est_rel_err": 0.00019454074263669519
+     }
+    ],
+    "summary": {
+     "1.15": {
+      "seam_step_gain_off": {
+       "median": 0.002827972033013489,
+       "max": 0.0028859109465068774
+      },
+      "seam_step_gain_on": {
+       "median": 0.002163256376085687,
+       "max": 0.0025825385876449307
+      },
+      "gain_est_rel_err": {
+       "median": 0.00020192655471440446,
+       "max": 0.0003877740710759303
+      }
+     },
+     "1.2": {
+      "seam_step_gain_off": {
+       "median": 0.003247199100056819,
+       "max": 0.0032554917631404585
+      },
+      "seam_step_gain_on": {
+       "median": 0.002182707667370021,
+       "max": 0.0026939185457714346
+      },
+      "gain_est_rel_err": {
+       "median": 0.00019925944332555012,
+       "max": 0.0003772131988705185
+      }
+     },
+     "1.3": {
+      "seam_step_gain_off": {
+       "median": 0.003941543169922016,
+       "max": 0.004021692362669953
+      },
+      "seam_step_gain_on": {
+       "median": 0.0023645774993779787,
+       "max": 0.0029166769176334397
+      },
+      "gain_est_rel_err": {
+       "median": 0.00019454074263669519,
+       "max": 0.0003585284519128651
+      }
+     }
+    }
+   },
+   "synth_lab7": {
+    "kind": "synthetic",
+    "mode": "feather",
+    "rows": [
+     {
+      "gain": 1.15,
+      "seed": 0,
+      "seam_step_gain_off": 0.005213106959218977,
+      "seam_step_gain_on": 0.0022362853403813327,
+      "gain_est_rel_err": 0.0003060071865684799
+     },
+     {
+      "gain": 1.15,
+      "seed": 1,
+      "seam_step_gain_off": 0.005320649788013277,
+      "seam_step_gain_on": 0.0020709032287793954,
+      "gain_est_rel_err": 0.00016374742409297482
+     },
+     {
+      "gain": 1.15,
+      "seed": 2,
+      "seam_step_gain_off": 0.0053590461193071945,
+      "seam_step_gain_on": 0.0025766093543106655,
+      "gain_est_rel_err": 0.0004893178189764313
+     },
+     {
+      "gain": 1.2,
+      "seed": 0,
+      "seam_step_gain_off": 0.006885847644207218,
+      "seam_step_gain_on": 0.002313647728478074,
+      "gain_est_rel_err": 0.0003821762537462581
+     },
+     {
+      "gain": 1.2,
+      "seed": 1,
+      "seam_step_gain_off": 0.006707517725902776,
+      "seam_step_gain_on": 0.002069632838638063,
+      "gain_est_rel_err": 0.00023203670991867043
+     },
+     {
+      "gain": 1.2,
+      "seed": 2,
+      "seam_step_gain_off": 0.0069347805671530404,
+      "seam_step_gain_on": 0.0026924656432058118,
+      "gain_est_rel_err": 0.0005413481919296359
+     },
+     {
+      "gain": 1.3,
+      "seed": 0,
+      "seam_step_gain_off": 0.010231329014183704,
+      "seam_step_gain_on": 0.0024691462839453717,
+      "gain_est_rel_err": 0.0005377417091729786
+     },
+     {
+      "gain": 1.3,
+      "seed": 1,
+      "seam_step_gain_off": 0.010052762754827001,
+      "seam_step_gain_on": 0.002131313570528496,
+      "gain_est_rel_err": 0.00037196329882804857
+     },
+     {
+      "gain": 1.3,
+      "seed": 2,
+      "seam_step_gain_off": 0.010280851546436296,
+      "seam_step_gain_on": 0.00292425317089951,
+      "gain_est_rel_err": 0.0006313202250101124
+     }
+    ],
+    "summary": {
+     "1.15": {
+      "seam_step_gain_off": {
+       "median": 0.005320649788013277,
+       "max": 0.0053590461193071945
+      },
+      "seam_step_gain_on": {
+       "median": 0.0022362853403813327,
+       "max": 0.0025766093543106655
+      },
+      "gain_est_rel_err": {
+       "median": 0.0003060071865684799,
+       "max": 0.0004893178189764313
+      }
+     },
+     "1.2": {
+      "seam_step_gain_off": {
+       "median": 0.006885847644207218,
+       "max": 0.0069347805671530404
+      },
+      "seam_step_gain_on": {
+       "median": 0.002313647728478074,
+       "max": 0.0026924656432058118
+      },
+      "gain_est_rel_err": {
+       "median": 0.0003821762537462581,
+       "max": 0.0005413481919296359
+      }
+     },
+     "1.3": {
+      "seam_step_gain_off": {
+       "median": 0.010231329014183704,
+       "max": 0.010280851546436296
+      },
+      "seam_step_gain_on": {
+       "median": 0.0024691462839453717,
+       "max": 0.00292425317089951
+      },
+      "gain_est_rel_err": {
+       "median": 0.0005377417091729786,
+       "max": 0.0006313202250101124
+      }
+     }
+    }
+   }
+  }
+ },
+ "runtime": {
+  "sets": {
+   "synth_sea": {
+    "status": "ok",
+    "reason": null,
+    "runs": 3,
+    "n_images": 3,
+    "image_shape": [
+     300,
+     400
+    ],
+    "canvas": [
+     300,
+     880
+    ],
+    "corners": [
+     140,
+     122
+    ],
+    "matches": 38,
+    "stages_s": {
+     "harris": 0.01486258301883936,
+     "descriptors": 0.004677291959524155,
+     "matching": 0.00046374998055398464,
+     "ransac": 0.0005735408049076796,
+     "warp": 0.07665525004267693,
+     "blend": 0.045134040992707014
+    },
+    "blend_by_mode_s": {
+     "overwrite": 0.0273892090190202,
+     "feather": 0.045134040992707014,
+     "pyramid": 0.14812579192221165
+    },
+    "note": "harris..ransac on pair (0, 1); blend = gain + weight maps + blend (feather)"
+   },
+   "synth_lab7": {
+    "status": "ok",
+    "reason": null,
+    "runs": 3,
+    "n_images": 3,
+    "image_shape": [
+     240,
+     280
+    ],
+    "canvas": [
+     240,
+     616
+    ],
+    "corners": [
+     75,
+     105
+    ],
+    "matches": 33,
+    "stages_s": {
+     "harris": 0.010749916080385447,
+     "descriptors": 0.0034281250555068254,
+     "matching": 0.00022929185070097446,
+     "ransac": 0.002654625102877617,
+     "warp": 0.048200958175584674,
+     "blend": 0.029715291922912
+    },
+    "blend_by_mode_s": {
+     "overwrite": 0.01933270785957575,
+     "feather": 0.029715291922912,
+     "pyramid": 0.09619462513364851
+    },
+    "note": "harris..ransac on pair (0, 1); blend = gain + weight maps + blend (feather)"
+   }
+  }
+ },
+ "failure_cases": {
+  "flat": {
+   "description": "constant grey images",
+   "status": "failed",
+   "reason": "pair (0, 1) failed: too few corners in image 0 (0 found) and image 1 (0 found)",
+   "inliers": 0,
+   "corners": [
+    0,
+    0
+   ],
+   "corner_err_px": null
+  },
+  "blurred": {
+   "description": "overlapping views, Gaussian blur sigma 20 px",
+   "status": "failed",
+   "reason": "pair (0, 1) failed: too few corners in image 0 (6 found) and image 1 (6 found)",
+   "inliers": 0,
+   "corners": [
+    6,
+    6
+   ],
+   "corner_err_px": null
+  },
+  "rotation_15deg": {
+   "description": "second view rotated 15 deg (limit ~10 deg)",
+   "status": "failed",
+   "reason": "pair (0, 1) failed: only 5 inliers (need 12); images may not overlap enough",
+   "inliers": 5,
+   "corners": [
+    111,
+    126
+   ],
+   "corner_err_px": null
+  },
+  "too_small": {
+   "description": "80 x 104 px views (limit ~200 px per side)",
+   "status": "failed",
+   "reason": "pair (0, 1) failed: too few corners in image 0 (7 found) and image 1 (5 found)",
+   "inliers": 0,
+   "corners": [
+    7,
+    5
+   ],
+   "corner_err_px": null
+  }
+ },
+ "cv2_reference": {
+  "cv2_version": "5.0.0",
+  "sets": {
+   "synth_sea": {
+    "ours_size": [
+     307,
+     891
+    ],
+    "modes": {
+     "panorama": {
+      "status_code": 0,
+      "status": "OK",
+      "size": [
+       937,
+       2135
+      ]
+     },
+     "scans": {
+      "status_code": 0,
+      "status": "OK",
+      "size": [
+       302,
+       868
+      ]
+     }
+    }
+   },
+   "synth_lab7": {
+    "ours_size": [
+     245,
+     626
+    ],
+    "modes": {
+     "panorama": {
+      "status_code": 1,
+      "status": "ERR_NEED_MORE_IMGS",
+      "size": null
+     },
+     "scans": {
+      "status_code": 1,
+      "status": "ERR_NEED_MORE_IMGS",
+      "size": null
+     }
+    }
+   }
+  }
+ }
+}

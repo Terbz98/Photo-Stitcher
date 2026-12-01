@@ -1,0 +1,84 @@
+# Tests and app builds on macOS (Apple Silicon) and Windows. A tag v* also publishes a GitHub Release.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write            # release upload on tags
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest tests -q -p no:cacheprovider
+      - name: Real window (folder -> stitch -> save, quit cleanup)
+        env: { SEAMLINE_DESKTOP: '1' }
+        run: python -m pytest tests/test_desktop.py -q -k real_window -p no:cacheprovider
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: Seamline-macOS }
+          - { os: windows-latest, name: Seamline-Windows }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - name: Install (headless OpenCV: the app never opens OpenCV windows; smaller app)
+        shell: bash
+        run: |
+          python -m pip install -r requirements.txt -r packaging/requirements-build.txt
+          python -m pip uninstall -y opencv-python
+          python -m pip install "opencv-python-headless==$(grep opencv-python== requirements.txt | cut -d= -f3)"
+      - run: python -m PyInstaller packaging/seamline.spec --noconfirm
+
+      - name: Self-test the macOS app
+        if: runner.os == 'macOS'
+        run: dist/Seamline.app/Contents/MacOS/Seamline --self-test data/synth/sea/a.jpg data/synth/sea/b.jpg
+      - name: Self-test the Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # a windowed .exe does not block the shell: wait for it and read its output from files
+          $p = Start-Process dist\Seamline\Seamline.exe -ArgumentList '--self-test','data\synth\sea\a.jpg','data\synth\sea\b.jpg' `
+               -NoNewWindow -Wait -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Get-Content out.txt, err.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Zip (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/Seamline.app ${{ matrix.name }}.zip
+      - name: Zip (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist\Seamline -DestinationPath ${{ matrix.name }}.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.name }}', path: '${{ matrix.name }}.zip', if-no-files-found: error }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" Seamline-*.zip --repo "$GITHUB_REPOSITORY" --title "Seamline $GITHUB_REF_NAME" --generate-notes

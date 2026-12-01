@@ -1,0 +1,42 @@
+{
+ "sea": {
+  "corners_a": 176,
+  "corners_b": 203,
+  "matches": 68,
+  "inliers": 65,
+  "ransac_iters": 4,
+  "timing": {
+   "corners_s": 0.021373583003878593,
+   "match_s": 0.007223833003081381,
+   "ransac_s": 0.0006321669789031148
+  },
+  "inlier_rms_px": 0.4202011383330406,
+  "gain": 0.8013692631397403,
+  "canvas": [
+   402,
+   772
+  ],
+  "compose_s": 0.08049754204694182,
+  "true_gain_ratio": 0.8
+ },
+ "lab7": {
+  "corners_a": 110,
+  "corners_b": 114,
+  "matches": 44,
+  "inliers": 35,
+  "ransac_iters": 18,
+  "timing": {
+   "corners_s": 0.009687540936283767,
+   "match_s": 0.003385207965038717,
+   "ransac_s": 0.0013630000175908208
+  },
+  "inlier_rms_px": 0.3460585220347068,
+  "gain": 1.2516799148127093,
+  "canvas": [
+   281,
+   518
+  ],
+  "compose_s": 0.037074082996696234,
+  "true_gain_ratio": 1.25
+ }
+}

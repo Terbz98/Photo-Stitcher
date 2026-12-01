@@ -1,0 +1,1097 @@
+{
+ "summary": {
+  "cases": 72,
+  "pyr_over_feather": {
+   "min": 0.22442490348334065,
+   "median": 0.6683356427470813,
+   "max": 1.6791076863469014
+  },
+  "pyr_over_overwrite": {
+   "median": 0.028109578569175092,
+   "max": 0.19198006378214433
+  },
+  "pyramid_grey_levels_max": 3.439578269818585
+ },
+ "cases": [
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03861132835078974,
+    "feather": 0.001349764795456359,
+    "pyramid": 0.0007389584385411757
+   },
+   "pyr_over_feather": 0.5474720047734923,
+   "pyr_over_overwrite": 0.01913838425416569,
+   "pyramid_grey_levels": 0.18843440182799978
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11583398505236914,
+    "feather": 0.004049294386369156,
+    "pyramid": 0.0022168753156235487
+   },
+   "pyr_over_feather": 0.547472004773487,
+   "pyr_over_overwrite": 0.01913838425416589,
+   "pyramid_grey_levels": 0.5653032054840049
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03706729889048117,
+    "feather": 0.0012716389348642549,
+    "pyramid": 0.0005682085882970969
+   },
+   "pyr_over_feather": 0.44683170097945457,
+   "pyr_over_overwrite": 0.015329106929963325,
+   "pyramid_grey_levels": 0.1448931900157597
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11120189667144342,
+    "feather": 0.003814916804592857,
+    "pyramid": 0.0017046257648913174
+   },
+   "pyr_over_feather": 0.4468317009794508,
+   "pyr_over_overwrite": 0.01532910692996358,
+   "pyramid_grey_levels": 0.4346795700472859
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.033084026365150926,
+    "feather": 0.0011501749025254267,
+    "pyramid": 0.00042725107910747417
+   },
+   "pyr_over_feather": 0.37146618150801547,
+   "pyr_over_overwrite": 0.012914119774657153,
+   "pyramid_grey_levels": 0.10894902517240591
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09925207909545272,
+    "feather": 0.003450524707576244,
+    "pyramid": 0.0012817532373224619
+   },
+   "pyr_over_feather": 0.3714661815080308,
+   "pyr_over_overwrite": 0.012914119774657557,
+   "pyramid_grey_levels": 0.3268470755172278
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.04097056806434204,
+    "feather": 0.001529314549661598,
+    "pyramid": 0.0008754296605064422
+   },
+   "pyr_over_feather": 0.5724327024157029,
+   "pyr_over_overwrite": 0.021367281486837766,
+   "pyramid_grey_levels": 0.22323456342914277
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.12291170419302598,
+    "feather": 0.004587943648984936,
+    "pyramid": 0.002626288981519274
+   },
+   "pyr_over_feather": 0.5724327024156737,
+   "pyr_over_overwrite": 0.02136728148683736,
+   "pyramid_grey_levels": 0.6697036902874148
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03999588232187316,
+    "feather": 0.0012756218592868953,
+    "pyramid": 0.0006673613898187713
+   },
+   "pyr_over_feather": 0.5231655329204244,
+   "pyr_over_overwrite": 0.016685752409412436,
+   "pyramid_grey_levels": 0.1701771544037867
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11998764696561931,
+    "feather": 0.003826865577860648,
+    "pyramid": 0.002002084169456305
+   },
+   "pyr_over_feather": 0.5231655329204273,
+   "pyr_over_overwrite": 0.016685752409412384,
+   "pyramid_grey_levels": 0.5105314632113577
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03851346215325105,
+    "feather": 0.0014015616818845436,
+    "pyramid": 0.0004974969452372379
+   },
+   "pyr_over_feather": 0.3549590087025654,
+   "pyr_over_overwrite": 0.012917481769299792,
+   "pyramid_grey_levels": 0.12686172103549567
+  },
+  {
+   "image": "sea",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11554038645975313,
+    "feather": 0.004204685045653575,
+    "pyramid": 0.0014924908357117474
+   },
+   "pyr_over_feather": 0.35495900870257807,
+   "pyr_over_overwrite": 0.012917481769300083,
+   "pyramid_grey_levels": 0.3805851631064956
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03194828886325782,
+    "feather": 0.0017024353069558368,
+    "pyramid": 0.0011413971278524382
+   },
+   "pyr_over_feather": 0.6704496336447558,
+   "pyr_over_overwrite": 0.035726393132907465,
+   "pyramid_grey_levels": 0.29105626760237174
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09584486658977326,
+    "feather": 0.005107305920867774,
+    "pyramid": 0.0034241913835574827
+   },
+   "pyr_over_feather": 0.6704496336447542,
+   "pyr_over_overwrite": 0.03572639313290929,
+   "pyramid_grey_levels": 0.8731688028071581
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03296956722162032,
+    "feather": 0.001563644737813995,
+    "pyramid": 0.0012990044674597316
+   },
+   "pyr_over_feather": 0.830754221880198,
+   "pyr_over_overwrite": 0.03940010673260791,
+   "pyramid_grey_levels": 0.33124613920223156
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09890870166486085,
+    "feather": 0.004690934213442271,
+    "pyramid": 0.0038970134023794878
+   },
+   "pyr_over_feather": 0.8307542218802099,
+   "pyr_over_overwrite": 0.03940010673261091,
+   "pyramid_grey_levels": 0.9937384176067694
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.028902514836950857,
+    "feather": 0.0019031938840234847,
+    "pyramid": 0.0012679489732035606
+   },
+   "pyr_over_feather": 0.6662216518492735,
+   "pyr_over_overwrite": 0.043869849400874,
+   "pyramid_grey_levels": 0.32332698816690797
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.08670754451085246,
+    "feather": 0.005709581652070566,
+    "pyramid": 0.003803846919611527
+   },
+   "pyr_over_feather": 0.6662216518494085,
+   "pyr_over_overwrite": 0.043869849400883815,
+   "pyramid_grey_levels": 0.9699809645009394
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03229914960834809,
+    "feather": 0.0012802715377756508,
+    "pyramid": 0.0009810961414206912
+   },
+   "pyr_over_feather": 0.7663187944685952,
+   "pyr_over_overwrite": 0.030375293260572887,
+   "pyramid_grey_levels": 0.2501795160622763
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09689744882504406,
+    "feather": 0.0038408146133270867,
+    "pyramid": 0.002943288424262092
+   },
+   "pyr_over_feather": 0.7663187944685732,
+   "pyr_over_overwrite": 0.030375293260573148,
+   "pyramid_grey_levels": 0.7505385481868335
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03333246089111033,
+    "feather": 0.00122692893329207,
+    "pyramid": 0.0009353761284923419
+   },
+   "pyr_over_feather": 0.7623718889590126,
+   "pyr_over_overwrite": 0.028062018329459853,
+   "pyramid_grey_levels": 0.23852091276554718
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09999738267333083,
+    "feather": 0.0036807867998762847,
+    "pyramid": 0.002806128385477099
+   },
+   "pyr_over_feather": 0.7623718889590172,
+   "pyr_over_overwrite": 0.028062018329460637,
+   "pyramid_grey_levels": 0.7155627382966603
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03333252455737688,
+    "feather": 0.0013457057960931096,
+    "pyramid": 0.0008752067832186696
+   },
+   "pyr_over_feather": 0.6503700777388298,
+   "pyr_over_overwrite": 0.026256840573600535,
+   "pyramid_grey_levels": 0.22317772972076075
+  },
+  {
+   "image": "sea",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09999757367213068,
+    "feather": 0.004037117388279264,
+    "pyramid": 0.00262673164946617
+   },
+   "pyr_over_feather": 0.650645348359751,
+   "pyr_over_overwrite": 0.02626795384134645,
+   "pyramid_grey_levels": 0.6698165706138733
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03190094470269792,
+    "feather": 0.0012282193197494017,
+    "pyramid": 0.0008268161407192273
+   },
+   "pyr_over_feather": 0.6731828163132345,
+   "pyr_over_overwrite": 0.025918233720812096,
+   "pyramid_grey_levels": 0.21083811588340295
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09570283410809366,
+    "feather": 0.003684657959248187,
+    "pyramid": 0.0024804484221578535
+   },
+   "pyr_over_feather": 0.6731828163132844,
+   "pyr_over_overwrite": 0.025918233720813918,
+   "pyramid_grey_levels": 0.6325143476502526
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.02579340777245733,
+    "feather": 0.0013099156956444223,
+    "pyramid": 0.0005833249925328947
+   },
+   "pyr_over_feather": 0.4453149118469978,
+   "pyr_over_overwrite": 0.02261527432430932,
+   "pyramid_grey_levels": 0.14874787309588816
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07738022331737204,
+    "feather": 0.003929747086933309,
+    "pyramid": 0.0017499749775987143
+   },
+   "pyr_over_feather": 0.4453149118470007,
+   "pyr_over_overwrite": 0.022615274324309695,
+   "pyramid_grey_levels": 0.44624361928767214
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.023847651128742417,
+    "feather": 0.0010273282656356197,
+    "pyramid": 0.0003801030262058662
+   },
+   "pyr_over_feather": 0.36999179222494394,
+   "pyr_over_overwrite": 0.015938803538925746,
+   "pyramid_grey_levels": 0.09692627168249589
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.0715429533862269,
+    "feather": 0.003081984796906955,
+    "pyramid": 0.001140309078617719
+   },
+   "pyr_over_feather": 0.36999179222497147,
+   "pyr_over_overwrite": 0.015938803538927508,
+   "pyramid_grey_levels": 0.29077881504751835
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03407545176874476,
+    "feather": 0.0013161044034918827,
+    "pyramid": 0.0004739760834638635
+   },
+   "pyr_over_feather": 0.3601356261754859,
+   "pyr_over_overwrite": 0.013909605268934732,
+   "pyramid_grey_levels": 0.1208639012832852
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.10222635530623422,
+    "feather": 0.003948313210475615,
+    "pyramid": 0.001421928250391604
+   },
+   "pyr_over_feather": 0.3601356261754923,
+   "pyr_over_overwrite": 0.013909605268934873,
+   "pyramid_grey_levels": 0.362591703849859
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.031756538409857926,
+    "feather": 0.0011219476206317167,
+    "pyramid": 0.0003846078145306497
+   },
+   "pyr_over_feather": 0.342803716909792,
+   "pyr_over_overwrite": 0.01211113785661409,
+   "pyramid_grey_levels": 0.09807499270531568
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.09526961522957372,
+    "feather": 0.0033658428618951177,
+    "pyramid": 0.0011538234435919577
+   },
+   "pyr_over_feather": 0.34280371690979783,
+   "pyr_over_overwrite": 0.012111137856614185,
+   "pyramid_grey_levels": 0.2942249781159492
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03477184698581369,
+    "feather": 0.0011242515568010629,
+    "pyramid": 0.0004217623630924686
+   },
+   "pyr_over_feather": 0.3751494588031064,
+   "pyr_over_overwrite": 0.012129420771480454,
+   "pyramid_grey_levels": 0.10754940258857949
+  },
+  {
+   "image": "lab5",
+   "y0": 0,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.10431554095744079,
+    "feather": 0.0033727546704031986,
+    "pyramid": 0.0012652870892774577
+   },
+   "pyr_over_feather": 0.37514945880312073,
+   "pyr_over_overwrite": 0.012129420771480985,
+   "pyramid_grey_levels": 0.3226482077657517
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.04010285146350087,
+    "feather": 0.001481053453463886,
+    "pyramid": 0.0011291815552900734
+   },
+   "pyr_over_feather": 0.7624178267496997,
+   "pyr_over_overwrite": 0.028157138808889547,
+   "pyramid_grey_levels": 0.2879412965989687
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.1203085543905025,
+    "feather": 0.004443160360391617,
+    "pyramid": 0.0033875446658703876
+   },
+   "pyr_over_feather": 0.7624178267497443,
+   "pyr_over_overwrite": 0.028157138808890966,
+   "pyramid_grey_levels": 0.8638238897969488
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.02439548883296635,
+    "feather": 0.0015415450398980316,
+    "pyramid": 0.0009586345277935208
+   },
+   "pyr_over_feather": 0.6218660519039596,
+   "pyr_over_overwrite": 0.03929556543659373,
+   "pyramid_grey_levels": 0.2444518045873478
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07318646649889901,
+    "feather": 0.004624635119694169,
+    "pyramid": 0.0028759035833807785
+   },
+   "pyr_over_feather": 0.6218660519039964,
+   "pyr_over_overwrite": 0.0392955654365967,
+   "pyramid_grey_levels": 0.7333554137620986
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.02834573525722443,
+    "feather": 0.0034046707482123834,
+    "pyramid": 0.0007640929040601173
+   },
+   "pyr_over_feather": 0.22442490348334065,
+   "pyr_over_overwrite": 0.026956185723401697,
+   "pyramid_grey_levels": 0.1948436905353299
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.08503720577167301,
+    "feather": 0.01021401224463761,
+    "pyramid": 0.0022922787121808143
+   },
+   "pyr_over_feather": 0.2244249034833758,
+   "pyr_over_overwrite": 0.026956185723407224,
+   "pyramid_grey_levels": 0.5845310716061076
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.04226367223950388,
+    "feather": 0.001587747058385909,
+    "pyramid": 0.0007000144359740944
+   },
+   "pyr_over_feather": 0.4408853616052191,
+   "pyr_over_overwrite": 0.016563029166211225,
+   "pyramid_grey_levels": 0.17850368117339407
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.12679101671851153,
+    "feather": 0.004763241175157686,
+    "pyramid": 0.002100043307922304
+   },
+   "pyr_over_feather": 0.44088536160522734,
+   "pyr_over_overwrite": 0.016563029166211402,
+   "pyramid_grey_levels": 0.5355110435201875
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.04172655202544479,
+    "feather": 0.0015345944130654302,
+    "pyramid": 0.0005487313976879345
+   },
+   "pyr_over_feather": 0.35757421831858205,
+   "pyr_over_overwrite": 0.01315065278706275,
+   "pyramid_grey_levels": 0.13992650641042328
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.12517965607633424,
+    "feather": 0.004603783239196304,
+    "pyramid": 0.0016461941930638096
+   },
+   "pyr_over_feather": 0.35757421831858244,
+   "pyr_over_overwrite": 0.013150652787062815,
+   "pyramid_grey_levels": 0.41977951923127144
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.043736641284044045,
+    "feather": 0.0014221787011888343,
+    "pyramid": 0.00045227024243846563
+   },
+   "pyr_over_feather": 0.3180122456203301,
+   "pyr_over_overwrite": 0.01034076301152696,
+   "pyramid_grey_levels": 0.11532891182180874
+  },
+  {
+   "image": "lab5",
+   "y0": 116,
+   "x0": 100,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.1312099238521317,
+    "feather": 0.004266536103566476,
+    "pyramid": 0.001356810727315435
+   },
+   "pyr_over_feather": 0.318012245620341,
+   "pyr_over_overwrite": 0.010340763011527284,
+   "pyramid_grey_levels": 0.34598673546543596
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03733819143375317,
+    "feather": 0.002862977907433715,
+    "pyramid": 0.0035029805831666683
+   },
+   "pyr_over_feather": 1.2235443990228454,
+   "pyr_over_overwrite": 0.0938176287778102,
+   "pyramid_grey_levels": 0.8932600487075004
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.1120145743012594,
+    "feather": 0.008588933722301418,
+    "pyramid": 0.010509249485435045
+   },
+   "pyr_over_feather": 1.2235802283754351,
+   "pyr_over_overwrite": 0.09382037606258962,
+   "pyramid_grey_levels": 2.6798586187859366
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03943559628581087,
+    "feather": 0.0032712220940664793,
+    "pyramid": 0.0033856888198398587
+   },
+   "pyr_over_feather": 1.0349920373737405,
+   "pyr_over_overwrite": 0.08585362308970708,
+   "pyramid_grey_levels": 0.863350649059164
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11830678885743244,
+    "feather": 0.009813666282199256,
+    "pyramid": 0.0101551945446351
+   },
+   "pyr_over_feather": 1.034801291649313,
+   "pyr_over_overwrite": 0.0858378005413771,
+   "pyramid_grey_levels": 2.5895746088819505
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.042271930640507396,
+    "feather": 0.002399788832100152,
+    "pyramid": 0.003404616895102461
+   },
+   "pyr_over_feather": 1.4187152009216342,
+   "pyr_over_overwrite": 0.08054084219753997,
+   "pyramid_grey_levels": 0.8681773082511276
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.12681579192152198,
+    "feather": 0.007199366496301616,
+    "pyramid": 0.010213850685309004
+   },
+   "pyr_over_feather": 1.4187152009216308,
+   "pyr_over_overwrite": 0.08054084219755289,
+   "pyramid_grey_levels": 2.604531924753796
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.04198275013883559,
+    "feather": 0.0032712220940653257,
+    "pyramid": 0.003351712920231396
+   },
+   "pyr_over_feather": 1.0246057356704998,
+   "pyr_over_overwrite": 0.07983547788430702,
+   "pyramid_grey_levels": 0.854686794659006
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.1259482504165065,
+    "feather": 0.009813666282197904,
+    "pyramid": 0.010053496036378413
+   },
+   "pyr_over_feather": 1.0244383441706757,
+   "pyr_over_overwrite": 0.07982243503289525,
+   "pyramid_grey_levels": 2.5636414892764954
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.038112041965211556,
+    "feather": 0.0027429985743479763,
+    "pyramid": 0.003417385037926841
+   },
+   "pyr_over_feather": 1.2458573875632326,
+   "pyr_over_overwrite": 0.08966680507557716,
+   "pyramid_grey_levels": 0.8714331846713445
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.11433612589563451,
+    "feather": 0.008228995723043711,
+    "pyramid": 0.010252012557540482
+   },
+   "pyr_over_feather": 1.2458400639134741,
+   "pyr_over_overwrite": 0.08966555825844993,
+   "pyramid_grey_levels": 2.614263202172823
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03794755714779485,
+    "feather": 0.0020323397812220616,
+    "pyramid": 0.0034125173479185437
+   },
+   "pyr_over_feather": 1.6791076863469014,
+   "pyr_over_overwrite": 0.08992719438112359,
+   "pyramid_grey_levels": 0.8701919237192286
+  },
+  {
+   "image": "lab7",
+   "y0": 0,
+   "x0": 24,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.1138426714433843,
+    "feather": 0.006097019343667331,
+    "pyramid": 0.010235202169044348
+   },
+   "pyr_over_feather": 1.6787222726585476,
+   "pyr_over_overwrite": 0.08990655295834718,
+   "pyramid_grey_levels": 2.609976553106309
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.023429613909180216,
+    "feather": 0.002736517365485098,
+    "pyramid": 0.0044980187726754335
+   },
+   "pyr_over_feather": 1.6437018925615614,
+   "pyr_over_overwrite": 0.19198006378214433,
+   "pyramid_grey_levels": 1.1469947870322355
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07028884172754066,
+    "feather": 0.00820955209645556,
+    "pyramid": 0.013261894077859255
+   },
+   "pyr_over_feather": 1.615422366779915,
+   "pyr_over_overwrite": 0.18867708944850864,
+   "pyramid_grey_levels": 3.38178298985411
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.026402570961440622,
+    "feather": 0.003296165623944268,
+    "pyramid": 0.0038379985102427717
+   },
+   "pyr_over_feather": 1.164382785368089,
+   "pyr_over_overwrite": 0.14536457513353299,
+   "pyramid_grey_levels": 0.9786896201119067
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07920771288432185,
+    "feather": 0.009888496871832624,
+    "pyramid": 0.011356214432682345
+   },
+   "pyr_over_feather": 1.1484267608993752,
+   "pyr_over_overwrite": 0.1433725835420525,
+   "pyramid_grey_levels": 2.895834680333998
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.03057461714802784,
+    "feather": 0.0027500497091632646,
+    "pyramid": 0.0033535927434101944
+   },
+   "pyr_over_feather": 1.2194662271870587,
+   "pyr_over_overwrite": 0.10968551878094447,
+   "pyramid_grey_levels": 0.8551661495695996
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 0,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.0917238514440833,
+    "feather": 0.008250149127490681,
+    "pyramid": 0.01006077823023217
+   },
+   "pyr_over_feather": 1.2194662271871197,
+   "pyr_over_overwrite": 0.10968551878096201,
+   "pyramid_grey_levels": 2.5654984487092034
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 60,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.031019721175616202,
+    "feather": 0.0032961656239430875,
+    "pyramid": 0.0032989166871903457
+   },
+   "pyr_over_feather": 1.0008346253074405,
+   "pyr_over_overwrite": 0.10634901160180442,
+   "pyramid_grey_levels": 0.8412237552335381
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 60,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.0930591635268486,
+    "feather": 0.009888496871831236,
+    "pyramid": 0.009897712466724048
+   },
+   "pyr_over_feather": 1.0009319510348498,
+   "pyr_over_overwrite": 0.1063593534651582,
+   "pyramid_grey_levels": 2.5239166790146323
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 120,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.02396111007033042,
+    "feather": 0.0025987824134617097,
+    "pyramid": 0.0032905890955777914
+   },
+   "pyr_over_feather": 1.2662041571978164,
+   "pyr_over_overwrite": 0.13733041106690325,
+   "pyramid_grey_levels": 0.8391002193723368
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 120,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07188333021099114,
+    "feather": 0.007796347240385013,
+    "pyramid": 0.009862297437921594
+   },
+   "pyr_over_feather": 1.264989505192249,
+   "pyr_over_overwrite": 0.13719867191703403,
+   "pyramid_grey_levels": 2.5148858466700066
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 200,
+   "gain": 1.1,
+   "steps": {
+    "overwrite": 0.02444294007355362,
+    "feather": 0.004229568806742819,
+    "pyramid": 0.004492283586428375
+   },
+   "pyr_over_feather": 1.0621138446232945,
+   "pyr_over_overwrite": 0.18378654830025393,
+   "pyramid_grey_levels": 1.1455323145392358
+  },
+  {
+   "image": "lab7",
+   "y0": 93,
+   "x0": 24,
+   "overlap": 200,
+   "gain": 1.3,
+   "steps": {
+    "overwrite": 0.07332882022066095,
+    "feather": 0.012688706420234798,
+    "pyramid": 0.013488542234582686
+   },
+   "pyr_over_feather": 1.063035252598514,
+   "pyr_over_overwrite": 0.18394598732112408,
+   "pyramid_grey_levels": 3.439578269818585
+  }
+ ]
+}
