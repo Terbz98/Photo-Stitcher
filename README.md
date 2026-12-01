@@ -4,6 +4,9 @@ DSP Lab final project (P1). Feature detection, matching, RANSAC homographies, wa
 numpy code (OpenCV only reads and writes image files). The app adds photos by drag and drop, a folder or the
 camera, stitches them, previews the panorama and saves it.
 
+**Try it in the browser:** https://terbz98.github.io/Photo-Stitcher/ (nothing to install; stitching runs on your
+computer in Pyodide, photos are never uploaded; the first load takes a moment).
+
 ## Download (no Python needed)
 [Releases](../../releases): `Seamline-macOS.zip` (Apple Silicon) and `Seamline-Windows.zip`. Builds of every push
 are under [Actions](../../actions) → *build* → Artifacts.
