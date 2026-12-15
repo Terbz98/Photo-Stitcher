@@ -1,5 +1,6 @@
 """Panorama stitcher CLI: stitch.py IMG [IMG ...] [--blend feather|overwrite|pyramid|seam] [--out DIR]
-[--name NAME] [--width W] [--no-gain] [--seed S] [--fov DEG].
+[--name NAME] [--width W] [--no-gain | --rgb-gain] [--seed S] [--fov DEG] [--anms] [--orient]
+[--model homography|similarity|translation] [--retry].
 
 Images are given left to right (at least 2). Two images: the first is the reference and the metrics
 keep the H_ab / gain keys (plus `cylinder`: null, or the --fov and focal length used). Three or more: neighbouring pairs are matched (estimate_pair), composed
@@ -23,9 +24,9 @@ import cv2
 import numpy as np
 
 from blend import blend_feather, blend_overwrite, blend_pyramid, chain_gains
-from features import describe, match
+from features import ORIENT_BORDER, describe, match
 from harris import detect_corners
-from homography import apply_h, ransac
+from homography import MODELS, apply_h, ransac
 from imfilter import to_gray
 from cylinder import focal_from_fov, to_cylinder
 from seam import seam_labels
@@ -90,21 +91,27 @@ def plausible_h(H, shape, lo=MIN_AREA_RATIO, hi=MAX_AREA_RATIO):
     return lo <= area / ((w - 1) * (h - 1)) <= hi
 
 
-def estimate_pair(img_a, img_b, n_corners=500, ratio=0.7, thresh=3.0, seed=0):
-    """Homography H_ab (b -> a) plus everything needed for figures and metrics."""
+def estimate_pair(img_a, img_b, n_corners=500, ratio=0.7, thresh=3.0, seed=0, anms=False, orient=False,
+                  model='homography'):
+    """Homography H_ab (b -> a) plus everything needed for figures and metrics. anms: spread the corners
+    (harris.anms); orient: rotation-invariant descriptors (features.describe); model: the RANSAC model
+    (homography.MODELS; 'translation' or 'similarity' for images already on a cylinder)."""
     t = {}
     t0 = time.perf_counter()
     ga, gb = to_gray(img_a), to_gray(img_b)
-    pa, _ = detect_corners(ga, n_corners)
-    pb, _ = detect_corners(gb, n_corners)
+    kw = {'use_anms': anms}
+    if orient:
+        kw['border'] = ORIENT_BORDER
+    pa, _ = detect_corners(ga, n_corners, **kw)
+    pb, _ = detect_corners(gb, n_corners, **kw)
     t['corners_s'] = time.perf_counter() - t0
     t0 = time.perf_counter()
-    da, db = describe(ga, pa), describe(gb, pb)
+    da, db = describe(ga, pa, orient=orient), describe(gb, pb, orient=orient)
     m = match(da, db, ratio)
     t['match_s'] = time.perf_counter() - t0
     t0 = time.perf_counter()
     ma, mb = pa[m[:, 0]], pb[m[:, 1]]
-    H, inl, iters = ransac(mb, ma, thresh=thresh, seed=seed)
+    H, inl, iters = ransac(mb, ma, thresh=thresh, seed=seed, model=model)
     t['ransac_s'] = time.perf_counter() - t0
     info = {'corners_a': len(pa), 'corners_b': len(pb), 'matches': len(m),
             'inliers': int(inl.sum()), 'ransac_iters': iters, 'timing': t}
@@ -117,6 +124,40 @@ def estimate_pair(img_a, img_b, n_corners=500, ratio=0.7, thresh=3.0, seed=0):
     return (H if ok else None), {'pa': ma, 'pb': mb, 'inliers': inl}, info
 
 
+def retry_options(opts):
+    """The estimate_pair options to try in turn for one pair under --retry: as given first; then with
+    oriented descriptors (handheld roll); then, for a constrained model, the full homography (and with
+    oriented descriptors). Plain descriptors keep more matches when the photos are not rotated, so the
+    oriented ones are only the fallback."""
+    out = [dict(opts)]
+    out.append(dict(opts, orient=True))
+    if opts.get('model', 'homography') != 'homography':
+        out += [dict(opts, model='homography'), dict(opts, model='homography', orient=True)]
+    seen, uniq = set(), []
+    for o in out:
+        key = tuple(sorted(o.items()))
+        if key not in seen:
+            seen.add(key)
+            uniq.append(o)
+    return uniq
+
+
+def estimate_pair_retry(img_a, img_b, seed=0, retry=False, **opts):
+    """estimate_pair with opts; with retry=True a failed pair is tried again with each of retry_options in turn.
+    The info of the attempt that succeeded (or of the first attempt, if all fail) gains 'options': the options
+    used (and 'attempt', its index)."""
+    tries = retry_options(opts) if retry else [dict(opts)]
+    first = None
+    for k, o in enumerate(tries):
+        H, m, info = estimate_pair(img_a, img_b, seed=seed, **o)
+        info = dict(info, options=o, attempt=k)
+        if H is not None:
+            return H, m, info
+        if first is None:
+            first = (H, m, info)
+    return first
+
+
 def failure_reason(info, names=('first image', 'second image')):
     """Why estimate_pair returned no homography. names = labels of the two images (file names)."""
     if info.get('rejected'):
@@ -127,16 +168,17 @@ def failure_reason(info, names=('first image', 'second image')):
     return 'only %d inliers (need %d); images may not overlap enough' % (info['inliers'], MIN_INLIERS)
 
 
-def estimate_chain(imgs, seed=0):
+def estimate_chain(imgs, seed=0, **kw):
     """Homographies H_to_ref for images given left to right, reference = imgs[len // 2] (identity).
     Neighbours (i, i+1) are matched pairwise and composed outward from the reference. Raises
-    ValueError naming the first failing pair. The result feeds compose_many directly."""
+    ValueError naming the first failing pair. The result feeds compose_many directly. kw: estimate_pair
+    options (anms, orient, model) and retry (estimate_pair_retry)."""
     n = len(imgs)
     if n == 0:
         raise ValueError('need at least one image')
     H_pair = []                             # H_pair[i] maps image i+1 into image i
     for i in range(n - 1):
-        H, _, info = estimate_pair(imgs[i], imgs[i + 1], seed=seed)
+        H, _, info = estimate_pair_retry(imgs[i], imgs[i + 1], seed=seed, **kw)
         if H is None:
             raise ValueError('pair (%d, %d) failed: %s' % (i, i + 1, failure_reason(info, ('image %d' % i, 'image %d' % (i + 1)))))
         H_pair.append(H)
@@ -216,7 +258,8 @@ def check_image(im, i):
 
 def compose_many(imgs, Hs_to_ref, mode='feather', gain=True):
     """One panorama from N images. Hs_to_ref[i] maps image i into the reference frame; the
-    reference is the first image whose homography is the identity. Blending follows list order."""
+    reference is the first image whose homography is the identity. Blending follows list order.
+    gain: True (one luminance gain per image), 'rgb' (one gain per colour channel: [r, g, b] per image) or False."""
     if mode not in BLEND_MODES:
         raise ValueError('unknown blend mode %r' % (mode,))
     try:
@@ -241,8 +284,10 @@ def compose_many(imgs, Hs_to_ref, mode='feather', gain=True):
     t0 = time.perf_counter()
     T, size = canvas_for([im.shape[:2] for im in imgs], Hs)
     warped, masks = zip(*[warp_to_canvas(im, T @ H, size) for im, H in zip(imgs, Hs)])
-    gains = chain_gains(warped, masks, ref) if gain else [1.0] * len(imgs)
-    warped = [w * g for w, g in zip(warped, gains)]
+    if gain not in (True, False, 'rgb'):
+        raise ValueError('gain must be True, False or %r, got %r' % ('rgb', gain))
+    gains = chain_gains(warped, masks, ref, per_channel=gain == 'rgb') if gain else [1.0] * len(imgs)
+    warped = [w * np.asarray(g) for w, g in zip(warped, gains)]
     if mode == 'overwrite':
         out = blend_overwrite(warped, masks)
     elif mode == 'seam':                    # Lab 8 DP seam through each overlap, pyramid blend along it
@@ -330,7 +375,16 @@ def main():
     ap.add_argument('--name', default='pair')
     ap.add_argument('--width', type=int, default=800)
     ap.add_argument('--blend', choices=list(BLEND_MODES), default='feather')
-    ap.add_argument('--no-gain', action='store_true')
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument('--no-gain', action='store_true')
+    g.add_argument('--rgb-gain', action='store_true', help='one gain per colour channel (white balance), not one per image')
+    ap.add_argument('--anms', action='store_true', help='spread the corners over the image (adaptive non-maximal suppression)')
+    ap.add_argument('--orient', action='store_true', help='rotation-invariant descriptors (dominant gradient orientation)')
+    ap.add_argument('--retry', action='store_true',
+                    help='retry a pair that fails with oriented descriptors, then (for --model similarity or '
+                         'translation) with the full homography')
+    ap.add_argument('--model', choices=list(MODELS), default='homography',
+                    help='alignment model fitted by RANSAC; translation or similarity suit --fov (images on a cylinder)')
     ap.add_argument('--fov', type=float, default=None, metavar='DEG',
                     help='horizontal field of view of the camera; projects the images onto a cylinder first '
                          '(for wide panoramas from a camera turned about its vertical axis)')
@@ -342,6 +396,18 @@ def main():
         run(args)
     except (OSError, ValueError, MemoryError) as e:
         raise SystemExit('FAILED: %s' % ' '.join(str(e).split()))
+
+
+def gain_mode(args):
+    return False if args.no_gain else ('rgb' if args.rgb_gain else True)
+
+
+def pair_options(args):
+    return {'anms': args.anms, 'orient': args.orient, 'model': args.model, 'retry': args.retry}
+
+
+def fmt_gain(g):
+    return '%.2f' % g if np.isscalar(g) else '(%s)' % ' '.join('%.2f' % v for v in g)
 
 
 def same_file(a, b):
@@ -397,17 +463,17 @@ def load_all(args):
 
 def stitch_two(args, out):
     (a, b), cyl = load_all(args)
-    H, m, info = estimate_pair(a, b, seed=args.seed)
+    H, m, info = estimate_pair_retry(a, b, seed=args.seed, **pair_options(args))
     if H is None:
         names = [str(p) for p in args.images]
         raise ValueError('pair (0, 1) %s -> %s: %s' % (names[0], names[1], failure_reason(info, names)))
-    pano, cinfo = compose(a, b, H, args.blend, not args.no_gain)
+    pano, cinfo = compose(a, b, H, args.blend, gain_mode(args))
     info.update(cinfo)
     info['cylinder'] = cyl
     info['H_ab'] = H.tolist()
     save(out / (args.name + '_pano.jpg'), pano)
     match_figure(out / (args.name + '_matches.png'), a, b, m, pano,
-                 '%s blend, gain %.2f' % (args.blend, info['gain']))
+                 '%s blend, gain %s' % (args.blend, fmt_gain(info['gain'])))
     (out / (args.name + '_metrics.json')).write_text(json.dumps(info, indent=1, allow_nan=False))
     print(json.dumps({k: v for k, v in info.items() if k != 'H_ab'}, indent=1))
 
@@ -417,7 +483,7 @@ def stitch_many(args, out):
     imgs, cyl = load_all(args)
     H_pair, matches, pair_info = [], [], []
     for i in range(len(imgs) - 1):
-        H, m, info = estimate_pair(imgs[i], imgs[i + 1], seed=args.seed)
+        H, m, info = estimate_pair_retry(imgs[i], imgs[i + 1], seed=args.seed, **pair_options(args))
         if H is None:
             raise ValueError('pair (%d, %d) %s -> %s: %s' % (i, i + 1, names[i], names[i + 1],
                                                               failure_reason(info, names[i:i + 2])))
@@ -429,14 +495,14 @@ def stitch_many(args, out):
     except ChainError as e:
         i, j = e.pair
         raise ValueError('pair (%d, %d) %s -> %s: chain index %d: %s' % (i, j, names[i], names[j], e.index, e.why)) from None
-    pano, cinfo = compose_many(imgs, Hs, args.blend, not args.no_gain)
+    pano, cinfo = compose_many(imgs, Hs, args.blend, gain_mode(args))
     info = {'blend': args.blend, 'cylinder': cyl, 'inputs': names, 'reference': cinfo['reference'],
             'canvas': cinfo['canvas'], 'gains': cinfo['gains'], 'compose_s': cinfo['compose_s'],
             'Hs_to_ref': [H.tolist() for H in Hs], 'pairs': pair_info}
     save(out / (args.name + '_pano.jpg'), pano)
     match_figure_chain(out / (args.name + '_matches.png'), imgs, matches, pano,
                        '%s blend, reference image %d, gains %s'
-                       % (args.blend, info['reference'], ', '.join('%.2f' % g for g in info['gains'])))
+                       % (args.blend, info['reference'], ', '.join(fmt_gain(g) for g in info['gains'])))
     (out / (args.name + '_metrics.json')).write_text(json.dumps(info, indent=1, allow_nan=False))
     print(json.dumps({k: v for k, v in info.items() if k not in ('Hs_to_ref', 'pairs')}, indent=1))
 

@@ -46,30 +46,37 @@ a tag `v*` attaches the zips to a GitHub Release. Specs: `SPEC.md` (pipeline), `
     python capture.py --set myset [--fov 69.4]  # camera: SPACE save, U undo, ENTER stitch, Q quit
     python evaluate.py [--sets synth_sea myset]     # blend/gain ablation, runtime, failures, cv2
     python eval_extensions.py                       # seam ghosting + planar vs cylinder
+    python eval_robust.py [--sets myset] [--fov 69.4]   # before/after: --anms, --orient, --model, --rgb-gain
 
 `stitch.py` options: `--width 800`, `--blend feather|overwrite|pyramid|seam`, `--no-gain`, `--fov DEG`
-(cylindrical projection for wide turns), `--seed 0`, `--out DIR`.
+(cylindrical projection for wide turns), `--seed 0`, `--out DIR`. Off by default (added after the proposal
+review): `--anms` (spread the corners: adaptive non-maximal suppression), `--orient` (rotation-invariant
+descriptor: dominant gradient orientation), `--model homography|similarity|translation` (RANSAC model; similarity
+suits `--fov`), `--rgb-gain` (one gain per colour channel: white balance), `--retry` (a pair that fails is
+tried again with oriented descriptors, then with the full homography). The app (all three versions) runs
+`stitch.py` with `--anms --rgb-gain --retry`, plus `--model similarity` under Wide turn (`photos.stitch_args`):
+the oriented descriptor only as a retry, because it finds fewer matches on photos that are not rotated.
 
 ## Files
 | File | Purpose |
 |---|---|
 | `imfilter.py` | `my_imfilter` (from Lab 6), reflect-padded wrapper, separable Gaussian |
-| `harris.py` | Harris response (from Lab 7 `find_corners`, no plotting), NMS, sub-pixel corners |
-| `features.py` | 8x8 patch descriptor from a 40x40 window, SSD + ratio test + mutual check |
-| `homography.py` | Normalized DLT, RANSAC |
+| `harris.py` | Harris response (from Lab 7 `find_corners`, no plotting), NMS, ANMS, sub-pixel corners |
+| `features.py` | 8x8 patch descriptor from a 40x40 window (optionally oriented), SSD + ratio test + mutual check |
+| `homography.py` | Normalized DLT, translation and similarity fits, RANSAC |
 | `warp.py` | Bilinear sampling, canvas sizing, inverse warp, feather weight |
-| `blend.py` | Gain compensation, overwrite, feather and Laplacian pyramid blends |
+| `blend.py` | Gain compensation (luminance or per channel), overwrite, feather and Laplacian pyramid blends |
 | `seam.py` | `findOptSeam` (from Lab 8) and `seam_labels`: minimum-difference seam through each overlap |
 | `cylinder.py` | `to_cylinder`, `focal_from_fov`: cylindrical projection |
 | `capture.py` | Live capture: preview with a ghost of the last frame, saves data/SET/NN.jpg, stitches |
-| `metrics.py` | Overlap misalignment, seam step |
+| `metrics.py` | Overlap misalignment, seam step; real photos: overlap photometric error, overlap sharpness |
 | `app.py` | GUI server: stdlib HTTP on 127.0.0.1, JSON API, runs `stitch.py` per job |
 | `desktop.py` | Native window (pywebview) around `app.py`; native Save / folder dialogs; entry of the packaged app |
 | `gui/` | GUI front end: `index.html`, `app.css` (OKLCH palette, light/dark), `app.js`, `logic.js` (pure helpers) |
 | `stitch.py` | Pipeline + CLI + match figure |
 | `synth.py` | Synthetic pairs and chains with known homographies; rotation views on a cylinder |
 | `eval_m1.py`, `demo_m2.py`, `eval_chain.py`, `eval_blend.py`, `demo_chain.py`, `demo_blend.py` | Milestone scripts |
-| `evaluate.py`, `eval_extensions.py` | Evaluation (Task 6; Tasks 7-8) |
+| `evaluate.py`, `eval_extensions.py`, `eval_robust.py` | Evaluation (Task 6; Tasks 7-8; proposal-review ablation) |
 
 Convention: points are (x, y); `H_ab` maps image b coordinates into image a coordinates.
 
@@ -79,7 +86,7 @@ Convention: points are (x, y); `H_ab` maps image b coordinates into image a coor
 - Real photo sets go in `data/<set>/` as 00.jpg, 01.jpg, ... (left to right): `data/PHOTO_PROTOCOL.md`.
 
 ## Known limits
-- Rotation between shots up to ~10 deg, scale change up to ~1.2x (descriptor is axis-aligned, single scale).
+- Rotation between shots up to ~10 deg (up to ~30 deg with `--orient`), scale change up to ~1.2x (single scale).
 - Needs texture; blurred or flat scenes fail with a clear message.
 - Images under ~200 px per side yield too few corners.
 - Alpha channels are ignored. Canvas limited to 16 MP.

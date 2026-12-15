@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 import stitch
-from photos import check_photo, failure_message, parse_job
+from photos import check_photo, failure_message, parse_job, stitch_args
 
 _work = Path('/tmp/seamline')
 _photos = {}                                # id -> (stored path, original name)
@@ -47,9 +47,7 @@ def run_job(job_json):
         return json.dumps({'state': 'failed', 'error': str(e)})
     names = [_photos[i] for i in ids]
     out = _work / 'jobs' / str(req.get('id', 'job'))
-    argv = ['stitch.py', *(str(p) for p, _ in names), '--out', str(out), '--name', 'pano', '--blend', blend]
-    if fov is not None:
-        argv += ['--fov', str(fov)]
+    argv = ['stitch.py', *(str(p) for p, _ in names), '--out', str(out), '--name', 'pano', *stitch_args(blend, fov)]
     saved = sys.argv, stitch.match_figure, stitch.match_figure_chain
     sys.argv = argv
     stitch.match_figure = stitch.match_figure_chain = lambda *a, **k: None    # keeps matplotlib out of the page

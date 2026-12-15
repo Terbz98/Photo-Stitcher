@@ -42,7 +42,7 @@ def test_stitch_cmd_frozen_reruns_the_app(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, 'frozen', True, raising=False)
     cmd = app.stitch_cmd(['a.jpg', 'b.jpg'], tmp_path, 'seam', None)
     assert cmd == [sys.executable, '--stitch', 'a.jpg', 'b.jpg', '--out', str(tmp_path), '--name', 'pano',
-                   '--blend', 'seam']
+                   '--blend', 'seam', '--anms', '--rgb-gain', '--retry']
 
 
 def test_stitch_entry_runs_the_cli(tmp_path):

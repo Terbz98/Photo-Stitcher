@@ -4,9 +4,13 @@ from imfilter import filter_reflect, to_gray
 MIN_OVERLAP_PX = 100
 
 
-def gain_for(ref, ref_mask, img, img_mask, lo=0.5, hi=2.0):
-    """Scalar gain that matches img to ref by mean luminance in the overlap; 1.0 if undefined."""
+def gain_for(ref, ref_mask, img, img_mask, lo=0.5, hi=2.0, per_channel=False):
+    """Scalar gain that matches img to ref by mean luminance in the overlap; 1.0 if undefined.
+    per_channel=True: a list of one gain per colour channel instead, each from that channel's overlap mean
+    (also corrects white-balance shifts between photos, which a luminance gain cannot)."""
     ov = np.asarray(ref_mask, dtype=bool) & np.asarray(img_mask, dtype=bool)
+    if per_channel:
+        return [gain_for(ref[..., c], ref_mask, img[..., c], img_mask, lo, hi) for c in range(img.shape[2])]
     if ov.sum() < MIN_OVERLAP_PX:
         return 1.0
     mr, mi = np.nanmean(to_gray(ref)[ov]), np.nanmean(to_gray(img)[ov])
@@ -77,7 +81,7 @@ def chain_gains(warped, masks, ref, **kw):
     """One gain per image, chained outward from ref. Each step adds the placed image with the
     largest overlap with the composite so far and matches it to that composite (gain_for)."""
     masks = [np.asarray(m, dtype=bool) for m in masks]
-    gains = [1.0] * len(warped)
+    gains = [[1.0] * warped[ref].shape[2] if kw.get('per_channel') else 1.0] * len(warped)
     comp = warped[ref].copy()
     cmask = masks[ref].copy()
     todo = [i for i in range(len(warped)) if i != ref]
@@ -85,7 +89,7 @@ def chain_gains(warped, masks, ref, **kw):
         k = max(todo, key=lambda i: (int((masks[i] & cmask).sum()), -i))
         todo.remove(k)
         gains[k] = gain_for(comp, cmask, warped[k], masks[k], **kw)
-        comp[masks[k]] = (warped[k] * gains[k])[masks[k]]
+        comp[masks[k]] = (warped[k] * np.asarray(gains[k]))[masks[k]]
         cmask |= masks[k]
     return gains
 

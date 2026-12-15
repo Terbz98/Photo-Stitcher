@@ -1,0 +1,292 @@
+"""Robustness options from the proposal review: ANMS, oriented descriptors, constrained RANSAC models,
+per-channel gain, real-photo metrics, and the eval_robust.py ablation script."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+import stitch
+from blend import chain_gains, gain_for
+from eval_m1 import corner_error
+from features import describe, orientations
+from harris import anms, detect_corners
+from homography import apply_h, fit_similarity, fit_translation, ransac
+from imfilter import to_gray
+from metrics import overlap_photometric_error, overlap_sharpness
+from synth import make_chain, make_pair
+from warp import canvas_for, warp_to_canvas
+
+ROOT = Path(__file__).resolve().parent.parent
+CODE = ROOT / 'code'
+PY = sys.executable
+
+
+def sim(deg, s, tx, ty):
+    th = np.deg2rad(deg)
+    return np.array([[s * np.cos(th), -s * np.sin(th), tx], [s * np.sin(th), s * np.cos(th), ty], [0, 0, 1.0]])
+
+
+# --- ANMS ----------------------------------------------------------------------------------------
+
+def test_anms_keeps_all_when_few():
+    pts = np.array([[0.0, 0], [5, 5]])
+    assert list(anms(pts, np.array([2.0, 1.0]), 5)) == [0, 1]
+
+
+def test_anms_prefers_isolated_corners():
+    # a tight cluster of strong corners and two weaker isolated ones: ANMS keeps the isolated ones
+    cluster = np.array([[10.0 + i, 10.0] for i in range(5)])
+    far = np.array([[200.0, 200.0], [10.0, 200.0]])
+    pts = np.vstack([cluster, far])
+    resp = np.array([10, 8, 6, 4, 3, 1, 1.1])           # each cluster corner > 1/0.9 x weaker than the last
+    keep = anms(pts, resp, 3)
+    assert set(keep) == {0, 5, 6}
+
+
+def test_detect_corners_anms_spreads_corners():
+    # strong texture on the left half, weak texture on the right half
+    r = np.random.default_rng(0)
+    from imfilter import gaussian_blur
+    img = gaussian_blur(r.random((240, 480)), 1.5)
+    img = (img - img.mean()) / img.std()
+    img[:, 240:] *= 0.3
+    img = img * 0.2 + 0.5
+    n = 150
+    top, _ = detect_corners(img, n)
+    spread, _ = detect_corners(img, n, use_anms=True)
+    assert len(top) == len(spread) == n
+    assert np.mean(spread[:, 0] >= 240) > np.mean(top[:, 0] >= 240) + 0.2
+
+
+def test_detect_corners_default_unchanged_by_anms_option(textured):
+    g = to_gray(textured)
+    a, ra = detect_corners(g, 100)
+    b, rb = detect_corners(g, 100, use_anms=False)
+    assert np.array_equal(a, b) and np.array_equal(ra, rb)
+
+
+# --- orientation ---------------------------------------------------------------------------------
+
+def test_orientation_turns_with_the_image(textured):
+    g = to_gray(textured)
+    h, w = g.shape
+    pts, _ = detect_corners(g, 30, border=30)
+    rot = np.rot90(g)                                   # counter-clockwise: (x, y) -> (y, w - 1 - x)
+    pr = np.stack([pts[:, 1], w - 1 - pts[:, 0]], axis=1)
+    d = np.angle(np.exp(1j * (orientations(rot, pr) - orientations(g, pts))))
+    assert np.median(np.abs(np.abs(d) - np.pi / 2)) < 0.05
+
+
+def test_oriented_descriptor_is_rotation_invariant(textured):
+    g = to_gray(textured)
+    h, w = g.shape
+    pts, _ = detect_corners(g, 30, border=30)
+    rot = np.rot90(g)
+    pr = np.stack([pts[:, 1], w - 1 - pts[:, 0]], axis=1)
+    plain = np.abs(describe(g, pts) - describe(rot, pr)).mean()
+    oriented = np.abs(describe(g, pts, orient=True) - describe(rot, pr, orient=True)).mean()
+    assert oriented < 0.25 * plain
+
+
+def test_orient_stitches_a_30_degree_pair_the_plain_descriptor_cannot():
+    base = stitch.load(ROOT / 'data' / 'base' / 'lab7.jpg', width=0)
+    a, b, H = make_pair(base, size=(240, 320), overlap=0.5, rot_deg=30, seed=0)
+    assert stitch.estimate_pair(a, b)[0] is None
+    He, _, _ = stitch.estimate_pair(a, b, orient=True)
+    assert He is not None and corner_error(He, H, a.shape) < 5
+
+
+# --- RANSAC models -------------------------------------------------------------------------------
+
+def test_fit_translation_and_similarity_exact(rng):
+    src = rng.uniform(0, 300, (10, 2))
+    T = sim(0, 1, 12.5, -7)
+    assert np.allclose(fit_translation(src, apply_h(T, src)), T)
+    S = sim(8, 1.07, 30, -4)
+    assert np.allclose(fit_similarity(src, apply_h(S, src)), S)
+
+
+def test_fit_similarity_needs_distinct_points():
+    with pytest.raises(np.linalg.LinAlgError):
+        fit_similarity(np.ones((3, 2)), np.ones((3, 2)))
+    with pytest.raises(ValueError):
+        fit_similarity(np.zeros((1, 2)), np.zeros((1, 2)))
+
+
+@pytest.mark.parametrize('model,M', [('translation', sim(0, 1, 40, 3)), ('similarity', sim(5, 0.95, 40, 3))])
+def test_ransac_constrained_models_reject_outliers(rng, model, M):
+    src = rng.uniform(0, 400, (60, 2))
+    dst = apply_h(M, src)
+    dst[:20] = rng.uniform(0, 400, (20, 2))             # one third outliers
+    H, inl, _ = ransac(src, dst, model=model)
+    assert np.allclose(H, M, atol=1e-6)
+    assert inl[20:].all() and inl[:20].sum() <= 1
+
+
+def test_ransac_unknown_model():
+    with pytest.raises(ValueError, match='unknown model'):
+        ransac(np.zeros((5, 2)), np.zeros((5, 2)), model='affine')
+
+
+# --- per-channel gain ----------------------------------------------------------------------------
+
+def test_gain_for_per_channel(rng):
+    ref = rng.uniform(0.2, 0.8, (20, 20, 3))
+    img = ref / np.array([1.1, 1.0, 0.8])
+    m = np.ones((20, 20), bool)
+    assert np.allclose(gain_for(ref, m, img, m, per_channel=True), [1.1, 1.0, 0.8])
+    assert np.isscalar(gain_for(ref, m, img, m))
+
+
+def test_compose_many_rgb_gain_removes_white_balance_step():
+    base = stitch.load(ROOT / 'data' / 'base' / 'sea.jpg', width=0) * 0.7
+    imgs, Hs = make_chain(base, 3, size=(240, 320), overlap=0.4, seed=0)
+    wb = [(1.0, 1.0, 1.0), (1.12, 1.0, 0.85), (0.88, 1.0, 1.15)]
+    imgs = [np.clip(im * np.array(w), 0, 1) for im, w in zip(imgs, wb)]
+    _, info = stitch.compose_many(imgs, Hs, 'feather', 'rgb')
+    assert np.allclose(info['gains'][1], [1, 1, 1])
+    assert np.allclose(info['gains'][2], [1.12 / 0.88, 1.0, 0.85 / 1.15], atol=0.02)
+    _, lum = stitch.compose_many(imgs, Hs, 'feather', True)
+    assert np.isscalar(lum['gains'][2])
+
+
+def test_compose_many_rejects_unknown_gain(textured):
+    with pytest.raises(ValueError, match='gain must be'):
+        stitch.compose_many([textured], [np.eye(3)], 'feather', 'lab')
+
+
+def test_chain_gains_default_is_scalar(textured):
+    m = np.ones(textured.shape[:2], bool)
+    assert chain_gains([textured, textured * 0.5], [m, m], 0) == [1.0, 2.0]
+
+
+# --- real-photo metrics --------------------------------------------------------------------------
+
+def warped_chain(shift=0.0):
+    base = stitch.load(ROOT / 'data' / 'base' / 'sea.jpg', width=0) * 0.7
+    imgs, Hs = make_chain(base, 3, size=(240, 320), overlap=0.4, seed=0)
+    Hs[2] = sim(0, 1, shift, 0) @ Hs[2]
+    T, size = canvas_for([im.shape[:2] for im in imgs], Hs)
+    w, m = zip(*[warp_to_canvas(im, T @ H, size) for im, H in zip(imgs, Hs)])
+    pano, info = stitch.compose_many(imgs, Hs, 'feather')
+    return pano, list(w), list(m), info['gains']
+
+
+def test_photometric_error_and_sharpness_detect_misalignment():
+    p0, w0, m0, g0 = warped_chain(0)
+    p4, w4, m4, g4 = warped_chain(4)
+    e0, e4 = overlap_photometric_error(w0, m0, g0), overlap_photometric_error(w4, m4, g4)
+    s0, s4 = overlap_sharpness(p0, w0, m0), overlap_sharpness(p4, w4, m4)
+    assert len(e0) == len(s0) == 2
+    assert e4[1] > 1.5 * e0[1] and abs(e4[0] - e0[0]) < 1e-3     # only pair (1, 2) was shifted
+    assert s0[1] > 0.9 and s4[1] < s0[1] - 0.1
+
+
+def test_metrics_none_without_overlap():
+    a = np.zeros((10, 20, 3))
+    m1 = np.zeros((10, 20), bool)
+    m1[:, :5] = True
+    m2 = np.zeros((10, 20), bool)
+    m2[:, 15:] = True
+    assert overlap_photometric_error([a, a], [m1, m2], [1.0, 1.0]) == [None]
+    assert overlap_sharpness(a, [a, a], [m1, m2]) == [None]
+
+
+# --- CLIs ----------------------------------------------------------------------------------------
+
+def run(args, cwd=CODE):
+    return subprocess.run([PY, *map(str, args)], cwd=cwd, capture_output=True, text=True, timeout=600)
+
+
+def test_stitch_cli_new_options(tmp_path):
+    imgs = [ROOT / 'data' / 'synth' / 'sea' / n for n in ('a.jpg', 'b.jpg')]
+    r = run(['stitch.py', *imgs, '--out', tmp_path, '--name', 'x', '--anms', '--orient', '--rgb-gain'])
+    assert r.returncode == 0, r.stderr
+    info = json.loads((tmp_path / 'x_metrics.json').read_text())
+    assert len(info['gain']) == 3
+    r = run(['stitch.py', *imgs, '--out', tmp_path, '--name', 'y', '--fov', '60', '--model', 'similarity'])
+    assert r.returncode == 0, r.stderr
+    r = run(['stitch.py', *imgs, '--out', tmp_path, '--no-gain', '--rgb-gain'])
+    assert r.returncode == 2
+
+
+def test_eval_robust_quick(tmp_path):
+    r = run(['eval_robust.py', '--quick', '--out', tmp_path, '--data', ROOT / 'data' / 'synth', '--sets', 'sea'])
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / 'robust_metrics.json').read_text())
+    assert (tmp_path / 'robust_ablation.png').is_file()
+    rot = {row['rot_deg']: row for row in res['rotation']['sea']}
+    assert rot[30]['plain']['success'] == 0 and rot[30]['orient']['success'] == 1
+    cl = res['clustering']['rows'][1]
+    assert cl['top500']['success'] == 0 and cl['anms']['success'] == 1
+    hand = res['cylinder']['rows']['handheld'][0]
+    assert hand['similarity']['worst_corner_px_max'] < hand['homography']['worst_corner_px_max']
+    wb = res['white_balance']['rows'][0]
+    assert wb['rgb']['worst_channel_step'] < 0.01 < wb['luminance']['worst_channel_step']
+    assert res['real']['sea']['configs']['baseline']['status'] == 'ok'
+
+
+def test_eval_robust_bad_set_writes_nothing(tmp_path):
+    r = run(['eval_robust.py', '--quick', '--out', tmp_path, '--sets', 'no_such_set'])
+    assert r.returncode == 1 and r.stderr.startswith('FAILED:')
+    assert not any(tmp_path.iterdir())
+
+
+# --- the app turns the options on -------------------------------------------------------------------
+
+def test_app_jobs_use_the_robust_options():
+    from photos import stitch_args
+    assert stitch_args('seam', None) == ['--blend', 'seam', '--anms', '--rgb-gain', '--retry']
+    assert stitch_args('pyramid', 65.0)[-4:] == ['--fov', '65.0', '--model', 'similarity']
+
+
+def test_web_job_passes_the_robust_options(tmp_path, monkeypatch):
+    import shutil
+    import webstitch
+    seen = {}
+
+    def fake_main():
+        seen['argv'] = list(sys.argv)
+        raise SystemExit('FAILED: stop here')
+    webstitch.reset(tmp_path)
+    monkeypatch.setattr(webstitch.stitch, 'main', fake_main)
+    ids = []
+    for k, n in enumerate(('a.jpg', 'b.jpg')):
+        pid = '%032x' % (k + 1)
+        shutil.copy(ROOT / 'data' / 'synth' / 'sea' / n, tmp_path / n)
+        ids.append(json.loads(webstitch.add_photo(pid, n, str(tmp_path / n)))['id'])
+    r = json.loads(webstitch.run_job(json.dumps({'id': 'j' * 32, 'photos': ids, 'blend': 'feather', 'fov': 60})))
+    webstitch.reset(tmp_path)
+    assert r['state'] == 'failed'
+    i = seen['argv'].index('--blend')
+    assert seen['argv'][i:] == ['--blend', 'feather', '--anms', '--rgb-gain', '--retry', '--fov', '60',
+                                '--model', 'similarity']
+
+
+# --- retry (the app's way of using the oriented descriptor and the constrained model) ------------------
+
+def test_retry_options_order():
+    assert stitch.retry_options({'anms': True, 'model': 'homography'}) == [
+        {'anms': True, 'model': 'homography'}, {'anms': True, 'model': 'homography', 'orient': True}]
+    assert [(o.get('orient', False), o['model']) for o in stitch.retry_options({'model': 'similarity'})] == [
+        (False, 'similarity'), (True, 'similarity'), (False, 'homography'), (True, 'homography')]
+
+
+def test_retry_rescues_a_rotated_pair_and_keeps_plain_first():
+    base = stitch.load(ROOT / 'data' / 'base' / 'lab7.jpg', width=0)
+    a, b, H = make_pair(base, size=(240, 320), overlap=0.5, rot_deg=30, seed=0)
+    assert stitch.estimate_pair_retry(a, b)[0] is None
+    He, _, info = stitch.estimate_pair_retry(a, b, retry=True)
+    assert He is not None and corner_error(He, H, a.shape) < 5 and info['options']['orient'] is True
+    a, b, H = make_pair(base, size=(240, 320), overlap=0.4, rot_deg=3, seed=0)
+    He, _, info = stitch.estimate_pair_retry(a, b, retry=True)
+    assert He is not None and info['attempt'] == 0 and 'orient' not in info['options']
+
+
+def test_retry_failure_reports_the_first_attempt(textured):
+    flat = np.full_like(textured, 0.5)
+    H, _, info = stitch.estimate_pair_retry(textured, flat, retry=True)
+    assert H is None and info['attempt'] == 0 and 'too few corners' in stitch.failure_reason(info)

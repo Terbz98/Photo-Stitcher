@@ -4,7 +4,7 @@ Added 2026-11-25. Reference flow: LocalSend / Google Drive upload screen.
 
 ## Objective
 One window for the demo and for real tests: add photos (drag and drop files or folders, browse, or the laptop /
-Continuity camera), stitch them with our own pipeline (`stitch.py`, unchanged), preview, download, start over.
+Continuity camera), stitch them with our own pipeline (`stitch.py`, with the options of `photos.stitch_args`), preview, download, start over.
 
 ## Decisions
 - Local web app: `code/app.py` (Python stdlib `http.server`, bound to 127.0.0.1) serves `code/gui/` and a JSON API.
