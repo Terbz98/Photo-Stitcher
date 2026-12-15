@@ -284,7 +284,7 @@ def wait(srv, jid, timeout=60):
 def test_stitch_cmd(tmp_path):
     cmd = app.stitch_cmd(['a.jpg', 'b.jpg'], tmp_path, 'seam', None)
     assert cmd == [sys.executable, str(Path(app.__file__).resolve().parent / 'stitch.py'), 'a.jpg', 'b.jpg',
-                   '--out', str(tmp_path), '--name', 'pano', '--blend', 'seam', '--anms', '--rgb-gain', '--retry']
+                   '--out', str(tmp_path), '--name', 'pano', '--blend', 'seam', '--anms', '--rgb-gain', '--retry', '--best-effort']
     assert app.stitch_cmd(['a'], tmp_path, 'feather', 90.5)[-4:] == ['--fov', '90.5', '--model', 'similarity']
 
 
@@ -305,7 +305,8 @@ def test_job_done_end_to_end(srv, chain_jpgs):
     assert body['elapsed_s'] == wait(srv, jid)['elapsed_s']        # the clock stops when the job ends
 
 
-def test_job_failed_error_uses_original_names(srv):
+def test_job_failed_error_uses_original_names(srv, monkeypatch):
+    monkeypatch.setattr(app, 'stitch_args', lambda blend, fov: ['--blend', blend])     # without --best-effort
     grey = encode('.jpg', 200, 300, 128)
     ids = upload_all(srv, [grey, grey], ['left side.jpg', 'right.jpg'])
     body = wait(srv, start(srv, ids))

@@ -53,8 +53,10 @@ a tag `v*` attaches the zips to a GitHub Release. Specs: `SPEC.md` (pipeline), `
 review): `--anms` (spread the corners: adaptive non-maximal suppression), `--orient` (rotation-invariant
 descriptor: dominant gradient orientation), `--model homography|similarity|translation` (RANSAC model; similarity
 suits `--fov`), `--rgb-gain` (one gain per colour channel: white balance), `--retry` (a pair that fails is
-tried again with oriented descriptors, then with the full homography). The app (all three versions) runs
-`stitch.py` with `--anms --rgb-gain --retry`, plus `--model similarity` under Wide turn (`photos.stitch_args`):
+tried again with oriented descriptors, then with the full homography), `--best-effort` (never fail on a pair:
+one that cannot be matched is placed by phase correlation, a weak RANSAC match or side by side, and listed under
+`approximate` in the metrics). The app (all three versions) runs `stitch.py` with
+`--anms --rgb-gain --retry --best-effort`, plus `--model similarity` under Wide turn (`photos.stitch_args`):
 the oriented descriptor only as a retry, because it finds fewer matches on photos that are not rotated.
 
 ## Files

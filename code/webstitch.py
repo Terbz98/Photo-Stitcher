@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 import stitch
-from photos import check_photo, failure_message, parse_job, stitch_args
+from photos import approximate_pairs, check_photo, failure_message, parse_job, stitch_args
 
 _work = Path('/tmp/seamline')
 _photos = {}                                # id -> (stored path, original name)
@@ -69,4 +69,4 @@ def run_job(job_json):
         return json.dumps({'state': 'failed', 'error': error})
     return json.dumps({'state': 'done', 'pano_path': str(pano_path),
                        'info': {'photos': len(ids), 'width': img.shape[1], 'height': img.shape[0], 'blend': blend,
-                                'fov': fov}})
+                                'fov': fov, 'approximate': approximate_pairs(out)}})

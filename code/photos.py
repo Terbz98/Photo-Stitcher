@@ -1,4 +1,5 @@
 """Checks shared by the server (app.py) and the web version's worker (webstitch.py in Pyodide)."""
+import json
 import math
 import re
 from pathlib import Path
@@ -15,8 +16,9 @@ MIN_PHOTOS, MAX_PHOTOS = 2, 30
 ID_RE = re.compile('[0-9a-f]{32}')
 # The app turns on the robustness options of the proposal review (stitch.py; measured by eval_robust.py):
 # spread corners and per-channel gain always; oriented descriptors only to retry a pair that failed (they cost
-# matches on photos that are not rotated); on the cylinder (Wide turn) a similarity model, the homography as retry.
-APP_OPTIONS = ('--anms', '--rgb-gain', '--retry')
+# matches on photos that are not rotated); a pair that still fails is placed roughly (stitch.py --best-effort,
+# counted in the job info as 'approximate'); on the cylinder (Wide turn) a similarity model, the homography as retry.
+APP_OPTIONS = ('--anms', '--rgb-gain', '--retry', '--best-effort')   # best effort: never fail on a pair
 APP_CYLINDER_MODEL = 'similarity'
 
 
@@ -46,6 +48,14 @@ def check_photo(name, data):
     if img is None:
         raise ValueError('%s: not a readable image' % name)
     return img.shape[1], img.shape[0]
+
+
+def approximate_pairs(out):
+    """How many neighbour pairs stitch.py placed roughly (--best-effort), from out/pano_metrics.json; 0 if unknown."""
+    try:
+        return len(json.loads((Path(out) / 'pano_metrics.json').read_text()).get('approximate', []))
+    except (OSError, ValueError, AttributeError):
+        return 0
 
 
 def failure_message(stderr, code, names):

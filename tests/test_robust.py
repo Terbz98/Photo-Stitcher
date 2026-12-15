@@ -239,7 +239,7 @@ def test_eval_robust_bad_set_writes_nothing(tmp_path):
 
 def test_app_jobs_use_the_robust_options():
     from photos import stitch_args
-    assert stitch_args('seam', None) == ['--blend', 'seam', '--anms', '--rgb-gain', '--retry']
+    assert stitch_args('seam', None) == ['--blend', 'seam', '--anms', '--rgb-gain', '--retry', '--best-effort']
     assert stitch_args('pyramid', 65.0)[-4:] == ['--fov', '65.0', '--model', 'similarity']
 
 
@@ -262,7 +262,7 @@ def test_web_job_passes_the_robust_options(tmp_path, monkeypatch):
     webstitch.reset(tmp_path)
     assert r['state'] == 'failed'
     i = seen['argv'].index('--blend')
-    assert seen['argv'][i:] == ['--blend', 'feather', '--anms', '--rgb-gain', '--retry', '--fov', '60',
+    assert seen['argv'][i:] == ['--blend', 'feather', '--anms', '--rgb-gain', '--retry', '--best-effort', '--fov', '60',
                                 '--model', 'similarity']
 
 
@@ -290,3 +290,70 @@ def test_retry_failure_reports_the_first_attempt(textured):
     flat = np.full_like(textured, 0.5)
     H, _, info = stitch.estimate_pair_retry(textured, flat, retry=True)
     assert H is None and info['attempt'] == 0 and 'too few corners' in stitch.failure_reason(info)
+
+
+# --- best effort: the app never fails on a pair ---------------------------------------------------
+
+def test_phase_shift_finds_a_small_overlap():
+    base = stitch.load(ROOT / 'data' / 'base' / 'lab7.jpg', width=0)
+    a, b, H = make_pair(base, size=(240, 320), overlap=0.12, seed=0)
+    ncc, dx, dy = stitch.phase_shift(a, b)
+    assert ncc > 0.95 and abs(dx - H[0, 2]) <= 1 and abs(dy - H[1, 2]) <= 1
+
+
+def test_phase_shift_scores_unrelated_photos_low():
+    sea = stitch.load(ROOT / 'data' / 'base' / 'sea.jpg', width=0)
+    ncc, _, _ = stitch.phase_shift(sea[50:290, 0:320], sea[500:740, 900:1220])
+    assert ncc < stitch.PHASE_MIN_NCC
+
+
+def test_tukey_window():
+    w = stitch.tukey(101, 0.2)
+    assert w[0] == 0 and w[-1] == 0 and np.all(w[10:91] == 1) and np.allclose(w, w[::-1])
+    assert np.all(stitch.tukey(5, 0) == 1)
+
+
+def test_best_effort_places_a_low_overlap_pair_by_phase_correlation():
+    base = stitch.load(ROOT / 'data' / 'base' / 'lab7.jpg', width=0)
+    a, b, H = make_pair(base, size=(240, 320), overlap=0.12, seed=0)
+    assert stitch.estimate_pair_retry(a, b)[0] is None
+    He, _, info = stitch.estimate_pair_retry(a, b, retry=True, best_effort=True)
+    assert info['approximate'].startswith('phase correlation') and corner_error(He, H, a.shape) < 2
+
+
+def test_best_effort_puts_unmatched_photos_side_by_side(textured):
+    flat = np.full_like(textured, 0.5)
+    He, _, info = stitch.estimate_pair_retry(flat, flat * 0.9, best_effort=True)
+    assert info['approximate'].startswith('side by side')
+    assert np.allclose(He, [[1, 0, flat.shape[1]], [0, 1, 0], [0, 0, 1]])
+
+
+def test_best_effort_cli_writes_the_approximate_pairs(tmp_path):
+    import cv2
+    for k in range(3):
+        cv2.imwrite(str(tmp_path / ('w%d.png' % k)), np.full((200, 300, 3), 120 + 5 * k, np.uint8))
+    files = [tmp_path / ('w%d.png' % k) for k in range(3)]
+    r = run(['stitch.py', *files, '--out', tmp_path, '--name', 'x'])
+    assert r.returncode == 1 and 'FAILED' in r.stderr                      # without the option: unchanged
+    r = run(['stitch.py', *files, '--out', tmp_path, '--name', 'x', '--best-effort'])
+    assert r.returncode == 0, r.stderr
+    info = json.loads((tmp_path / 'x_metrics.json').read_text())
+    assert [a['pair'] for a in info['approximate']] == [[0, 1], [1, 2]]
+    assert info['canvas'][1] == 900                                          # three photos side by side
+    from photos import approximate_pairs
+    assert approximate_pairs(tmp_path.parent / 'none') == 0
+
+
+def test_app_job_with_unmatched_photos_finishes(tmp_path):
+    import shutil
+    import webstitch
+    webstitch.reset(tmp_path)
+    import cv2
+    ids = []
+    for k in range(2):
+        p = tmp_path / ('wall%d.png' % k)
+        cv2.imwrite(str(p), np.full((200, 300, 3), 120 + k, np.uint8))
+        ids.append(json.loads(webstitch.add_photo('%032x' % (k + 1), p.name, str(p)))['id'])
+    r = json.loads(webstitch.run_job(json.dumps({'id': 'j' * 32, 'photos': ids, 'blend': 'seam', 'fov': None})))
+    webstitch.reset(tmp_path)
+    assert r['state'] == 'done' and r['info']['approximate'] == 1

@@ -110,6 +110,9 @@ def self_test(images):
         if s['state'] != 'done':
             print('SELF-TEST FAILED: job %s: %s' % (s['state'], s.get('error')))
             return 1
+        if s['info'].get('approximate'):    # the app never fails on a pair, so a real match must be checked here
+            print('SELF-TEST FAILED: %d photo pair(s) could not be matched (placed roughly)' % s['info']['approximate'])
+            return 1
         pano = call('GET', '/api/jobs/%s/pano.jpg' % jid)
         if pano[:3] != b'\xff\xd8\xff':
             print('SELF-TEST FAILED: panorama is not a JPEG')

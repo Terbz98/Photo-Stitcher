@@ -1,6 +1,6 @@
 """Panorama stitcher CLI: stitch.py IMG [IMG ...] [--blend feather|overwrite|pyramid|seam] [--out DIR]
 [--name NAME] [--width W] [--no-gain | --rgb-gain] [--seed S] [--fov DEG] [--anms] [--orient]
-[--model homography|similarity|translation] [--retry].
+[--model homography|similarity|translation] [--retry] [--best-effort].
 
 Images are given left to right (at least 2). Two images: the first is the reference and the metrics
 keep the H_ab / gain keys (plus `cylinder`: null, or the --fov and focal length used). Three or more: neighbouring pairs are matched (estimate_pair), composed
@@ -25,7 +25,7 @@ import numpy as np
 
 from blend import blend_feather, blend_overwrite, blend_pyramid, chain_gains
 from features import ORIENT_BORDER, describe, match
-from harris import detect_corners
+from harris import detect_corners, max_filter
 from homography import MODELS, apply_h, ransac
 from imfilter import to_gray
 from cylinder import focal_from_fov, to_cylinder
@@ -39,6 +39,12 @@ MIN_AREA_RATIO, MAX_AREA_RATIO = 0.25, 4.0
 RANGE_TOL = 1e-6                        # compose_many inputs must lie in [0, 1] within this
 IDENTITY_ATOL = 1e-9                    # find_reference: |H / H[2,2] - I| per entry (px for the translation)
 MIN_H22_REL = 1e-12                     # |H[2,2]| below this x max|H| is a degenerate scale
+# --best-effort: how a pair that cannot be matched is placed anyway
+MIN_ROUGH_INLIERS = 6                   # a RANSAC result this weak (below MIN_INLIERS) is still used if plausible
+PHASE_MIN_NCC = 0.75                    # phase correlation shift accepted if the overlap correlates this well
+PHASE_MIN_OVERLAP = 0.05                # ... over at least this share of the second image
+PHASE_PEAKS = 10                        # correlation peaks checked
+TUKEY_ALPHA = 0.1                       # taper: 5% of each image side (a Hann window would hide edge overlaps)
 
 
 def load(path, width=800):
@@ -121,7 +127,69 @@ def estimate_pair(img_a, img_b, n_corners=500, ratio=0.7, thresh=3.0, seed=0, an
     ok = H is not None and inl.sum() >= MIN_INLIERS
     if ok and not plausible_h(H, img_b.shape):
         ok, info['rejected'] = False, 'implausible homography'
-    return (H if ok else None), {'pa': ma, 'pb': mb, 'inliers': inl}, info
+    return (H if ok else None), {'pa': ma, 'pb': mb, 'inliers': inl, 'H_raw': H}, info
+
+
+def tukey(n, alpha=None):
+    """Tukey (tapered cosine) window of n samples: flat in the middle, cosine tapers over alpha / 2 of each end."""
+    alpha = TUKEY_ALPHA if alpha is None else alpha
+    if n < 2 or alpha <= 0:
+        return np.ones(n)
+    x = np.arange(n) / (n - 1)
+    w = np.ones(n)
+    e = alpha / 2.0
+    lo, hi = x < e, x > 1 - e
+    w[lo] = 0.5 * (1 + np.cos(np.pi * (x[lo] / e - 1)))
+    w[hi] = 0.5 * (1 + np.cos(np.pi * ((x[hi] - 1) / e + 1)))
+    return w
+
+
+def phase_shift(img_a, img_b, peaks=PHASE_PEAKS, min_overlap=None):
+    """Translation of img_b in img_a by phase correlation: the normalised cross-power spectrum
+    F_a conj(F_b) / |F_a conj(F_b)| has an inverse FFT that peaks at the shift. The images are mean-removed,
+    Tukey-tapered and zero-padded to the sum of their sizes (no wrap-around); the strongest `peaks` local maxima
+    are checked and the one whose overlap (at least min_overlap of img_b) has the highest normalised
+    cross-correlation wins. Returns (ncc, dx, dy): img_b pixel (x, y) lies at img_a pixel (x + dx, y + dy);
+    None if no peak gives enough overlap."""
+    min_overlap = PHASE_MIN_OVERLAP if min_overlap is None else min_overlap
+    ga, gb = to_gray(img_a), to_gray(img_b)
+    h, w = ga.shape[0] + gb.shape[0], ga.shape[1] + gb.shape[1]
+
+    def prep(g):
+        out = np.zeros((h, w))
+        out[:g.shape[0], :g.shape[1]] = (g - g.mean()) * np.outer(tukey(g.shape[0]), tukey(g.shape[1]))
+        return out
+    R = np.fft.fft2(prep(ga)) * np.conj(np.fft.fft2(prep(gb)))
+    r = np.real(np.fft.ifft2(R / (np.abs(R) + 1e-12)))
+    best = None
+    for k in np.argsort(-np.where(r == max_filter(r, 3), r, -np.inf).ravel())[:peaks]:
+        py, px = np.unravel_index(k, r.shape)
+        dx = int(px) if px < w - gb.shape[1] else int(px) - w
+        dy = int(py) if py < h - gb.shape[0] else int(py) - h
+        x0, x1 = max(0, dx), min(ga.shape[1], gb.shape[1] + dx)
+        y0, y1 = max(0, dy), min(ga.shape[0], gb.shape[0] + dy)
+        if x1 - x0 < 16 or y1 - y0 < 16 or (x1 - x0) * (y1 - y0) < min_overlap * gb.size:
+            continue
+        A = ga[y0:y1, x0:x1] - ga[y0:y1, x0:x1].mean()
+        B = gb[y0 - dy:y1 - dy, x0 - dx:x1 - dx] - gb[y0 - dy:y1 - dy, x0 - dx:x1 - dx].mean()
+        ncc = float((A * B).sum() / np.sqrt((A * A).sum() * (B * B).sum() + 1e-12))
+        if best is None or ncc > best[0]:
+            best = (ncc, dx, dy)
+    return best
+
+
+def rough_pair(img_a, img_b, raw):
+    """--best-effort placement of a pair that failed: (H_ab, how). raw = [(inliers, H)] of the failed RANSAC
+    attempts. In order: phase correlation (overlap NCC >= PHASE_MIN_NCC), the RANSAC result with the most
+    inliers (>= MIN_ROUGH_INLIERS, plausible), else img_b side by side to the right of img_a."""
+    ps = phase_shift(img_a, img_b)
+    if ps is not None and ps[0] >= PHASE_MIN_NCC:
+        return np.array([[1.0, 0, ps[1]], [0, 1.0, ps[2]], [0, 0, 1.0]]), 'phase correlation (NCC %.2f)' % ps[0]
+    good = [(n, H) for n, H in raw if H is not None and n >= MIN_ROUGH_INLIERS and plausible_h(H, img_b.shape)]
+    if good:
+        n, H = max(good, key=lambda t: t[0])
+        return H, 'weak match (%d inliers)' % n
+    return np.array([[1.0, 0, img_a.shape[1]], [0, 1.0, 0], [0, 0, 1.0]]), 'side by side (no match)'
 
 
 def retry_options(opts):
@@ -142,19 +210,24 @@ def retry_options(opts):
     return uniq
 
 
-def estimate_pair_retry(img_a, img_b, seed=0, retry=False, **opts):
+def estimate_pair_retry(img_a, img_b, seed=0, retry=False, best_effort=False, **opts):
     """estimate_pair with opts; with retry=True a failed pair is tried again with each of retry_options in turn.
     The info of the attempt that succeeded (or of the first attempt, if all fail) gains 'options': the options
-    used (and 'attempt', its index)."""
+    used (and 'attempt', its index). best_effort=True never fails: a pair that no attempt matches is placed by
+    rough_pair and its info gains 'approximate' (how it was placed)."""
     tries = retry_options(opts) if retry else [dict(opts)]
-    first = None
+    first, raw = None, []
     for k, o in enumerate(tries):
         H, m, info = estimate_pair(img_a, img_b, seed=seed, **o)
         info = dict(info, options=o, attempt=k)
         if H is not None:
             return H, m, info
+        raw.append((info['inliers'], m['H_raw']))
         if first is None:
             first = (H, m, info)
+    if best_effort:
+        H, how = rough_pair(img_a, img_b, raw)
+        return H, first[1], dict(first[2], approximate=how)
     return first
 
 
@@ -383,6 +456,9 @@ def main():
     ap.add_argument('--retry', action='store_true',
                     help='retry a pair that fails with oriented descriptors, then (for --model similarity or '
                          'translation) with the full homography')
+    ap.add_argument('--best-effort', action='store_true',
+                    help='never fail on a pair that cannot be matched: place it by phase correlation, a weak match '
+                         'or side by side, and list it under "approximate" in the metrics')
     ap.add_argument('--model', choices=list(MODELS), default='homography',
                     help='alignment model fitted by RANSAC; translation or similarity suit --fov (images on a cylinder)')
     ap.add_argument('--fov', type=float, default=None, metavar='DEG',
@@ -403,7 +479,8 @@ def gain_mode(args):
 
 
 def pair_options(args):
-    return {'anms': args.anms, 'orient': args.orient, 'model': args.model, 'retry': args.retry}
+    return {'anms': args.anms, 'orient': args.orient, 'model': args.model, 'retry': args.retry,
+            'best_effort': args.best_effort}
 
 
 def fmt_gain(g):
@@ -470,6 +547,7 @@ def stitch_two(args, out):
     pano, cinfo = compose(a, b, H, args.blend, gain_mode(args))
     info.update(cinfo)
     info['cylinder'] = cyl
+    info['approximate'] = [{'pair': [0, 1], 'how': info.pop('approximate')}] if 'approximate' in info else []
     info['H_ab'] = H.tolist()
     save(out / (args.name + '_pano.jpg'), pano)
     match_figure(out / (args.name + '_matches.png'), a, b, m, pano,
@@ -498,7 +576,8 @@ def stitch_many(args, out):
     pano, cinfo = compose_many(imgs, Hs, args.blend, gain_mode(args))
     info = {'blend': args.blend, 'cylinder': cyl, 'inputs': names, 'reference': cinfo['reference'],
             'canvas': cinfo['canvas'], 'gains': cinfo['gains'], 'compose_s': cinfo['compose_s'],
-            'Hs_to_ref': [H.tolist() for H in Hs], 'pairs': pair_info}
+            'Hs_to_ref': [H.tolist() for H in Hs], 'pairs': pair_info,
+            'approximate': [{'pair': p['pair'], 'how': p['approximate']} for p in pair_info if 'approximate' in p]}
     save(out / (args.name + '_pano.jpg'), pano)
     match_figure_chain(out / (args.name + '_matches.png'), imgs, matches, pano,
                        '%s blend, reference image %d, gains %s'

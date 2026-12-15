@@ -25,7 +25,7 @@ import cv2
 import numpy as np
 
 import stitch
-from photos import stitch_args
+from photos import approximate_pairs, stitch_args
 from photos import (HEIC_BRANDS, HEIC_EXTS, ID_RE, MAX_PHOTOS, MIN_PHOTOS, PHOTO_EXTS,  # noqa: F401 (re-exported)
                     check_photo, failure_message, parse_job)
 
@@ -128,7 +128,7 @@ class Server(http.server.ThreadingHTTPServer):
                 error = 'stitch wrote no panorama'
             else:
                 state, info = 'done', {'photos': len(job.names), 'width': pano.shape[1], 'height': pano.shape[0],
-                                       'blend': job.blend, 'fov': job.fov}
+                                       'blend': job.blend, 'fov': job.fov, 'approximate': approximate_pairs(job.out)}
         with self.lock:
             if job.state == 'running':
                 job.state, job.error, job.info, job.t1 = state, error, info, time.monotonic()
