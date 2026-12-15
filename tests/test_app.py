@@ -284,8 +284,8 @@ def wait(srv, jid, timeout=60):
 def test_stitch_cmd(tmp_path):
     cmd = app.stitch_cmd(['a.jpg', 'b.jpg'], tmp_path, 'seam', None)
     assert cmd == [sys.executable, str(Path(app.__file__).resolve().parent / 'stitch.py'), 'a.jpg', 'b.jpg',
-                   '--out', str(tmp_path), '--name', 'pano', '--blend', 'seam']
-    assert app.stitch_cmd(['a'], tmp_path, 'feather', 90.5)[-2:] == ['--fov', '90.5']
+                   '--out', str(tmp_path), '--name', 'pano', '--blend', 'seam', '--anms', '--rgb-gain', '--retry']
+    assert app.stitch_cmd(['a'], tmp_path, 'feather', 90.5)[-4:] == ['--fov', '90.5', '--model', 'similarity']
 
 
 def test_job_done_end_to_end(srv, chain_jpgs):

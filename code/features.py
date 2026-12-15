@@ -3,16 +3,33 @@ from imfilter import gaussian_blur
 from warp import bilinear
 
 OFFS = np.arange(-17.5, 18.0, 5.0)          # 8 samples across a 40 px window
+ORIENT_SIGMA = 4.5                          # MOPS: orientation from the gradient of the image blurred at 4.5 px
+ORIENT_BORDER = 26                          # px: a rotated 40 px window reaches 17.5 * sqrt(2) + 1 from its centre
 
 
-def describe(gray, pts, sigma=2.5):
-    """8x8 patch from a blurred 40x40 window, zero-mean unit-variance. Returns (N, 64)."""
+def orientations(gray, pts, sigma=ORIENT_SIGMA):
+    """Dominant gradient angle (radians) at each point: atan2 of the smoothed gradient (MOPS)."""
+    g = gaussian_blur(gray, sigma)
+    gy, gx = np.gradient(g)
+    vx, _ = bilinear(gx, pts[:, 0], pts[:, 1])
+    vy, _ = bilinear(gy, pts[:, 0], pts[:, 1])
+    return np.arctan2(vy, vx)
+
+
+def describe(gray, pts, sigma=2.5, orient=False):
+    """8x8 patch from a blurred 40x40 window, zero-mean unit-variance. Returns (N, 64).
+    orient=True rotates the sampling grid to each point's dominant gradient direction (orientations),
+    so the descriptor does not change when the image rotates; the points need ORIENT_BORDER px of border."""
     if len(pts) == 0:
         return np.zeros((0, OFFS.size ** 2))
     blurred = gaussian_blur(gray, sigma)
     dx, dy = np.meshgrid(OFFS, OFFS)
-    xs = pts[:, 0][:, None, None] + dx[None]
-    ys = pts[:, 1][:, None, None] + dy[None]
+    if orient:
+        th = orientations(gray, pts)[:, None, None]
+        c, s = np.cos(th), np.sin(th)
+        dx, dy = c * dx[None] - s * dy[None], s * dx[None] + c * dy[None]
+    xs = pts[:, 0][:, None, None] + dx
+    ys = pts[:, 1][:, None, None] + dy
     d, _ = bilinear(blurred, xs, ys)
     d = d.reshape(len(pts), -1)
     d = d - d.mean(axis=1, keepdims=True)

@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 
 import stitch
+from photos import stitch_args
 from photos import (HEIC_BRANDS, HEIC_EXTS, ID_RE, MAX_PHOTOS, MIN_PHOTOS, PHOTO_EXTS,  # noqa: F401 (re-exported)
                     check_photo, failure_message, parse_job)
 
@@ -57,10 +58,7 @@ def open_browser(url):
 def stitch_cmd(paths, out, blend, fov):
     # a packaged app (PyInstaller) has no python to run stitch.py with: it runs itself with --stitch (desktop.py)
     run = [sys.executable, '--stitch'] if getattr(sys, 'frozen', False) else [sys.executable, str(CODE / 'stitch.py')]
-    cmd = [*run, *map(str, paths), '--out', str(out), '--name', 'pano', '--blend', blend]
-    if fov is not None:
-        cmd += ['--fov', str(fov)]
-    return cmd
+    return [*run, *map(str, paths), '--out', str(out), '--name', 'pano', *stitch_args(blend, fov)]
 
 
 class Job:

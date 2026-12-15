@@ -43,3 +43,46 @@ def seam_step(pano, ref, lo, hi, block=SEAM_STEP_ROWS):
     d = np.diff(to_gray(pano), axis=1) - np.diff(to_gray(ref), axis=1)
     bands = np.array_split(d, max(1, d.shape[0] // block), axis=0)
     return float(np.mean([np.abs(b.mean(axis=0)) for b in bands], axis=0)[lo:hi].max())
+
+
+# --- real photos: no ground truth -------------------------------------------------------------------
+
+def _neighbour_overlaps(masks, min_px):
+    for i in range(len(masks) - 1):
+        ov = np.asarray(masks[i], bool) & np.asarray(masks[i + 1], bool)
+        if ov.sum() >= min_px:
+            yield i, ov
+
+
+def overlap_photometric_error(warped, masks, gains, min_px=100):
+    """Mean absolute RGB difference between neighbouring images inside their overlap, after gain compensation
+    (gains: a scalar or [r, g, b] per image). Needs no ground truth: misalignment and colour seams both raise it.
+    Returns one value per neighbour pair (None where the pair overlaps by fewer than min_px pixels)."""
+    out = [None] * max(len(warped) - 1, 0)
+    for i, ov in _neighbour_overlaps(masks, min_px):
+        a = warped[i][ov] * np.asarray(gains[i], dtype=np.float64)
+        b = warped[i + 1][ov] * np.asarray(gains[i + 1], dtype=np.float64)
+        out[i] = float(np.abs(np.clip(a, 0, 1) - np.clip(b, 0, 1)).mean())
+    return out
+
+
+def overlap_sharpness(pano, warped, masks, min_px=100):
+    """Edge sharpness kept by the blend inside each neighbour overlap: mean gradient magnitude of the panorama
+    divided by the mean of the two inputs' gradient magnitudes there. About 1 for a sharp result; ghosting or
+    blur from misalignment lowers it. One value per neighbour pair (None if the overlap is under min_px)."""
+    def grad(img):
+        g = to_gray(img)
+        gy, gx = np.gradient(g)
+        return np.hypot(gx, gy)
+    gp = grad(pano)
+    out = [None] * max(len(warped) - 1, 0)
+    for i, ov in _neighbour_overlaps(masks, min_px):
+        inner = ov.copy()                   # ignore the overlap's own border (the gradient of the mask edge)
+        inner[1:-1, 1:-1] = ov[:-2, 1:-1] & ov[2:, 1:-1] & ov[1:-1, :-2] & ov[1:-1, 2:]
+        inner[[0, -1], :] = False
+        inner[:, [0, -1]] = False
+        if inner.sum() < min_px:
+            continue
+        ref = 0.5 * (grad(warped[i])[inner].mean() + grad(warped[i + 1])[inner].mean())
+        out[i] = float(gp[inner].mean() / ref) if ref > 1e-12 else None
+    return out

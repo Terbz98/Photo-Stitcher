@@ -13,6 +13,19 @@ HEIC_EXTS = ('.heic', '.heif')
 HEIC_BRANDS = (b'heic', b'heix', b'hevc', b'heim', b'heis', b'mif1', b'msf1')   # ISO-BMFF brands of HEIC/HEIF
 MIN_PHOTOS, MAX_PHOTOS = 2, 30
 ID_RE = re.compile('[0-9a-f]{32}')
+# The app turns on the robustness options of the proposal review (stitch.py; measured by eval_robust.py):
+# spread corners and per-channel gain always; oriented descriptors only to retry a pair that failed (they cost
+# matches on photos that are not rotated); on the cylinder (Wide turn) a similarity model, the homography as retry.
+APP_OPTIONS = ('--anms', '--rgb-gain', '--retry')
+APP_CYLINDER_MODEL = 'similarity'
+
+
+def stitch_args(blend, fov):
+    """stitch.py options of an app job (server, desktop and web version alike)."""
+    args = ['--blend', blend, *APP_OPTIONS]
+    if fov is not None:
+        args += ['--fov', str(fov), '--model', APP_CYLINDER_MODEL]
+    return args
 
 
 def check_photo(name, data):

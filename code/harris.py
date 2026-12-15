@@ -31,8 +31,31 @@ def max_filter(R, r):
     return out
 
 
-def detect_corners(gray, n_max=500, r=6, border=20, rel_threshold=1e-4, sigma=2.0, alpha=0.04):
-    """Returns pts (N,2) as (x, y) and their response, strongest first."""
+ANMS_ROBUST = 0.9                       # MOPS c_robust: a corner is suppressed only by one >= 1/0.9 times stronger
+ANMS_POOL = 2500                        # strongest local maxima considered by ANMS (bounds the N^2 distance table)
+ANMS_CHUNK = 500                        # rows of the distance table computed at once (memory)
+
+
+def anms(pts, resp, n_max, c_robust=ANMS_ROBUST):
+    """Adaptive non-maximal suppression (Brown, Szeliski, Winder, MOPS). Each corner's suppression radius is
+    its distance to the nearest corner with resp * c_robust > its own resp (inf for the strongest);
+    the n_max corners with the largest radii are kept, so they spread over the image instead of
+    clustering in its highest-contrast region. pts sorted strongest first. Returns indices into pts."""
+    n = len(pts)
+    if n <= n_max:
+        return np.arange(n)
+    radius = np.empty(n)
+    for a in range(0, n, ANMS_CHUNK):
+        b = min(a + ANMS_CHUNK, n)
+        d2 = (pts[a:b, None, 0] - pts[None, :, 0]) ** 2 + (pts[a:b, None, 1] - pts[None, :, 1]) ** 2
+        stronger = resp[None, :] * c_robust > resp[a:b, None]  # [i, j]: j suppresses i
+        radius[a:b] = np.where(stronger, d2, np.inf).min(axis=1)
+    return np.argsort(-radius, kind='stable')[:n_max]
+
+
+def detect_corners(gray, n_max=500, r=6, border=20, rel_threshold=1e-4, sigma=2.0, alpha=0.04, use_anms=False):
+    """Returns pts (N,2) as (x, y) and their response, strongest first. use_anms=True keeps the n_max
+    corners spread out by ANMS (from the ANMS_POOL strongest local maxima), ordered by suppression radius."""
     border = max(int(border), 1)            # sub-pixel refinement reads one neighbour each side
     r = max(int(r), 1)
     if gray.shape[0] <= 2 * border or gray.shape[1] <= 2 * border:
@@ -44,7 +67,10 @@ def detect_corners(gray, n_max=500, r=6, border=20, rel_threshold=1e-4, sigma=2.
     keep[:, :border] = False
     keep[:, -border:] = False
     ys, xs = np.nonzero(keep)
-    order = np.argsort(-R[ys, xs])[:max(int(n_max), 0)]
+    n_max = max(int(n_max), 0)
+    order = np.argsort(-R[ys, xs])[:ANMS_POOL if use_anms else n_max]
+    if use_anms:
+        order = order[anms(np.stack([xs[order], ys[order]], axis=1).astype(np.float64), R[ys[order], xs[order]], n_max)]
     xs, ys = xs[order], ys[order]
     c = R[ys, xs]
 

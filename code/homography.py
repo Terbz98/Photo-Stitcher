@@ -41,6 +41,39 @@ def dlt(src, dst):
     return H / H[2, 2] if abs(H[2, 2]) > 1e-12 * scale else H / scale
 
 
+def fit_translation(src, dst):
+    """Least-squares 2D translation dst ~ src + t as a 3x3 matrix. src, dst: (N >= 1, 2)."""
+    src = np.asarray(src, dtype=np.float64).reshape(-1, 2)
+    dst = np.asarray(dst, dtype=np.float64).reshape(-1, 2)
+    if len(src) < 1 or len(src) != len(dst):
+        raise ValueError('fit_translation needs N >= 1 matching points, got %d and %d' % (len(src), len(dst)))
+    t = (dst - src).mean(axis=0)
+    return np.array([[1.0, 0, t[0]], [0, 1.0, t[1]], [0, 0, 1.0]])
+
+
+def fit_similarity(src, dst):
+    """Least-squares similarity dst ~ s R src + t (rotation, uniform scale, translation; no reflection) as a
+    3x3 matrix, closed form (Umeyama). src, dst: (N >= 2, 2) with src points not all equal."""
+    src = np.asarray(src, dtype=np.float64).reshape(-1, 2)
+    dst = np.asarray(dst, dtype=np.float64).reshape(-1, 2)
+    if len(src) < 2 or len(src) != len(dst):
+        raise ValueError('fit_similarity needs N >= 2 matching points, got %d and %d' % (len(src), len(dst)))
+    ms, md = src.mean(axis=0), dst.mean(axis=0)
+    a, b = src - ms, dst - md
+    var = (a ** 2).sum()
+    if var < 1e-12:
+        raise np.linalg.LinAlgError('similarity: source points coincide')
+    # with complex numbers z = x + iy the model is b = k a, k = s e^{i theta}; least squares k = sum(conj(a) b) / sum|a|^2
+    za, zb = a[:, 0] + 1j * a[:, 1], b[:, 0] + 1j * b[:, 1]
+    k = (np.conj(za) * zb).sum() / var
+    A = np.array([[k.real, -k.imag], [k.imag, k.real]])
+    t = md - A @ ms
+    return np.array([[A[0, 0], A[0, 1], t[0]], [A[1, 0], A[1, 1], t[1]], [0, 0, 1.0]])
+
+
+MODELS = {'homography': (dlt, 4), 'similarity': (fit_similarity, 2), 'translation': (fit_translation, 1)}
+
+
 def _degenerate(p, min_area=20.0):
     """True if any three of the four points are nearly collinear (triangle area*2 < min_area px^2)."""
     for i, j, k in ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)):
@@ -56,10 +89,14 @@ def _errors(H, src, dst):
     return np.where(np.isfinite(e), e, np.inf)
 
 
-def ransac(src, dst, thresh=3.0, max_iters=2000, conf=0.995, seed=0):
+def ransac(src, dst, thresh=3.0, max_iters=2000, conf=0.995, seed=0, model='homography'):
     """Returns (H, inlier mask, iterations). dst ~ H src. H is None when no model with at least
     4 inliers exists. The mask is exactly the set of points within `thresh` px of the returned H.
-    Rows with non-finite coordinates are never inliers."""
+    Rows with non-finite coordinates are never inliers. model: 'homography' (8 DOF, 4-point samples),
+    'similarity' (4 DOF, 2-point samples) or 'translation' (2 DOF, 1-point samples); H is always 3x3."""
+    if model not in MODELS:
+        raise ValueError('unknown model %r (choose from %s)' % (model, ', '.join(MODELS)))
+    fit, k_min = MODELS[model]
     src = np.asarray(src, dtype=np.float64).reshape(-1, 2)
     dst = np.asarray(dst, dtype=np.float64).reshape(-1, 2)
     n = len(src)
@@ -75,11 +112,13 @@ def ransac(src, dst, thresh=3.0, max_iters=2000, conf=0.995, seed=0):
     needed, it = max_iters, 0
     while it < needed:
         it += 1
-        idx = rng.choice(len(s), 4, replace=False)
-        if _degenerate(s[idx]) or _degenerate(d[idx]):
+        idx = rng.choice(len(s), k_min, replace=False)
+        if k_min == 4 and (_degenerate(s[idx]) or _degenerate(d[idx])):
+            continue
+        if k_min == 2 and np.hypot(*(s[idx[0]] - s[idx[1]])) < np.sqrt(20.0):    # too close to fix the angle
             continue
         try:
-            H = dlt(s[idx], d[idx])
+            H = fit(s[idx], d[idx])
         except np.linalg.LinAlgError:
             continue
         if not np.all(np.isfinite(H)):
@@ -88,14 +127,14 @@ def ransac(src, dst, thresh=3.0, max_iters=2000, conf=0.995, seed=0):
         if inl.sum() > best.sum():
             best, best_H = inl, H
             k = int(best.sum())                     # chance that a minimal sample (drawn without replacement) is all inliers
-            p_good = float(np.prod((k - np.arange(4)) / (len(s) - np.arange(4))))
+            p_good = float(np.prod((k - np.arange(k_min)) / (len(s) - np.arange(k_min))))
             if p_good > 1e-12:                      # below that the estimate exceeds any max_iters
                 needed = min(max_iters, int(np.ceil(np.log(1 - conf) / np.log1p(-min(p_good, 1 - 1e-12)))) + 1)
     if best_H is None or best.sum() < 4:
         return None, none, it
     for _ in range(3):                      # refit on inliers; keep a refit only if it is not worse
         try:
-            H = dlt(s[best], d[best])
+            H = fit(s[best], d[best])
         except np.linalg.LinAlgError:
             break
         if not np.all(np.isfinite(H)):
