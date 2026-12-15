@@ -239,7 +239,8 @@ def test_eval_robust_bad_set_writes_nothing(tmp_path):
 
 def test_app_jobs_use_the_robust_options():
     from photos import stitch_args
-    assert stitch_args('seam', None) == ['--blend', 'seam', '--anms', '--rgb-gain', '--retry', '--best-effort']
+    assert stitch_args('seam', None) == ['--blend', 'seam', '--anms', '--rgb-gain', '--retry', '--best-effort',
+                                         '--budget', '10.0']
     assert stitch_args('pyramid', 65.0)[-4:] == ['--fov', '65.0', '--model', 'similarity']
 
 
@@ -262,7 +263,7 @@ def test_web_job_passes_the_robust_options(tmp_path, monkeypatch):
     webstitch.reset(tmp_path)
     assert r['state'] == 'failed'
     i = seen['argv'].index('--blend')
-    assert seen['argv'][i:] == ['--blend', 'feather', '--anms', '--rgb-gain', '--retry', '--best-effort', '--fov', '60',
+    assert seen['argv'][i:] == ['--blend', 'feather', '--anms', '--rgb-gain', '--retry', '--best-effort', '--budget', '10.0', '--fov', '60',
                                 '--model', 'similarity']
 
 
@@ -357,3 +358,71 @@ def test_app_job_with_unmatched_photos_finishes(tmp_path):
     r = json.loads(webstitch.run_job(json.dumps({'id': 'j' * 32, 'photos': ids, 'blend': 'seam', 'fov': None})))
     webstitch.reset(tmp_path)
     assert r['state'] == 'done' and r['info']['approximate'] == 1
+
+
+# --- memory budget (phones) -----------------------------------------------------------------------
+
+def test_fit_budget_within_budget_is_unchanged(textured):
+    imgs, Hs = [textured, textured], [np.eye(3), sim(0, 1, 200, 0)]
+    out, Ho, s = stitch.fit_budget(imgs, Hs, 10.0)
+    assert s == 1.0 and out is imgs and Ho is Hs
+    assert stitch.fit_budget(imgs, Hs, None)[2] == 1.0
+    with pytest.raises(ValueError, match='budget'):
+        stitch.fit_budget(imgs, Hs, 0.0)
+
+
+def test_fit_budget_scales_images_and_keeps_them_aligned():
+    base = stitch.load(ROOT / 'data' / 'base' / 'sea.jpg', width=0) * 0.7
+    imgs, Hs = make_chain(base, 3, size=(240, 320), overlap=0.4, seed=0)
+    small, Hs2, s = stitch.fit_budget(imgs, Hs, 0.1)
+    T, (h, w) = canvas_for([im.shape[:2] for im in imgs], Hs)
+    assert 0 < s < 1 and abs(s - np.sqrt(0.1 / (3 * h * w / 1e6))) < 1e-12
+    assert np.allclose(Hs2[1], np.eye(3))                     # the reference stays the identity
+    assert small[0].shape[1] == round(320 * s)
+    # the same scene point, seen in views 0 and 1, lands on one canvas point after scaling (within 0.05 px)
+    p0 = np.array([[300.0, 100.0]])
+    p1 = apply_h(np.linalg.inv(Hs[1]) @ Hs[0], p0)
+    A = lambda im, big: np.array([[im.shape[1] / big.shape[1], 0, 0], [0, im.shape[0] / big.shape[0], 0], [0, 0, 1]])
+    q0 = apply_h(A(small[0], imgs[0]), p0) + 0.5 * np.array([small[0].shape[1] / 320 - 1, small[0].shape[0] / 240 - 1])
+    q1 = apply_h(A(small[1], imgs[1]), p1) + 0.5 * np.array([small[1].shape[1] / 320 - 1, small[1].shape[0] / 240 - 1])
+    assert np.linalg.norm(apply_h(Hs2[0], q0) - apply_h(Hs2[1], q1)) < 0.05
+    pano, info = stitch.compose_many(small, Hs2, 'seam')
+    assert info['canvas'][1] < 0.6 * w
+
+
+def test_job_budget_validation():
+    from photos import APP_BUDGET_MP, job_budget
+    assert job_budget(1.5) == 1.5 and job_budget(None) == APP_BUDGET_MP
+    for bad in (True, '2', 0.1, 1e9, float('nan'), [2]):
+        assert job_budget(bad) == APP_BUDGET_MP
+
+
+def test_web_job_uses_the_pages_budget(tmp_path, monkeypatch):
+    import shutil
+    import webstitch
+    seen = {}
+
+    def fake_main():
+        seen['argv'] = list(sys.argv)
+        raise SystemExit('FAILED: stop here')
+    webstitch.reset(tmp_path)
+    monkeypatch.setattr(webstitch.stitch, 'main', fake_main)
+    ids = []
+    for k, n in enumerate(('a.jpg', 'b.jpg')):
+        shutil.copy(ROOT / 'data' / 'synth' / 'sea' / n, tmp_path / n)
+        ids.append(json.loads(webstitch.add_photo('%032x' % (k + 1), n, str(tmp_path / n)))['id'])
+    webstitch.run_job(json.dumps({'id': 'j' * 32, 'photos': ids, 'blend': 'seam', 'fov': None, 'budget': 1.5}))
+    webstitch.reset(tmp_path)
+    a = seen['argv']
+    assert a[a.index('--budget') + 1] == '1.5'
+
+
+def test_budget_cli_shrinks_the_blend(tmp_path):
+    imgs = [ROOT / 'data' / 'synth' / 'sea' / n for n in ('a.jpg', 'b.jpg')]
+    r = run(['stitch.py', *imgs, '--out', tmp_path, '--name', 'big'])
+    r2 = run(['stitch.py', *imgs, '--out', tmp_path, '--name', 'small', '--budget', '0.1'])
+    assert r.returncode == r2.returncode == 0, r.stderr + r2.stderr
+    big = json.loads((tmp_path / 'big_metrics.json').read_text())
+    small = json.loads((tmp_path / 'small_metrics.json').read_text())
+    assert big['compose_scale'] == 1.0 and small['compose_scale'] < 0.5
+    assert small['canvas'][1] < 0.5 * big['canvas'][1]

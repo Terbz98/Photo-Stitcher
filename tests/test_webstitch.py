@@ -63,7 +63,7 @@ def test_job_done_returns_pano_and_info(ws, tmp_path, chain_jpgs):
 
 
 def test_job_failure_names_the_photos_not_the_stored_paths(ws, tmp_path, monkeypatch):
-    monkeypatch.setattr(ws, 'stitch_args', lambda blend, fov: ['--blend', blend])      # without --best-effort
+    monkeypatch.setattr(ws, 'stitch_args', lambda blend, fov, budget=None: ['--blend', blend])      # without --best-effort
     ids = ['c' * 32, 'd' * 32]
     add(ws, tmp_path, ids[0], 'wall_0.png', png(200, 300, 120))
     add(ws, tmp_path, ids[1], 'wall_1.png', png(200, 300, 121))
