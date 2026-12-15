@@ -58,10 +58,12 @@ def test_job_done_returns_pano_and_info(ws, tmp_path, chain_jpgs):
     pano = Path(r['pano_path']).read_bytes()
     assert pano[:3] == b'\xff\xd8\xff'
     img = cv2.imdecode(np.frombuffer(pano, np.uint8), cv2.IMREAD_COLOR)
-    assert r['info'] == {'photos': 3, 'width': img.shape[1], 'height': img.shape[0], 'blend': 'seam', 'fov': None}
+    assert r['info'] == {'photos': 3, 'width': img.shape[1], 'height': img.shape[0], 'blend': 'seam', 'fov': None,
+                         'approximate': 0}
 
 
-def test_job_failure_names_the_photos_not_the_stored_paths(ws, tmp_path):
+def test_job_failure_names_the_photos_not_the_stored_paths(ws, tmp_path, monkeypatch):
+    monkeypatch.setattr(ws, 'stitch_args', lambda blend, fov: ['--blend', blend])      # without --best-effort
     ids = ['c' * 32, 'd' * 32]
     add(ws, tmp_path, ids[0], 'wall_0.png', png(200, 300, 120))
     add(ws, tmp_path, ids[1], 'wall_1.png', png(200, 300, 121))

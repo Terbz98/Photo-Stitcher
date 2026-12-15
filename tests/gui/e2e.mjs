@@ -1,6 +1,6 @@
 // End-to-end GUI test in headless Chrome over the DevTools protocol (no npm packages).
 // node e2e.mjs URL IMG_DIR   (run by P1/tests/test_gui_e2e.py with SEAMLINE_E2E=1)
-// IMG_DIR holds IMG_2.jpg IMG_7.jpg IMG_12.jpg (overlapping views), wall_0.png wall_1.png (plain),
+// IMG_DIR holds IMG_2.jpg IMG_7.jpg IMG_12.jpg (overlapping views), wall_0.png wall_1.png (plain: placed roughly),
 // notes.gif, and copy_1.jpg .. copy_6.jpg. Uses Chrome's fake camera. Exit 0 = all checks passed.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -102,12 +102,13 @@ async function main() {
   await ev(`document.querySelector('#btn-menu').click(); true`);
   check('main menu clears the tray', await until(`${active('home')} && document.querySelector('#tray').hidden`, 3000));
 
-  // 2. plain images: plain-language failure naming both
+  // 2. plain images that cannot be matched: best effort still gives a result, with no warning
   await setFiles(['wall_0.png', 'wall_1.png']);
   await until(`!document.querySelector('#btn-stitch').disabled`);
   await ev(`document.querySelector('#btn-stitch').click(); true`);
-  check('failure screen', await until(active('failed'), 60000));
-  check('failure names both photos', /wall_0\.png and wall_1\.png/.test(await ev(`document.querySelector('#fail-title').textContent`)));
+  check('unmatched photos still give a result', await until(active('result'), 60000));
+  check('the result shows no warning', !/rough|line up|match/i.test(await ev(`document.querySelector('#facts').textContent`)),
+    await ev(`document.querySelector('#facts').textContent`));
 
   // 3. Clear all while uploads are queued, then Undo: every photo still finishes loading
   await reset();
