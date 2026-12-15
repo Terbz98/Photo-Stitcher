@@ -20,11 +20,22 @@ ID_RE = re.compile('[0-9a-f]{32}')
 # counted in the job info as 'approximate'); on the cylinder (Wide turn) a similarity model, the homography as retry.
 APP_OPTIONS = ('--anms', '--rgb-gain', '--retry', '--best-effort')   # best effort: never fail on a pair
 APP_CYLINDER_MODEL = 'similarity'
+# memory bound (stitch.py --budget): (photos) x (panorama pixels) in megapixels before the blend is scaled down.
+# 10 keeps 4 overlapping 800 px photos at full scale and holds 8 side-by-side ones to ~1.3 GB (seam blend); the web
+# page sends a smaller one from touch devices (gui/webapi.js TOUCH_BUDGET_MP)
+APP_BUDGET_MP = 10.0
+MIN_BUDGET_MP, MAX_BUDGET_MP = 0.5, 100.0
 
 
-def stitch_args(blend, fov):
+def job_budget(value):
+    """The --budget of a web job: the page's value if it is a number in [MIN_BUDGET_MP, MAX_BUDGET_MP], else APP_BUDGET_MP."""
+    ok = isinstance(value, (int, float)) and not isinstance(value, bool) and MIN_BUDGET_MP <= value <= MAX_BUDGET_MP
+    return float(value) if ok else APP_BUDGET_MP
+
+
+def stitch_args(blend, fov, budget=APP_BUDGET_MP):
     """stitch.py options of an app job (server, desktop and web version alike)."""
-    args = ['--blend', blend, *APP_OPTIONS]
+    args = ['--blend', blend, *APP_OPTIONS, '--budget', str(budget)]
     if fov is not None:
         args += ['--fov', str(fov), '--model', APP_CYLINDER_MODEL]
     return args

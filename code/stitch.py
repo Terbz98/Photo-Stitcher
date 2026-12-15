@@ -1,6 +1,6 @@
 """Panorama stitcher CLI: stitch.py IMG [IMG ...] [--blend feather|overwrite|pyramid|seam] [--out DIR]
 [--name NAME] [--width W] [--no-gain | --rgb-gain] [--seed S] [--fov DEG] [--anms] [--orient]
-[--model homography|similarity|translation] [--retry] [--best-effort].
+[--model homography|similarity|translation] [--retry] [--best-effort] [--budget MP].
 
 Images are given left to right (at least 2). Two images: the first is the reference and the metrics
 keep the H_ab / gain keys (plus `cylinder`: null, or the --fov and focal length used). Three or more: neighbouring pairs are matched (estimate_pair), composed
@@ -378,6 +378,36 @@ def compose_many(imgs, Hs_to_ref, mode='feather', gain=True):
                                 'compose_s': time.perf_counter() - t0}
 
 
+def fit_budget(imgs, Hs, budget_mp):
+    """Memory bound for compose_many, which holds every image at full canvas size: if len(imgs) x canvas pixels
+    exceeds budget_mp megapixels, scale the images by s = sqrt(budget_mp / that) (cv2.resize, INTER_AREA) and map the
+    homographies to the scaled pixels, H_i' = A_ref H_i A_i^-1 with A = pixel-centre scaling, so the reference stays the
+    identity. Returns (imgs, Hs, s); s = 1.0 and the inputs unchanged when within the budget or budget_mp is None."""
+    if budget_mp is None:
+        return imgs, Hs, 1.0
+    if not (np.isfinite(budget_mp) and budget_mp > 0):
+        raise ValueError('--budget must be a positive number of megapixels, got %r' % (budget_mp,))
+    _, (h, w) = canvas_for([im.shape[:2] for im in imgs], Hs)
+    load = len(imgs) * h * w / 1e6
+    if load <= budget_mp:
+        return imgs, Hs, 1.0
+    s = float(np.sqrt(budget_mp / load))
+
+    def scaled(im):
+        H0, W0 = im.shape[:2]
+        W1, H1 = max(1, int(round(W0 * s))), max(1, int(round(H0 * s)))
+        sx, sy = W1 / W0, H1 / H0
+        A = np.array([[sx, 0, 0.5 * sx - 0.5], [0, sy, 0.5 * sy - 0.5], [0, 0, 1.0]])   # pixel centres stay centres
+        return np.clip(cv2.resize(im, (W1, H1), interpolation=cv2.INTER_AREA), 0, 1), A
+    small, A = zip(*[scaled(im) for im in imgs])
+    ref = find_reference(Hs)
+    out = []
+    for i, H in enumerate(Hs):
+        Hn = np.eye(3) if i == ref else A[ref] @ H @ np.linalg.inv(A[i])
+        out.append(Hn / Hn[2, 2])
+    return list(small), out, s
+
+
 def compose(img_a, img_b, H_ab, mode='feather', gain=True):
     pano, info = compose_many([img_a, img_b], [np.eye(3), H_ab], mode, gain)
     return pano, {'gain': info['gains'][1], 'canvas': info['canvas'], 'compose_s': info['compose_s']}
@@ -459,6 +489,9 @@ def main():
     ap.add_argument('--best-effort', action='store_true',
                     help='never fail on a pair that cannot be matched: place it by phase correlation, a weak match '
                          'or side by side, and list it under "approximate" in the metrics')
+    ap.add_argument('--budget', type=float, default=None, metavar='MP',
+                    help='memory bound: if (number of images) x (panorama pixels) exceeds MP megapixels, the panorama is '
+                         'blended at a smaller scale (matching keeps full detail)')
     ap.add_argument('--model', choices=list(MODELS), default='homography',
                     help='alignment model fitted by RANSAC; translation or similarity suit --fov (images on a cylinder)')
     ap.add_argument('--fov', type=float, default=None, metavar='DEG',
@@ -544,8 +577,10 @@ def stitch_two(args, out):
     if H is None:
         names = [str(p) for p in args.images]
         raise ValueError('pair (0, 1) %s -> %s: %s' % (names[0], names[1], failure_reason(info, names)))
-    pano, cinfo = compose(a, b, H, args.blend, gain_mode(args))
+    (ca, cb), (_, cH), scale = fit_budget([a, b], [np.eye(3), H], args.budget)
+    pano, cinfo = compose(ca, cb, cH, args.blend, gain_mode(args))
     info.update(cinfo)
+    info['compose_scale'] = scale
     info['cylinder'] = cyl
     info['approximate'] = [{'pair': [0, 1], 'how': info.pop('approximate')}] if 'approximate' in info else []
     info['H_ab'] = H.tolist()
@@ -573,8 +608,9 @@ def stitch_many(args, out):
     except ChainError as e:
         i, j = e.pair
         raise ValueError('pair (%d, %d) %s -> %s: chain index %d: %s' % (i, j, names[i], names[j], e.index, e.why)) from None
-    pano, cinfo = compose_many(imgs, Hs, args.blend, gain_mode(args))
-    info = {'blend': args.blend, 'cylinder': cyl, 'inputs': names, 'reference': cinfo['reference'],
+    cimgs, cHs, scale = fit_budget(imgs, Hs, args.budget)
+    pano, cinfo = compose_many(cimgs, cHs, args.blend, gain_mode(args))
+    info = {'blend': args.blend, 'cylinder': cyl, 'compose_scale': scale, 'inputs': names, 'reference': cinfo['reference'],
             'canvas': cinfo['canvas'], 'gains': cinfo['gains'], 'compose_s': cinfo['compose_s'],
             'Hs_to_ref': [H.tolist() for H in Hs], 'pairs': pair_info,
             'approximate': [{'pair': p['pair'], 'how': p['approximate']} for p in pair_info if 'approximate' in p]}
