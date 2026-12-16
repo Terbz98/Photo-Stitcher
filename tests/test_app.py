@@ -1,4 +1,5 @@
 import http.client
+import io
 import json
 import os
 import re
@@ -581,6 +582,23 @@ def test_s4_cross_origin_post_and_delete_are_403(srv, origin):
     h = {'Origin': origin, 'Content-Type': 'text/plain'}
     assert jreq(srv, 'POST', '/api/jobs', {'photos': [], 'blend': 'seam', 'fov': None}, h)[0] == 403
     assert jreq(srv, 'DELETE', '/api/jobs/' + '0' * 32, headers={'Origin': origin})[0] == 403
+
+
+def test_error_reply_reads_the_body_first(srv):
+    # a 403 sent before the body is read used to reset the connection (the client lost the reply; CI on Windows)
+    body = json.dumps({'photos': [], 'blend': 'seam', 'fov': None, 'pad': 'x' * 900000}).encode()
+    for _ in range(20):
+        status, _, data = req(srv, 'POST', '/api/jobs', body, {'Origin': 'http://evil.com'})
+        assert status == 403 and json.loads(data) == {'error': 'forbidden origin'}
+
+
+def test_error_reply_does_not_read_a_huge_body():
+    class H(app.Handler):
+        def __init__(self):
+            self.unread, self.rfile = app.DRAIN_MAX_BYTES + 1, None   # reading would raise on None
+    H().drain()
+    h = H(); h.unread = 3; h.rfile = io.BytesIO(b'abcdef'); h.drain()
+    assert h.rfile.tell() == 3 and h.unread == 0
 
 
 @pytest.mark.parametrize('host', ['127.0.0.1', 'localhost'])
