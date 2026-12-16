@@ -628,3 +628,11 @@ def test_s6_pano_route_dot_is_literal(srv):
     srv.jobs[jid] = job
     assert req(srv, 'GET', '/api/jobs/%s/pano.jpg' % jid)[0] == 200
     assert jreq(srv, 'GET', '/api/jobs/%s/panoXjpg' % jid)[0] == 404
+
+
+def test_upload_reports_the_exif_fov(srv):
+    from test_robust import exif_jpeg
+    status, body = upload(srv, exif_jpeg(26, (400, 300)), 'IMG_3.jpg')
+    assert status == 201 and body['fov'] == 67.3
+    status, body = upload(srv, encode('.png'))
+    assert status == 201 and body['fov'] is None

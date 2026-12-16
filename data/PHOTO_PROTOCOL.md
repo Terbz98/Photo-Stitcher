@@ -32,8 +32,9 @@ One phone is enough. Budget: about 30 minutes for all sets.
 For `people`, take the photos a second or two apart so people move between shots.
 
 ## Field of view for `--fov`
-Horizontal FOV from the 35 mm-equivalent focal length in the photo info (EXIF):
-FOV = 2 atan(36 / (2 f35)). Example: f35 = 26 mm gives 69.4 deg (landscape).
+`--fov auto` reads it from the 35 mm-equivalent focal length f35 in the first photo's info (EXIF); the app fills
+it in under Wide turn. By hand: FOV = 2 atan(w35 / (2 f35)), where w35 = 43.3 mm x photo width / photo diagonal
+(36 mm for a 3:2 landscape photo, 34.6 mm for 4:3). Example: f35 = 26 mm gives 67.3 deg for 4:3 (69.4 deg for 3:2).
 Write f35 in `data/<set>/NOTES.txt` with the phone model.
 
 ## Files
@@ -43,8 +44,9 @@ Copy to `P1/data/<folder>/` and rename to `00.jpg, 01.jpg, ...` in left-to-right
 ## Run (from `P1/code`)
     ../../.venv/bin/python stitch.py ../data/indoor_locked/*.jpg --name indoor_locked --blend seam
     ../../.venv/bin/python stitch.py ../data/outdoor_wide/*.jpg --name wide_planar
-    ../../.venv/bin/python stitch.py ../data/outdoor_wide/*.jpg --name wide_cyl --fov 69.4
+    ../../.venv/bin/python stitch.py ../data/outdoor_wide/*.jpg --name wide_cyl --fov auto
     ../../.venv/bin/python evaluate.py --sets indoor_locked indoor_auto outdoor_locked people
+    ../../.venv/bin/python eval_robust.py --sets indoor_locked outdoor_locked outdoor_wide --fov auto
 
 Results go to `P1/results/<name>_*`. The loader applies the EXIF rotation of phone photos
 (checked with OpenCV 5.0); still check each photo is upright in `<name>_matches.png`.

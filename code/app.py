@@ -27,7 +27,7 @@ import numpy as np
 import stitch
 from photos import approximate_pairs, stitch_args
 from photos import (HEIC_BRANDS, HEIC_EXTS, ID_RE, MAX_PHOTOS, MIN_PHOTOS, PHOTO_EXTS,  # noqa: F401 (re-exported)
-                    check_photo, failure_message, parse_job)
+                    check_photo, exif_fov, failure_message, parse_job)
 
 CODE = Path(__file__).resolve().parent
 GUI_DIR = CODE / 'gui'
@@ -276,7 +276,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         path.write_bytes(data)
         with self.server.lock:
             self.server.photos[pid] = (path, name)
-        self.send_json(201, {'id': pid, 'name': name, 'width': w, 'height': h})
+        self.send_json(201, {'id': pid, 'name': name, 'width': w, 'height': h, 'fov': exif_fov(data, w, h)})
 
     def post_job(self):
         data = self.read_body(MAX_JSON_BYTES)

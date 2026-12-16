@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 import stitch
-from photos import approximate_pairs, check_photo, failure_message, job_budget, parse_job, stitch_args
+from photos import approximate_pairs, check_photo, exif_fov, failure_message, job_budget, parse_job, stitch_args
 
 _work = Path('/tmp/seamline')
 _photos = {}                                # id -> (stored path, original name)
@@ -24,7 +24,7 @@ def reset(work_dir):
 
 
 def add_photo(pid, name, path):
-    """Validates the file at path (written by the worker) and keeps it as photo pid: {id, name, width, height}
+    """Validates the file at path (written by the worker) and keeps it as photo pid: {id, name, width, height, fov}
     or {error}."""
     data = Path(path).read_bytes()
     try:
@@ -35,7 +35,7 @@ def add_photo(pid, name, path):
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(path), dest)
     _photos[pid] = (dest, name)
-    return json.dumps({'id': pid, 'name': name, 'width': w, 'height': h})
+    return json.dumps({'id': pid, 'name': name, 'width': w, 'height': h, 'fov': exif_fov(data, w, h)})
 
 
 def run_job(job_json):
