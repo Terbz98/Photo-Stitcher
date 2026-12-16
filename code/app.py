@@ -39,6 +39,9 @@ CHROME_MAC = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 HOST_RE = re.compile(r'(localhost|127\.0\.0\.1)(:\d{1,5})?', re.IGNORECASE)
 ORIGIN_RE = re.compile(r'http://' + HOST_RE.pattern, re.IGNORECASE)
 REQUEST_TIMEOUT_S = 60                  # a client that stalls this long is dropped
+# an error reply first reads an unread request body up to this size: closing a socket with unread bytes resets
+# the connection, and the client (always on Windows) can then lose the reply; larger bodies are not read
+DRAIN_MAX_BYTES = 1 << 20
 MAX_UPLOAD_BYTES = 64 * 1024 * 1024
 MAX_SHARED_FILES = 2000                 # files listed from one folder picked in the desktop app
 CONTENT_TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -204,10 +207,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
         for k, v in headers:
             self.send_header(k, v)
         if status >= 400:                   # the request body may be unread: do not reuse the connection
+            self.drain()
             self.send_header('Connection', 'close')
             self.close_connection = True
         self.end_headers()
         self.wfile.write(body)
+
+    def drain(self):
+        """Read and drop the unread request body if it is at most DRAIN_MAX_BYTES (see there)."""
+        n, self.unread = getattr(self, 'unread', 0), 0
+        if 0 < n <= DRAIN_MAX_BYTES:
+            try:
+                self.rfile.read(n)
+            except OSError:                 # client gone or stalled past the timeout: nothing to protect
+                pass
 
     def send_json(self, status, obj):
         self.send(status, json.dumps(obj).encode(), 'application/json; charset=utf-8')
@@ -216,6 +229,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send_json(status, {'error': msg})
 
     def dispatch(self):
+        raw = self.headers.get('Content-Length') or ''
+        self.unread = int(raw) if re.fullmatch('[0-9]{1,12}', raw) else 0
         if not HOST_RE.fullmatch(self.headers.get('Host') or ''):
             return self.error(403, 'forbidden host')
         origin = self.headers.get('Origin')
@@ -241,6 +256,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.error(400, 'bad Content-Length')
         if int(raw) > limit:
             return self.error(413, 'request body is larger than %d MB' % (limit >> 20))
+        self.unread = 0
         data = self.rfile.read(int(raw))
         return data if len(data) == int(raw) else self.error(400, 'incomplete request body')
 
