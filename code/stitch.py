@@ -1,9 +1,9 @@
 """Panorama stitcher CLI: stitch.py IMG [IMG ...] [--blend feather|overwrite|pyramid|seam] [--out DIR]
-[--name NAME] [--width W] [--no-gain | --rgb-gain] [--seed S] [--fov DEG] [--anms] [--orient]
+[--name NAME] [--width W] [--no-gain | --rgb-gain] [--seed S] [--fov DEG|auto] [--anms] [--orient]
 [--model homography|similarity|translation] [--retry] [--best-effort] [--budget MP].
 
 Images are given left to right (at least 2). Two images: the first is the reference and the metrics
-keep the H_ab / gain keys (plus `cylinder`: null, or the --fov and focal length used). Three or more: neighbouring pairs are matched (estimate_pair), composed
+keep the H_ab / gain keys (plus `cylinder`: null, or the --fov and focal length used; fov_from: exif with --fov auto). Three or more: neighbouring pairs are matched (estimate_pair), composed
 outward from the centre image index n // 2 (the reference) and blended by compose_many.
 Outputs in --out, for N >= 3 (the 2-image outputs are unchanged):
   NAME_pano.jpg      the panorama
@@ -28,7 +28,7 @@ from features import ORIENT_BORDER, describe, match
 from harris import detect_corners, max_filter
 from homography import MODELS, apply_h, ransac
 from imfilter import to_gray
-from cylinder import focal_from_fov, to_cylinder
+from cylinder import focal_from_fov, photo_fov, to_cylinder
 from seam import seam_labels
 from warp import border_weight, canvas_for, same_side, warp_to_canvas
 
@@ -494,9 +494,10 @@ def main():
                          'blended at a smaller scale (matching keeps full detail)')
     ap.add_argument('--model', choices=list(MODELS), default='homography',
                     help='alignment model fitted by RANSAC; translation or similarity suit --fov (images on a cylinder)')
-    ap.add_argument('--fov', type=float, default=None, metavar='DEG',
+    ap.add_argument('--fov', type=fov_arg, default=None, metavar='DEG|auto',
                     help='horizontal field of view of the camera; projects the images onto a cylinder first '
-                         '(for wide panoramas from a camera turned about its vertical axis)')
+                         '(for wide panoramas from a camera turned about its vertical axis). auto: from the '
+                         '35 mm equivalent focal length in the first photo\'s EXIF')
     ap.add_argument('--seed', type=int, default=0)
     args = ap.parse_args()
     if len(args.images) < 2:
@@ -555,20 +556,43 @@ def stitch_and_write(args, out):
         stitch_many(args, out)
 
 
+def fov_arg(text):
+    """--fov value: a number of degrees, or 'auto' (read from the first photo's EXIF by load_all)."""
+    if text == 'auto':
+        return text
+    try:
+        return float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected degrees or 'auto', got %r" % text) from None
+
+
+def exif_fov(path, img):
+    """Horizontal FOV (deg) of the photo at path from its EXIF; img is the loaded photo (its aspect ratio)."""
+    fov = photo_fov(Path(path).read_bytes(), img.shape[1], img.shape[0])
+    if fov is None:
+        raise ValueError('--fov auto: %s has no 35 mm equivalent focal length in its photo info (EXIF); '
+                         'give the field of view as --fov DEG' % Path(path).name)
+    return fov
+
+
 def load_all(args):
     """Load every image; with --fov, project each onto a cylinder of the matching focal length."""
     imgs = [load(p, args.width) for p in args.images]
     if args.fov is None:
         return imgs, None
-    f = focal_from_fov(imgs[0].shape[1], args.fov)
-    if args.fov > MAX_CYLINDER_FOV:
+    fov = exif_fov(args.images[0], imgs[0]) if args.fov == 'auto' else args.fov
+    f = focal_from_fov(imgs[0].shape[1], fov)
+    if fov > MAX_CYLINDER_FOV:
         raise ValueError('--fov %g is too wide for the cylinder: only cos(%g / 2) = %.0f%% of the image height is '
                          'valid in every column (use the main camera, FOV <= %g)'
-                         % (args.fov, args.fov, 100 * np.cos(np.deg2rad(args.fov) / 2), MAX_CYLINDER_FOV))
+                         % (fov, fov, 100 * np.cos(np.deg2rad(fov) / 2), MAX_CYLINDER_FOV))
     if any(im.shape[1] != imgs[0].shape[1] for im in imgs):
         raise ValueError('--fov needs images of one width (one camera); got widths %s'
                          % sorted({im.shape[1] for im in imgs}))
-    return [to_cylinder(im, f)[0] for im in imgs], {'fov_deg': float(args.fov), 'focal_px': f}
+    cyl = {'fov_deg': float(fov), 'focal_px': f}
+    if args.fov == 'auto':
+        cyl['fov_from'] = 'exif'
+    return [to_cylinder(im, f)[0] for im in imgs], cyl
 
 
 def stitch_two(args, out):

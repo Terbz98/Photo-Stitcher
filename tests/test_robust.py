@@ -1,6 +1,8 @@
 """Robustness options from the proposal review: ANMS, oriented descriptors, constrained RANSAC models,
 per-channel gain, real-photo metrics, and the eval_robust.py ablation script."""
+import io
 import json
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +17,8 @@ from features import describe, orientations
 from harris import anms, detect_corners
 from homography import apply_h, fit_similarity, fit_translation, ransac
 from imfilter import to_gray
-from metrics import overlap_photometric_error, overlap_sharpness
+from cylinder import exif_focal35, fov_from_focal35, photo_fov
+from metrics import line_bending, overlap_photometric_error, overlap_sharpness
 from synth import make_chain, make_pair
 from warp import canvas_for, warp_to_canvas
 
@@ -227,6 +230,8 @@ def test_eval_robust_quick(tmp_path):
     wb = res['white_balance']['rows'][0]
     assert wb['rgb']['worst_channel_step'] < 0.01 < wb['luminance']['worst_channel_step']
     assert res['real']['sea']['configs']['baseline']['status'] == 'ok'
+    assert set(res['real']['sea']['configs']['baseline']['line_bending']) == {'lines', 'median_px', 'p90_px', 'max_px'}
+    assert 'line_bending' in res['real']['sea']['cv2_panorama']
 
 
 def test_eval_robust_bad_set_writes_nothing(tmp_path):
@@ -426,3 +431,134 @@ def test_budget_cli_shrinks_the_blend(tmp_path):
     small = json.loads((tmp_path / 'small_metrics.json').read_text())
     assert big['compose_scale'] == 1.0 and small['compose_scale'] < 0.5
     assert small['canvas'][1] < 0.5 * big['canvas'][1]
+
+
+# --- field of view from EXIF ----------------------------------------------------------------------
+
+def exif_jpeg(f35, size=(120, 80), img=None):
+    """A JPEG whose EXIF (written by Pillow, big-endian 'MM') holds FocalLengthIn35mmFilm = f35."""
+    from PIL import Image
+    im = Image.fromarray(img) if img is not None else Image.new('RGB', size, (90, 120, 150))
+    ex = Image.Exif()
+    ex[0x010F] = 'Test'
+    ex.get_ifd(0x8769)[0xA405] = f35
+    b = io.BytesIO()
+    im.save(b, 'JPEG', exif=ex.tobytes())
+    return b.getvalue()
+
+
+def hand_exif_jpeg(f35, order='<'):
+    """A minimal JPEG header with an EXIF block built by hand (order '<': 'II' little-endian, '>': 'MM'):
+    IFD0 -> Exif IFD -> tag 0xA405."""
+    o = order
+    tiff = {'<': b'II', '>': b'MM'}[o] + struct.pack(o + 'H', 42) + struct.pack(o + 'I', 8)
+    tiff += struct.pack(o + 'H', 1) + struct.pack(o + 'HHII', 0x8769, 4, 1, 26) + struct.pack(o + 'I', 0)    # IFD0 at 8
+    tiff += struct.pack(o + 'H', 1) + struct.pack(o + 'HHI', 0xA405, 3, 1) + struct.pack(o + 'HH', f35, 0) + struct.pack(o + 'I', 0)
+    app1 = b'Exif\x00\x00' + tiff
+    return b'\xff\xd8' + b'\xff\xe1' + struct.pack('>H', len(app1) + 2) + app1 + b'\xff\xda\x00\x02'
+
+
+def test_exif_focal35_reads_both_byte_orders():
+    assert exif_jpeg(26).find(b'Exif\x00\x00MM') > 0 and exif_focal35(exif_jpeg(26)) == 26.0
+    assert exif_focal35(hand_exif_jpeg(28, '<')) == 28.0 and exif_focal35(hand_exif_jpeg(300, '>')) == 300.0
+
+
+@pytest.mark.parametrize('data', [b'', b'not an image', b'\xff\xd8', b'\xff\xd8\xff\xe1\x00\x10Exif\x00\x00MM\x00*\xff\xff',
+                                  hand_exif_jpeg(0)])
+def test_exif_focal35_none_for_missing_or_broken_exif(data):
+    assert exif_focal35(data) is None
+
+
+def test_exif_focal35_none_without_the_tag():
+    import cv2
+    ok, jpg = cv2.imencode('.jpg', np.zeros((20, 30, 3), np.uint8))
+    ok, png = cv2.imencode('.png', np.zeros((20, 30, 3), np.uint8))
+    assert exif_focal35(jpg.tobytes()) is None and exif_focal35(png.tobytes()) is None
+    assert exif_focal35(exif_jpeg(26)[:60]) is None                     # truncated inside the EXIF block
+
+
+def test_fov_from_focal35():
+    assert fov_from_focal35(26, 600, 400) == pytest.approx(69.39, abs=0.01)     # 3:2 spans 36 mm: 2 atan(36 / 52)
+    assert fov_from_focal35(26, 4032, 3024) == pytest.approx(67.30, abs=0.01)   # 4:3 spans 34.6 mm
+    assert fov_from_focal35(26, 3024, 4032) == pytest.approx(53.06, abs=0.01)   # portrait: narrower
+    assert photo_fov(exif_jpeg(26, (400, 300)), 400, 300) == pytest.approx(67.30, abs=0.01)
+    assert photo_fov(b'', 400, 300) is None
+
+
+def test_stitch_cli_fov_auto(tmp_path):
+    import cv2
+    files = []
+    for n in ('a.jpg', 'b.jpg'):
+        rgb = cv2.imread(str(ROOT / 'data' / 'synth' / 'sea' / n))[:, :, ::-1]
+        files.append(tmp_path / n)
+        files[-1].write_bytes(exif_jpeg(26, img=np.ascontiguousarray(rgb)))
+    r = run(['stitch.py', *files, '--out', tmp_path, '--name', 'auto', '--fov', 'auto', '--model', 'similarity'])
+    assert r.returncode == 0, r.stderr
+    cyl = json.loads((tmp_path / 'auto_metrics.json').read_text())['cylinder']
+    h, w = cv2.imread(str(files[0])).shape[:2]
+    assert cyl['fov_from'] == 'exif' and cyl['fov_deg'] == pytest.approx(fov_from_focal35(26, w, h))
+    plain = [ROOT / 'data' / 'synth' / 'sea' / n for n in ('a.jpg', 'b.jpg')]
+    r = run(['stitch.py', *plain, '--out', tmp_path, '--name', 'none', '--fov', 'auto'])
+    assert r.returncode == 1 and 'no 35 mm equivalent focal length' in r.stderr
+    assert not list(tmp_path.glob('none_*'))
+    r = run(['stitch.py', *plain, '--out', tmp_path, '--fov', 'wide'])
+    assert r.returncode == 2 and "expected degrees or 'auto'" in r.stderr
+
+
+def test_photo_records_carry_the_exif_fov(tmp_path):
+    import webstitch
+    webstitch.reset(tmp_path)
+    f = tmp_path / 'in.jpg'
+    f.write_bytes(exif_jpeg(26, (400, 300)))
+    rec = json.loads(webstitch.add_photo('b' * 32, 'IMG_2.jpg', str(f)))
+    assert rec['fov'] == 67.3 and (rec['width'], rec['height']) == (400, 300)
+
+
+# --- straight-line bending -------------------------------------------------------------------------
+
+def edge_image(xe, w=160):
+    """Dark left of the column xe[row], bright right (a 1 px ramp), as RGB."""
+    xx = np.arange(w, dtype=np.float64)[None, :]
+    return np.repeat((np.clip(xx - np.asarray(xe)[:, None] + 0.5, 0, 1) * 0.6 + 0.2)[..., None], 3, axis=2)
+
+
+@pytest.mark.parametrize('slope', [0.0, 0.1, 0.3, 0.45])
+def test_line_bending_straight_edges_read_zero(slope):
+    y = np.arange(200, dtype=np.float64)
+    b = line_bending(edge_image(60 + slope * y))
+    assert b['lines'] == 1 and b['max_px'] < 0.1
+
+
+@pytest.mark.parametrize('sag', [2.0, 6.0, 12.0])
+def test_line_bending_measures_the_sagitta(sag):
+    h = 200
+    y = np.arange(h, dtype=np.float64)
+    u = lambda r: (r - h / 2) / (h / 2)
+    b = line_bending(edge_image(80 + sag * (1 - u(y) ** 2)))
+    # the 2 border rows are ignored and the chord ends are the mean of the first (last) 2 points, rows 2 and 3:
+    seen = sag * (1 - (u(2.0) ** 2 + u(3.0) ** 2) / 2)   # the chord sits that much inside the curve's peak
+    assert b['lines'] == 1 and b['max_px'] == pytest.approx(sag - seen, abs=0.2)
+
+
+def test_line_bending_ignores_the_canvas_border():
+    pano = np.zeros((200, 160, 3))
+    pano[20:180, 30:130] = 0.5
+    assert line_bending(pano) == {'lines': 0, 'median_px': None, 'p90_px': None, 'max_px': None}
+
+
+def test_line_bending_grows_with_lens_distortion():
+    from warp import bilinear
+    h, w = 300, 400
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    facade = np.repeat(np.where((xx // 40) % 2 == 0, 0.3, 0.7)[..., None], 3, axis=2)    # full-height bars
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+    med = []
+    for k1 in (0.0, 0.05, 0.1):
+        x, y = (xx - cx) / cx, (yy - cy) / cx
+        q = 1 + k1 * (x * x + y * y)
+        d, v = bilinear(facade, cx + x * q * cx, cy + y * q * cx)
+        d[~v] = 0
+        b = line_bending(d, valid=v)
+        assert b['lines'] == 9
+        med.append(b['median_px'])
+    assert med[0] < 0.05 and 1.5 < med[1] < 2.5 and 3.0 < med[2] < 4.5     # analytic median: 0, 2.0, 3.9 px

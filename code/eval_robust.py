@@ -1,7 +1,7 @@
 """Before/after ablation of the robustness options added after the proposal review (group 10 feedback).
 Writes results/robust_metrics.json (strict JSON) and results/robust_ablation.png.
 
-    eval_robust.py [--out DIR] [--seeds N] [--quick] [--sets NAME ...] [--data DIR] [--fov DEG]
+    eval_robust.py [--out DIR] [--seeds N] [--quick] [--sets NAME ...] [--data DIR] [--fov DEG|auto]
 
 Synthetic sections (ground truth known; success = mean corner error < 5 px, as M1):
   rotation       second view rotated 0-45 deg: plain 8x8 patch vs --orient (dominant gradient orientation)
@@ -14,8 +14,9 @@ Synthetic sections (ground truth known; success = mean corner error < 5 px, as M
                  worst per-channel mean step across an overlap with no gain / luminance gain / --rgb-gain
 Real sets (directories DATA/NAME/ holding >= 2 photos in file-name order, left to right; no ground truth):
   real           each configuration (baseline, anms, orient, anms+orient, rgb-gain, app = what the app runs; with
-                 --fov also the cylinder models): status and failure reason, inliers per pair, overlap photometric error and overlap
-                 sharpness per pair (metrics.py), plus cv2.Stitcher's status on the same photos (reference only)
+                 --fov also the cylinder models; --fov auto: each set's FOV from its first photo's EXIF): status and failure
+                 reason, inliers per pair, overlap photometric error and overlap sharpness per pair, straight-line bending of
+                 the panorama (metrics.py), plus cv2.Stitcher's status and straight-line bending on the same photos
 Any failure prints one line `FAILED: ...` on stderr, exits 1 and writes nothing.
 """
 import argparse
@@ -34,7 +35,7 @@ from evaluate import IMAGE_SUFFIXES, SET_NAME, clean, cv2_stitch
 from harris import detect_corners
 from homography import apply_h
 from imfilter import gaussian_blur, to_gray
-from metrics import overlap_photometric_error, overlap_sharpness
+from metrics import line_bending, overlap_photometric_error, overlap_sharpness
 from synth import make_chain, make_pair, make_rotation_views
 from warp import canvas_for, warp_to_canvas
 
@@ -245,7 +246,8 @@ def real_run(imgs, files, opts, gain):
     warped, masks = zip(*[warp_to_canvas(im, T @ H, size) for im, H in zip(imgs, Hs)])
     return {'status': 'ok', 'pairs': pairs, 'reason': None, 'canvas': info['canvas'], 'gains': info['gains'],
             'photometric_error': overlap_photometric_error(warped, masks, info['gains']),
-            'sharpness': overlap_sharpness(pano, warped, masks)}
+            'sharpness': overlap_sharpness(pano, warped, masks),
+            'line_bending': line_bending(pano, valid=np.any(masks, axis=0))}
 
 
 def real_sets(sets, fov):
@@ -256,14 +258,17 @@ def real_sets(sets, fov):
         for label, opts, gain in REAL_CONFIGS:
             entry['configs'][label] = real_run(imgs, files, opts, gain)
         if fov is not None:
+            set_fov = stitch.exif_fov(files[0], imgs[0]) if fov == 'auto' else fov
+            entry['fov_deg'] = set_fov
             if any(im.shape[1] != imgs[0].shape[1] for im in imgs):
                 raise ValueError('set %r: --fov needs photos of one width' % name)
-            f = focal_from_fov(imgs[0].shape[1], fov)
+            f = focal_from_fov(imgs[0].shape[1], set_fov)
             cyl = [to_cylinder(im, f)[0] for im in imgs]
             for model in MODELS:
                 entry['configs']['cylinder-' + model] = real_run(cyl, files, {'model': model}, True)
-        code, status, _ = cv2_stitch(imgs, 0)
-        entry['cv2_panorama'] = {'status_code': code, 'status': status}
+        code, status, cv_pano = cv2_stitch(imgs, 0)
+        entry['cv2_panorama'] = {'status_code': code, 'status': status,
+                                 'line_bending': None if cv_pano is None else line_bending(cv_pano)}
         out[name] = entry
     return out
 
@@ -329,8 +334,9 @@ def parse_args(argv=None):
     ap.add_argument('--quick', action='store_true', help='1 seed and fewer cases (for the tests)')
     ap.add_argument('--sets', nargs='*', default=[], metavar='NAME', help='real photo sets: directories DATA/NAME/')
     ap.add_argument('--data', default=str(ROOT / 'data'))
-    ap.add_argument('--fov', type=float, default=None, metavar='DEG',
-                    help='horizontal field of view of the camera of the real sets; adds the cylinder models')
+    ap.add_argument('--fov', type=stitch.fov_arg, default=None, metavar='DEG|auto',
+                    help='horizontal field of view of the camera of the real sets (auto: from each set\'s EXIF); '
+                         'adds the cylinder models')
     return ap.parse_args(argv)
 
 
@@ -377,9 +383,16 @@ def main(argv=None):
         print('white balance seed %d: ' % r['seed'] + '  '.join('%s %.3f' % (g, r[g]['worst_channel_step'])
                                                                 for g, _ in GAIN_MODES))
     for name, e in result['real'].items():
-        print('real %s (cv2: %s)' % (name, e['cv2_panorama']['status']))
+        print('real %s (cv2: %s%s)' % (name, e['cv2_panorama']['status'], bend_text(e['cv2_panorama']['line_bending'])))
         for label, c in e['configs'].items():
-            print('  %-22s %s' % (label, c['status'] if c['status'] == 'ok' else 'FAILED ' + c['reason']))
+            print('  %-22s %s' % (label, 'ok' + bend_text(c['line_bending']) if c['status'] == 'ok'
+                                   else 'FAILED ' + c['reason']))
+
+
+def bend_text(b):
+    if not b or not b['lines']:
+        return ''
+    return ', line bending median %.1f px (%d lines)' % (b['median_px'], b['lines'])
 
 
 if __name__ == '__main__':

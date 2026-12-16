@@ -1,10 +1,70 @@
 """Cylindrical projection: images from a camera turning about its vertical axis become translations
 of each other on a cylinder of radius f (the focal length in pixels) around the camera."""
+import struct
+
 import numpy as np
 
 from warp import bilinear
 
 EDGE_TOL = 1e-6                         # px: samples this close outside the image border count as on it
+FRAME_35MM_DIAG = float(np.hypot(36.0, 24.0))   # mm; a "35 mm equivalent" focal length matches this diagonal
+EXIF_IFD_POINTER, EXIF_FOCAL_35MM = 0x8769, 0xA405   # EXIF tags: pointer to the Exif IFD, FocalLengthIn35mmFilm
+
+
+def exif_focal35(data):
+    """35 mm equivalent focal length (mm) stored in a JPEG's EXIF (tag FocalLengthIn35mmFilm), or None if the
+    file is not a JPEG or has no such tag (most phone photos have it; webcams, screenshots and edited files often not)."""
+    data = bytes(data)
+    if data[:2] != b'\xff\xd8':
+        return None
+    try:
+        i = 2
+        while i + 4 <= len(data) and data[i] == 0xFF:
+            marker, size = data[i + 1], struct.unpack('>H', data[i + 2:i + 4])[0]
+            if marker == 0xDA:                          # start of scan: no more metadata segments
+                return None
+            if marker == 0xE1 and data[i + 4:i + 10] == b'Exif\x00\x00':
+                return _tiff_focal35(data[i + 10:i + 2 + size])
+            i += 2 + size
+    except (struct.error, IndexError):
+        return None
+    return None
+
+
+def _tiff_focal35(t):
+    end = {b'II': '<', b'MM': '>'}.get(t[:2])
+    if end is None:
+        return None
+
+    def entries(off):
+        n = struct.unpack(end + 'H', t[off:off + 2])[0]
+        for k in range(n):
+            e = off + 2 + 12 * k
+            tag, typ = struct.unpack(end + 'HH', t[e:e + 4])
+            yield tag, typ, e + 8                       # value field (values of 4 bytes or less are stored here)
+
+    ifd0 = struct.unpack(end + 'I', t[4:8])[0]
+    for tag, typ, v in entries(ifd0):
+        if tag == EXIF_IFD_POINTER:
+            for tag2, typ2, v2 in entries(struct.unpack(end + 'I', t[v:v + 4])[0]):
+                if tag2 == EXIF_FOCAL_35MM and typ2 == 3:      # SHORT
+                    f35 = struct.unpack(end + 'H', t[v2:v2 + 2])[0]
+                    return float(f35) if f35 > 0 else None
+    return None
+
+
+def fov_from_focal35(f35, width, height):
+    """Horizontal field of view (deg) of a width x height image (as displayed) taken with a 35 mm equivalent focal
+    length f35: the image diagonal spans the 43.3 mm diagonal of the 35 mm frame, so its width spans
+    43.3 * width / diagonal mm, and FOV = 2 atan(that / (2 f35)). A 3:2 landscape photo gives 2 atan(36 / (2 f35))."""
+    span = FRAME_35MM_DIAG * width / np.hypot(width, height)
+    return float(np.rad2deg(2.0 * np.arctan(span / (2.0 * float(f35)))))
+
+
+def photo_fov(data, width, height):
+    """Horizontal FOV (deg) of a photo from its EXIF, or None if the photo has no 35 mm equivalent focal length."""
+    f35 = exif_focal35(data)
+    return None if f35 is None else fov_from_focal35(f35, width, height)
 
 
 def focal_from_fov(width, fov_deg):

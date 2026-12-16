@@ -14,7 +14,8 @@ const MAX_UPLOADS = 3;                  // concurrent photo uploads
 const DRAG_SLOP = 6;                    // px of movement before a press becomes a drag
 
 const state = {
-  items: [],                            // {key, name, size, blob, url, state, id, error, camera}
+  items: [],                            // {key, name, size, blob, url, state, id, error, camera, fov}
+  fovEdited: false,                     // the user typed a field of view: no longer filled in from the photos
   job: null,                            // {id, n, blend, started, timer, poll}
   pano: null,                           // {jobId, url, blob, info}
   cam: { stream: null, shots: 0, taken: 0, seq: 0 },   // taken: names camera_NN uniquely; seq: latest stream request
@@ -109,7 +110,7 @@ async function upload(item) {
       headers: { 'Content-Type': 'application/octet-stream', 'X-Filename': encodeURIComponent(item.name) },
     });
     const body = await r.json().catch(() => ({}));
-    if (r.ok) Object.assign(item, { state: 'ready', id: body.id, width: body.width, height: body.height });
+    if (r.ok) Object.assign(item, { state: 'ready', id: body.id, width: body.width, height: body.height, fov: body.fov ?? null });
     else Object.assign(item, { state: 'error', error: body.error || `Upload failed (${r.status})`, short: 'Could not be read' });
   } catch {
     Object.assign(item, { state: 'error', error: 'Lost connection to Seamline (is app.py still running?)', short: 'Upload failed' });
@@ -254,6 +255,7 @@ function renderHome() {
   $('#drop-title').textContent = has ? 'Drop more photos here' : 'Drag and drop photos here';
   $('#camera-title').textContent = has ? 'Camera' : 'Take photos with camera';
   $('#tray-count').textContent = `${countLabel(items.length)} · left to right`;
+  fillFov(items);
   const fovBad = $('#wide').checked && !fovValue();
   const c = canStitch(items);
   $('#btn-stitch').textContent = stitchLabel(items.length);
@@ -361,6 +363,13 @@ function onThumbDown(e, item, li) {
 }
 
 // ---------------------------------------------------------------- options
+// the field of view from the first photo whose EXIF has one (server: photos.exif_fov), until the user types one
+function fillFov(items) {
+  const fov = items.find((i) => i.fov >= 20 && i.fov <= 120)?.fov;
+  const auto = !state.fovEdited && fov != null;
+  if (auto) $('#fov').value = fov;
+  $('#fov-src').hidden = !auto;
+}
 function fovValue() {
   const v = Number($('#fov').value);
   return Number.isFinite(v) && v >= 20 && v <= 120 ? v : null;
@@ -745,7 +754,7 @@ function wire() {
   $('#seg-blend').addEventListener('change', help);
   help();
   $('#wide').addEventListener('change', () => { $('#fov-wrap').hidden = !$('#wide').checked; renderHome(); });
-  $('#fov').addEventListener('input', renderHome);
+  $('#fov').addEventListener('input', () => { state.fovEdited = true; renderHome(); });
 
   $('#btn-cancel').addEventListener('click', cancelStitch);
   $('#btn-back-photos').addEventListener('click', () => show('home'));

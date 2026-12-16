@@ -46,10 +46,10 @@ a tag `v*` attaches the zips to a GitHub Release. Specs: `SPEC.md` (pipeline), `
     python capture.py --set myset [--fov 69.4]  # camera: SPACE save, U undo, ENTER stitch, Q quit
     python evaluate.py [--sets synth_sea myset]     # blend/gain ablation, runtime, failures, cv2
     python eval_extensions.py                       # seam ghosting + planar vs cylinder
-    python eval_robust.py [--sets myset] [--fov 69.4]   # before/after: --anms, --orient, --model, --rgb-gain
+    python eval_robust.py [--sets myset] [--fov 69.4|auto]   # before/after: --anms, --orient, --model, --rgb-gain
 
-`stitch.py` options: `--width 800`, `--blend feather|overwrite|pyramid|seam`, `--no-gain`, `--fov DEG`
-(cylindrical projection for wide turns), `--seed 0`, `--out DIR`. Off by default (added after the proposal
+`stitch.py` options: `--width 800`, `--blend feather|overwrite|pyramid|seam`, `--no-gain`, `--fov DEG|auto`
+(cylindrical projection for wide turns; `auto` reads the field of view from the first photo's EXIF), `--seed 0`, `--out DIR`. Off by default (added after the proposal
 review): `--anms` (spread the corners: adaptive non-maximal suppression), `--orient` (rotation-invariant
 descriptor: dominant gradient orientation), `--model homography|similarity|translation` (RANSAC model; similarity
 suits `--fov`), `--rgb-gain` (one gain per colour channel: white balance), `--retry` (a pair that fails is
@@ -59,7 +59,8 @@ one that cannot be matched is placed by phase correlation, a weak RANSAC match o
 blend runs at a smaller scale; matching keeps full detail; the web page sends 1.5 from phones and tablets, whose
 browser tabs are closed when they use too much memory). The app (all three versions) runs `stitch.py` with
 `--anms --rgb-gain --retry --best-effort --budget 10`, plus `--model similarity` under Wide turn (`photos.stitch_args`):
-the oriented descriptor only as a retry, because it finds fewer matches on photos that are not rotated.
+the oriented descriptor only as a retry, because it finds fewer matches on photos that are not rotated. Under Wide
+turn the page fills in the field of view from the photos' EXIF when they have one.
 
 ## Files
 | File | Purpose |
@@ -71,9 +72,9 @@ the oriented descriptor only as a retry, because it finds fewer matches on photo
 | `warp.py` | Bilinear sampling, canvas sizing, inverse warp, feather weight |
 | `blend.py` | Gain compensation (luminance or per channel), overwrite, feather and Laplacian pyramid blends |
 | `seam.py` | `findOptSeam` (from Lab 8) and `seam_labels`: minimum-difference seam through each overlap |
-| `cylinder.py` | `to_cylinder`, `focal_from_fov`: cylindrical projection |
+| `cylinder.py` | `to_cylinder`, `focal_from_fov`: cylindrical projection; `photo_fov`: field of view from EXIF |
 | `capture.py` | Live capture: preview with a ghost of the last frame, saves data/SET/NN.jpg, stitches |
-| `metrics.py` | Overlap misalignment, seam step; real photos: overlap photometric error, overlap sharpness |
+| `metrics.py` | Overlap misalignment, seam step; real photos: overlap photometric error, overlap sharpness, straight-line bending |
 | `app.py` | GUI server: stdlib HTTP on 127.0.0.1, JSON API, runs `stitch.py` per job |
 | `desktop.py` | Native window (pywebview) around `app.py`; native Save / folder dialogs; entry of the packaged app |
 | `gui/` | GUI front end: `index.html`, `app.css` (OKLCH palette, light/dark), `app.js`, `logic.js` (pure helpers) |

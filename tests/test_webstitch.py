@@ -36,7 +36,7 @@ def png(h, w, value=128):
 
 def test_add_photo_reports_size_and_keeps_name(ws, tmp_path):
     assert add(ws, tmp_path, 'a' * 32, 'IMG_1.png', png(60, 90)) == {'id': 'a' * 32, 'name': 'IMG_1.png',
-                                                                       'width': 90, 'height': 60}
+                                                                       'width': 90, 'height': 60, 'fov': None}
 
 
 @pytest.mark.parametrize('name,data,msg', [

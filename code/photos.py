@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 
 import stitch
+from cylinder import photo_fov
 
 PHOTO_EXTS = ('.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff', '.webp')
 HEIC_EXTS = ('.heic', '.heif')
@@ -59,6 +60,13 @@ def check_photo(name, data):
     if img is None:
         raise ValueError('%s: not a readable image' % name)
     return img.shape[1], img.shape[0]
+
+
+def exif_fov(data, width, height):
+    """Horizontal field of view (deg, 0.1 deg steps) of a photo from its EXIF, or None: the page fills it in
+    as the Wide turn field of view."""
+    fov = photo_fov(data, width, height)
+    return None if fov is None else round(fov, 1)
 
 
 def approximate_pairs(out):

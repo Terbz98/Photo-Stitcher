@@ -2,9 +2,12 @@
 import numpy as np
 
 from homography import apply_h
-from imfilter import to_gray
+from imfilter import gaussian_blur, to_gray
 
 SEAM_STEP_ROWS = 32                     # rows per band in seam_step (pixel noise averages out over a band)
+LINE_MIN_PX = 40                        # line_bending: shortest edge (rows) that counts as a line
+LINE_GRAD = 0.02                        # line_bending: least horizontal gradient (gray levels 0-1 per px) of an edge pixel
+LINE_SIGMA = 1.0                        # line_bending: Gaussian smoothing (px) before the gradient, as in Canny
 
 
 def overlap_misalignment(Hs_est, Hs_true, shape, step=10):
@@ -86,3 +89,80 @@ def overlap_sharpness(pano, warped, masks, min_px=100):
         ref = 0.5 * (grad(warped[i])[inner].mean() + grad(warped[i + 1])[inner].mean())
         out[i] = float(gp[inner].mean() / ref) if ref > 1e-12 else None
     return out
+
+
+def line_bending(pano, valid=None, min_len=LINE_MIN_PX, grad=LINE_GRAD):
+    """Straight-line bending of a panorama: how far its long near-vertical edges (walls, door frames, building
+    edges) curve away from a straight line. Needs no ground truth, so it also scores other stitchers' panoramas.
+
+    Vertical lines are used because a camera turned about its vertical axis keeps them straight on both the plane
+    (homography) and the cylinder, where horizontal lines bend by design. Lens distortion, a tilted cylinder or a
+    drifting chain curve them. On the gray panorama smoothed by a Gaussian (sigma LINE_SIGMA px), edge pixels are
+    row-wise maxima of the horizontal gradient that are at least `grad`
+    and twice the vertical gradient (edges within 27 deg of vertical), with a sub-pixel column; they are linked row
+    to row (at most 1 px sideways, same gradient sign, one missing row allowed) into edges; edges with at least
+    min_len points count.
+    The bending of one edge is the largest distance of its points from the chord between its ends (the mean of its
+    first two and of its last two points).
+    valid: pixels that belong to the panorama (default: not black); 2 px next to its border are ignored.
+    Returns {lines, median_px, p90_px, max_px} (None values when no edge is long enough). Curved objects (trees)
+    count too, so use it on scenes with buildings or walls. A sudden sideways break of an edge (a misaligned seam)
+    splits it in two instead: that shows in overlap_photometric_error and overlap_sharpness."""
+    pano = np.asarray(pano, dtype=np.float64)
+    g = to_gray(pano) if pano.ndim == 3 else pano
+    if valid is None:
+        valid = pano.any(axis=-1) if pano.ndim == 3 else pano > 0
+    inner = np.asarray(valid, bool).copy()
+    for _ in range(2):                      # erode: the panorama border is an edge of the canvas, not of the scene
+        e = inner.copy()
+        e[1:, :] &= inner[:-1, :]
+        e[:-1, :] &= inner[1:, :]
+        e[:, 1:] &= inner[:, :-1]
+        e[:, :-1] &= inner[:, 1:]
+        e[[0, -1], :] = False
+        e[:, [0, -1]] = False
+        inner = e
+    gy, gx = np.gradient(gaussian_blur(g, LINE_SIGMA))
+    ax = np.abs(gx)
+    peak = np.zeros_like(inner)
+    peak[:, 1:-1] = (ax[:, 1:-1] >= ax[:, :-2]) & (ax[:, 1:-1] > ax[:, 2:])
+    edge = inner & peak & (ax >= grad) & (ax >= 2 * np.abs(gy))
+    chains, open_ = [], {}                  # open_: end column -> chain ending in one of the previous two rows
+    for r in range(g.shape[0]):
+        cols = np.flatnonzero(edge[r])
+        nxt = {}
+        for c in cols:
+            l, m, rr = ax[r, c - 1], ax[r, c], ax[r, c + 1]
+            den = l - 2 * m + rr
+            x = c + (0.5 * (l - rr) / den if den < 0 else 0.0)     # parabola through the 3 samples: sub-pixel peak
+            sign = gx[r, c] > 0
+            best = None
+            for dc in (0, -1, 1):
+                ch = open_.get(c + dc)
+                if ch is not None and ch['sign'] == sign:
+                    best = c + dc
+                    break
+            ch = open_.pop(best) if best is not None else {'sign': sign, 'pts': []}
+            ch['pts'].append((r, x))
+            ch['last'] = r
+            nxt[c] = ch
+        for c, ch in open_.items():         # not continued in this row: kept for one more row, then closed
+            if ch['last'] == r - 1 and c not in nxt:
+                nxt[c] = ch
+            else:
+                chains.append(ch['pts'])
+        open_ = nxt
+    chains.extend(ch['pts'] for ch in open_.values())
+    bends = []
+    for pts in chains:
+        if len(pts) < min_len:
+            continue
+        p = np.asarray(pts, dtype=np.float64)                       # (row, column)
+        a, b = p[:2].mean(axis=0), p[-2:].mean(axis=0)
+        d = b - a
+        dist = np.abs(d[0] * (p[:, 1] - a[1]) - d[1] * (p[:, 0] - a[0])) / np.hypot(*d)
+        bends.append(float(dist.max()))
+    if not bends:
+        return {'lines': 0, 'median_px': None, 'p90_px': None, 'max_px': None}
+    return {'lines': len(bends), 'median_px': float(np.median(bends)), 'p90_px': float(np.percentile(bends, 90)),
+            'max_px': float(max(bends))}

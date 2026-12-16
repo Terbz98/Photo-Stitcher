@@ -298,11 +298,11 @@ button, input, select { font: inherit; color: inherit; }
 .switch input:focus-visible + .switch-track { outline: 2px solid var(--focus); outline-offset: 2px; }
 .switch-text { display: flex; flex-direction: column; }
 .switch-title { font-weight: 650; letter-spacing: -0.01em; }
-.switch-text .field-help { margin: 0; }
+.switch-text .field-help, .fov .field-help { margin: 0; }
 .fov { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 0.875rem; }
 .fov-input { display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; height: 38px; border-radius: 10px;
              border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-1); }
-.fov-input input { width: 4.5ch; border: 0; background: transparent; outline: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.fov-input input { width: 5.5ch; border: 0; background: transparent; outline: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .fov-input:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* ---------- action bars ---------- */
