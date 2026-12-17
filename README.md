@@ -56,7 +56,7 @@ suits `--fov`), `--rgb-gain` (one gain per colour channel: white balance), `--re
 tried again with oriented descriptors, then with the full homography), `--best-effort` (never fail on a pair:
 one that cannot be matched is placed by phase correlation, a weak RANSAC match or side by side, and listed under
 `approximate` in the metrics), `--budget MP` (memory bound: when photos x panorama pixels exceed MP megapixels the
-blend runs at a smaller scale; matching keeps full detail; the web page sends 1.5 from phones and tablets, whose
+blend runs at a smaller scale; matching keeps full detail; the web page sends 4 from phones and tablets, whose
 browser tabs are closed when they use too much memory). The app (all three versions) runs `stitch.py` with
 `--anms --rgb-gain --retry --best-effort --budget 10`, plus `--model similarity` under Wide turn (`photos.stitch_args`):
 the oriented descriptor only as a retry, because it finds fewer matches on photos that are not rotated. Under Wide

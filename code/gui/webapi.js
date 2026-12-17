@@ -8,8 +8,9 @@ export const web = { on: new URLSearchParams(location.search).has('web') || !LOC
 const MAX_UPLOAD_BYTES = 64 * 1024 * 1024;
 const JOB_TIMEOUT_S = 300;
 // memory bound of a stitch (stitch.py --budget, megapixels of photos x panorama): a phone or tablet tab is killed
-// far sooner than a computer's, so touch devices blend at a smaller scale (computers: photos.APP_BUDGET_MP)
-const TOUCH_BUDGET_MP = 1.5;
+// far sooner than a computer's, so touch devices get a smaller bound (computers: photos.APP_BUDGET_MP); 4 keeps 4
+// overlapping photos at full scale, as on a computer, and scales down only larger sets
+const TOUCH_BUDGET_MP = 4;
 const budgetMp = () => (globalThis.navigator?.maxTouchPoints > 1 ? TOUCH_BUDGET_MP : null);
 const MIN_PHOTOS = 2, MAX_PHOTOS = 30;
 const BLENDS = ['feather', 'overwrite', 'pyramid', 'seam'];
