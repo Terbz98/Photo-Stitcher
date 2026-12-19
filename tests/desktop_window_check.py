@@ -35,6 +35,7 @@ def until(w, js, what, timeout=90):
 def steps(w):
     try:
         until(w, "!!(window.pywebview && window.pywebview.api && window.pywebview.api.pick_folder)", 'bridge')
+        until(w, "!!document.querySelector('#blend-help').textContent", 'the page to be wired')   # else the click is lost
         w.evaluate_js("document.querySelector('#btn-folder').click()")
         until(w, "document.querySelectorAll('#strip .thumb[data-state=\"ready\"]').length === 2", 'two ready photos')
         result['names'] = w.evaluate_js(
