@@ -97,3 +97,20 @@ export function explainError(msg) {
   }
   return { title: "Couldn't stitch these photos", hint: 'Check the order and overlap, then try again.' };
 }
+
+// stitch.py --best-effort places pairs it could not match; info.approximate lists them (photos.approximate_pairs).
+// What the result screen says about them, or null when every pair matched
+export function roughNotice(pairs, names) {
+  if (!pairs?.length) return null;
+  const both = pairs.map(({ pair: [i, j] }) => `${names[i]} and ${names[j]}`);
+  const beside = pairs.some((p) => p.placed === 'beside');
+  const verb = beside ? "don't line up" : 'may not line up';
+  const more = both.length > 3 ? ` and ${both.length - 3} more` : '';
+  return {
+    title: both.length === 1 ? `${both[0]} ${verb}` : `${both.length} of ${names.length - 1} neighbouring pairs ${verb}`,
+    text: (both.length > 1 ? `${both.slice(0, 3).join(', ')}${more}. ` : '')
+      + (beside
+        ? 'Photos without a match are placed side by side. Check the order (left to right), and that neighbours overlap by about a third and show some detail there.'
+        : 'The position is an estimate from a weak match. Check the join before you use this.'),
+  };
+}

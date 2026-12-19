@@ -347,7 +347,16 @@ def test_best_effort_cli_writes_the_approximate_pairs(tmp_path):
     assert [a['pair'] for a in info['approximate']] == [[0, 1], [1, 2]]
     assert info['canvas'][1] == 900                                          # three photos side by side
     from photos import approximate_pairs
-    assert approximate_pairs(tmp_path.parent / 'none') == 0
+    assert approximate_pairs(tmp_path.parent / 'none') == []                 # no metrics file: nothing to report
+
+
+def test_approximate_pairs_say_which_pair_and_how(tmp_path):
+    from photos import approximate_pairs
+    (tmp_path / 'pano_metrics.json').write_text(json.dumps({'approximate': [
+        {'pair': [0, 1], 'how': 'side by side (no match)'}, {'pair': [1, 2], 'how': 'phase correlation (NCC 0.91)'},
+        {'pair': [2, 3], 'how': 'weak match (8 inliers)'}]}))
+    assert approximate_pairs(tmp_path) == [{'pair': [0, 1], 'placed': 'beside'}, {'pair': [1, 2], 'placed': 'estimate'},
+                                           {'pair': [2, 3], 'placed': 'estimate'}]
 
 
 def test_app_job_with_unmatched_photos_finishes(tmp_path):
@@ -362,7 +371,7 @@ def test_app_job_with_unmatched_photos_finishes(tmp_path):
         ids.append(json.loads(webstitch.add_photo('%032x' % (k + 1), p.name, str(p)))['id'])
     r = json.loads(webstitch.run_job(json.dumps({'id': 'j' * 32, 'photos': ids, 'blend': 'seam', 'fov': None})))
     webstitch.reset(tmp_path)
-    assert r['state'] == 'done' and r['info']['approximate'] == 1
+    assert r['state'] == 'done' and r['info']['approximate'] == [{'pair': [0, 1], 'placed': 'beside'}]
 
 
 # --- memory budget (phones) -----------------------------------------------------------------------

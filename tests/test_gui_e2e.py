@@ -52,6 +52,9 @@ def test_gui_end_to_end(tmp_path, version):
         write(tmp_path / ('IMG_%d.jpg' % k), im)
     for k in range(2):
         write(tmp_path / ('wall_%d.png' % k), np.full((400, 600, 3), 0.5 + 0.004 * k))
+    from test_robust import exif_jpeg
+    for k, im in enumerate(imgs[:2]):
+        (tmp_path / ('exif_%d.jpg' % (k + 1))).write_bytes(exif_jpeg(26, img=(np.clip(im, 0, 1) * 255).round().astype(np.uint8)))
     (tmp_path / 'notes.gif').write_bytes(b'GIF89a')
     for k in range(1, 7):
         shutil.copy(tmp_path / 'IMG_2.jpg', tmp_path / ('copy_%d.jpg' % k))

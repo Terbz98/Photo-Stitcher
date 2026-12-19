@@ -18,7 +18,7 @@ ID_RE = re.compile('[0-9a-f]{32}')
 # The app turns on the robustness options of the proposal review (stitch.py; measured by eval_robust.py):
 # spread corners and per-channel gain always; oriented descriptors only to retry a pair that failed (they cost
 # matches on photos that are not rotated); a pair that still fails is placed roughly (stitch.py --best-effort,
-# counted in the job info as 'approximate'); on the cylinder (Wide turn) a similarity model, the homography as retry.
+# listed in the job info as 'approximate'); on the cylinder (Wide turn) a similarity model, the homography as retry.
 APP_OPTIONS = ('--anms', '--rgb-gain', '--retry', '--best-effort')   # best effort: never fail on a pair
 APP_CYLINDER_MODEL = 'similarity'
 # memory bound (stitch.py --budget): (photos) x (panorama pixels) in megapixels before the blend is scaled down.
@@ -70,11 +70,14 @@ def exif_fov(data, width, height):
 
 
 def approximate_pairs(out):
-    """How many neighbour pairs stitch.py placed roughly (--best-effort), from out/pano_metrics.json; 0 if unknown."""
+    """The neighbour pairs stitch.py placed roughly (--best-effort), from out/pano_metrics.json, for the notice on
+    the result screen: [{pair: [i, j], placed: 'beside' (no match) | 'estimate'}]; [] if unknown."""
     try:
-        return len(json.loads((Path(out) / 'pano_metrics.json').read_text()).get('approximate', []))
+        rough = json.loads((Path(out) / 'pano_metrics.json').read_text()).get('approximate', [])
+        return [{'pair': a['pair'], 'placed': 'beside' if a['how'].startswith('side by side') else 'estimate'}
+                for a in rough]
     except (OSError, ValueError, AttributeError):
-        return 0
+        return []
 
 
 def failure_message(stderr, code, names):

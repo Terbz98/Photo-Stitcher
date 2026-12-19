@@ -92,7 +92,8 @@ Convention: points are (x, y); `H_ab` maps image b coordinates into image a coor
 
 ## Known limits
 - Rotation between shots up to ~10 deg (up to ~30 deg with `--orient`), scale change up to ~1.2x (single scale).
-- Needs texture; blurred or flat scenes fail with a clear message.
+- Needs texture: on blurred or flat scenes `stitch.py` fails with a clear message. The app places such a pair roughly
+  (`--best-effort`) and says so on the result screen: "Rough panorama", with the names of the photos.
 - Images under ~200 px per side yield too few corners.
 - Alpha channels are ignored. Canvas limited to 16 MP.
 

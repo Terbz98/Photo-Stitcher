@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isAccepted, isHeic, naturalSort, move, formatBytes, explainError, canStitch, stitchLabel,
-  downloadName, blendHelp, countLabel, dropIndex, restoreCleared, MAX_PHOTOS,
+  downloadName, blendHelp, countLabel, dropIndex, restoreCleared, MAX_PHOTOS, roughNotice,
 } from '../../code/gui/logic.js';
 
 test('accepted types are the ones OpenCV reads, any case', () => {
@@ -113,4 +113,31 @@ test('restoreCleared puts cleared photos back first, skips ones added again, res
   assert.deepEqual(restoreCleared(now, gone).map((i) => i.name), ['a', 'c', 'b', 'd']);
   const many = Array.from({ length: MAX_PHOTOS }, (_, i) => p('n' + i));
   assert.equal(restoreCleared(many, gone).length, MAX_PHOTOS);
+});
+
+// --- audit 2026-12-19: rough placement (stitch.py --best-effort) is said on the result screen ---
+test('roughNotice: nothing to say when every pair matched', () => {
+  assert.equal(roughNotice([], ['a.jpg', 'b.jpg']), null);
+  assert.equal(roughNotice(undefined, ['a.jpg', 'b.jpg']), null);
+});
+
+test('roughNotice: names the two photos and says what to check', () => {
+  const n = roughNotice([{ pair: [0, 1], placed: 'beside' }], ['a.jpg', 'b.jpg']);
+  assert.equal(n.title, "a.jpg and b.jpg don't line up");
+  assert.match(n.text, /side by side/);
+  assert.match(n.text, /left to right/);
+});
+
+test('roughNotice: an estimated position is worded as a guess, not as a failure', () => {
+  const n = roughNotice([{ pair: [1, 2], placed: 'estimate' }], ['a.jpg', 'b.jpg', 'c.jpg']);
+  assert.equal(n.title, 'b.jpg and c.jpg may not line up');
+  assert.match(n.text, /estimate/);
+  assert.doesNotMatch(n.text, /side by side/);
+});
+
+test('roughNotice: several pairs are counted and listed, at most three', () => {
+  const names = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const n = roughNotice([0, 1, 2, 3, 4].map((i) => ({ pair: [i, i + 1], placed: 'beside' })), names);
+  assert.equal(n.title, "5 of 5 neighbouring pairs don't line up");
+  assert.match(n.text, /^a and b, b and c, c and d and 2 more\. /);
 });

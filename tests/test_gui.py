@@ -22,7 +22,8 @@ PAIRS = [('text-1', 'bg', 4.5), ('text-1', 'surface', 4.5), ('text-2', 'bg', 4.5
          ('on-accent', 'border-strong', 3.0),          # switch knob on the off track (knob = --on-accent)
          ('accent-text', 'surface-2', 4.5), ('danger', 'surface-2', 4.5), ('focus', 'surface-2', 3.0),
          ('text-2', 'accent-subtle', 4.5), ('text-3', 'accent-subtle', 4.5),   # drop zone while dragging
-         ('accent', 'bg', 3.0)]
+         ('accent', 'bg', 3.0),
+         ('text-1', 'accent-subtle', 4.5)]             # notice on the result screen
 
 
 def oklch_to_srgb_linear(L, C, h):

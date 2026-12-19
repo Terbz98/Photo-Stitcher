@@ -2,16 +2,19 @@
 // API contract: P1/GUI_SPEC.md. Pure helpers live in logic.js (unit-tested with node).
 import {
   isAccepted, isHeic, naturalSort, move, formatBytes, explainError, canStitch, stitchLabel, countLabel,
-  downloadName, blendHelp, dropIndex, restoreCleared, MAX_PHOTOS,
+  downloadName, blendHelp, dropIndex, restoreCleared, roughNotice, MAX_PHOTOS,
 } from './logic.js';
 import { web } from './webapi.js';       // web version (GitHub Pages): answers /api/... in the page
 
 const $ = (s) => document.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(hover: none) and (pointer: coarse)');   // a phone or tablet
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const POLL_MS = 400;
 const MAX_UPLOADS = 3;                  // concurrent photo uploads
 const DRAG_SLOP = 6;                    // px of movement before a press becomes a drag
+const HOLD_MS = 250;                    // touch: hold this long to pick a photo up; a swipe scrolls the strip
+const DEFAULT_FOV = 65;
 
 const state = {
   items: [],                            // {key, name, size, blob, url, state, id, error, camera, fov}
@@ -149,6 +152,7 @@ function clearAll() {
   forgetCleared();                      // only the latest Clear all can be undone
   const gone = state.items;
   state.items = [];
+  const fov = state.fovEdited ? $('#fov').value : null;
   state.cleared = { items: gone, timer: setTimeout(forgetCleared, 7000) };
   renderHome();
   $('#btn-browse').focus();
@@ -159,6 +163,7 @@ function clearAll() {
       state.items = restoreCleared(state.items, gone);
       for (const i of state.items) if (i.state === 'uploading' && !i.inFlight && !uploadQueue.includes(i)) queueUpload(i);
       forgetCleared();
+      if (fov !== null && !state.fovEdited) { $('#fov').value = fov; state.fovEdited = true; }
       renderHome();
     },
   });
@@ -216,6 +221,8 @@ function thumbFor(item) {
   li.querySelector('.rm').addEventListener('click', (e) => { e.stopPropagation(); removeItem(item); });
   li.addEventListener('keydown', (e) => onThumbKey(e, item));
   li.addEventListener('pointerdown', (e) => onThumbDown(e, item, li));
+  li.addEventListener('touchmove', (e) => { if (dragging) e.preventDefault(); }, { passive: false });   // no scroll while held
+  li.addEventListener('contextmenu', (e) => { if (touch.matches) e.preventDefault(); });                // long-press menu
   thumbs.set(item.key, li);
   return li;
 }
@@ -252,7 +259,8 @@ function renderHome() {
   $('#home-actions').hidden = !has;
   $('#dropzone').classList.toggle('compact', has);
   $('#add').classList.toggle('compact', has);
-  $('#drop-title').textContent = has ? 'Drop more photos here' : 'Drag and drop photos here';
+  $('#drop-title').textContent = touch.matches ? (has ? 'Add more photos' : 'Add photos')
+    : has ? 'Drop more photos here' : 'Drag and drop photos here';
   $('#camera-title').textContent = has ? 'Camera' : 'Take photos with camera';
   $('#tray-count').textContent = `${countLabel(items.length)} · left to right`;
   fillFov(items);
@@ -304,7 +312,8 @@ function onThumbKey(e, item) {
   }
 }
 
-// pointer reorder: 1:1 tracking from the grab point, neighbours slide aside, settle with FLIP
+// pointer reorder: 1:1 tracking from the grab point, neighbours slide aside, settle with FLIP.
+// A mouse picks the photo up by moving it; a finger holds it first, so that a swipe still scrolls the strip
 function onThumbDown(e, item, li) {
   if (e.button !== 0 || e.target.closest('.rm') || dragging) return;
   const strip = $('#strip');
@@ -315,16 +324,23 @@ function onThumbDown(e, item, li) {
   const toContent = (x) => x - strip.getBoundingClientRect().left + strip.scrollLeft;
   const grab = toContent(e.clientX) - lefts[from];
   const x0 = e.clientX, y0 = e.clientY;
+  const byTouch = e.pointerType === 'touch';
   let moved = false, target = from;
 
+  const pickUp = () => {
+    if (dragging || !li.isConnected) return;            // a second finger, or the photo was removed meanwhile
+    dragging = moved = true;
+    li.setPointerCapture(e.pointerId);
+    li.classList.add('dragging');
+    for (const l of lis) if (l !== li) l.style.transition = `transform 200ms ${EASE_OUT}`;
+  };
+  const hold = byTouch ? setTimeout(pickUp, HOLD_MS) : 0;
   const onMove = (ev) => {
     if (ev.pointerId !== e.pointerId) return;
     if (!moved) {
       if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < DRAG_SLOP) return;
-      dragging = moved = true;
-      li.setPointerCapture(e.pointerId);
-      li.classList.add('dragging');
-      for (const l of lis) if (l !== li) l.style.transition = `transform 200ms ${EASE_OUT}`;
+      if (byTouch) { clearTimeout(hold); return; }      // a swipe
+      pickUp();
     }
     const r = strip.getBoundingClientRect();
     if (ev.clientX < r.left + 40) strip.scrollLeft -= 10;
@@ -340,6 +356,7 @@ function onThumbDown(e, item, li) {
   };
   const onUp = (ev) => {
     if (ev.pointerId !== e.pointerId) return;
+    clearTimeout(hold);
     li.removeEventListener('pointermove', onMove);
     li.removeEventListener('pointerup', onUp);
     li.removeEventListener('pointercancel', onUp);
@@ -363,12 +380,13 @@ function onThumbDown(e, item, li) {
 }
 
 // ---------------------------------------------------------------- options
-// the field of view from the first photo whose EXIF has one (server: photos.exif_fov), until the user types one
+// the field of view from the first photo whose EXIF has one (server: photos.exif_fov), until the user types one;
+// an empty tray starts over
 function fillFov(items) {
+  if (!items.length) state.fovEdited = false;
   const fov = items.find((i) => i.fov >= 20 && i.fov <= 120)?.fov;
-  const auto = !state.fovEdited && fov != null;
-  if (auto) $('#fov').value = fov;
-  $('#fov-src').hidden = !auto;
+  if (!state.fovEdited) $('#fov').value = fov ?? DEFAULT_FOV;
+  $('#fov-src').textContent = state.fovEdited ? 'Set by you' : fov != null ? 'From the photo info' : 'Typical phone camera';
 }
 function fovValue() {
   const v = Number($('#fov').value);
@@ -386,6 +404,7 @@ async function startStitch() {
 
 async function postJob() {
   const ids = state.items.map((i) => i.id);
+  const names = state.items.map((i) => i.name);
   const blend = blendValue();
   const fov = $('#wide').checked ? fovValue() : null;
   let r, body;
@@ -398,10 +417,11 @@ async function postJob() {
     return;
   }
   if (!r.ok) { toast(body.error || `Could not start (${r.status})`); return; }
-  const job = { id: body.id, n: ids.length, blend, started: performance.now() };
+  const job = { id: body.id, n: ids.length, names, blend, started: performance.now() };
   state.job = job;
   $('#stitch-title').textContent = `Stitching ${countLabel(job.n)}`;
   $('#elapsed').textContent = '0 s';
+  hideToast();                          // a message about the tray does not belong on the next screens
   show('stitching');
   job.timer = setInterval(() => {
     $('#elapsed').textContent = `${Math.floor((performance.now() - job.started) / 1000)} s`;
@@ -456,6 +476,11 @@ async function showResult(job, s) {
   $('#facts').textContent = [countLabel(i.photos ?? job.n), i.width ? `${i.width} × ${i.height} px` : '',
     `${i.blend ?? job.blend} blend`, i.fov ? `cylinder ${i.fov}°` : '', `${Math.round(s.elapsed_s ?? 0)} s`]
     .filter(Boolean).join(' · ');
+  const rough = roughNotice(i.approximate, job.names);
+  $('#result-title').textContent = rough ? 'Rough panorama' : 'Your panorama';
+  $('#rough-title').textContent = rough?.title ?? '';
+  $('#rough-text').textContent = rough?.text ?? '';
+  $('#rough').hidden = !rough;
   show('result');
 }
 
@@ -564,6 +589,7 @@ async function startStream(deviceId) {
   $('#shutter').disabled = true;
   const video = { width: { ideal: 1920 }, height: { ideal: 1080 } };
   if (deviceId) video.deviceId = { exact: deviceId };
+  else video.facingMode = { ideal: 'environment' };     // phones: the rear camera; laptops ignore it
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
     if (seq !== state.cam.seq || current !== 'camera') { stream.getTracks().forEach((t) => t.stop()); return; }
@@ -587,7 +613,9 @@ async function startStream(deviceId) {
 
 function camError(e) {
   const msgs = {
-    NotAllowedError: ['Camera access is off', 'Allow it for this window: in macOS System Settings › Privacy & Security › Camera, turn on Google Chrome, then try again.'],
+    NotAllowedError: ['Camera access is off', native()
+      ? "Turn on Seamline in the computer's privacy settings for the camera, then try again."
+      : "Allow the camera for this page in the browser, and for the browser in the device's privacy settings, then try again."],
     NotFoundError: ['No camera found', 'Connect a camera, or bring an iPhone close to use it as a Continuity Camera, then try again.'],
     NotReadableError: ['The camera is busy', 'Another app is using it. Close that app, then try again.'],
     OverconstrainedError: ['That camera is not available', 'Pick another camera from the list, or try again.'],
@@ -716,6 +744,10 @@ function wire() {
     if (native()?.pick_folder) pickFolderNative();
     else folderInput.click();
   });
+  if (touch.matches) {
+    $('#btn-browse').textContent = 'Choose photos';
+    $('#camera-sub').textContent = 'Uses the rear camera';
+  }
   const dz = $('#dropzone');
   dz.addEventListener('click', () => fileInput.click());   // mouse convenience; keyboard uses the two buttons
 

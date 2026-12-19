@@ -51,7 +51,7 @@
           </div>
         </div>
         <ol class="strip" id="strip" aria-label="Photos, left to right. Drag or use the arrow keys to reorder."></ol>
-        <p class="tray-note">Order matters: left to right, as you turned.</p>
+        <p class="tray-note">Order matters: left to right, as you turned.<span class="touch-only"> Hold a photo, then drag to move it.</span></p>
       </div>
 
       <div class="add" id="add">
@@ -61,7 +61,7 @@
           <span class="card c3"><svg viewBox="0 0 24 24"><circle cx="16.5" cy="8" r="2.2"/><path d="m2 20 7-7.5 5 5 3-3 5 5.5"/></svg></span>
         </div>
         <p class="drop-title" id="drop-title">Drag and drop photos here</p>
-        <p class="drop-sub">or <button type="button" class="link" id="btn-browse">browse files</button> · <button type="button" class="link" id="btn-folder">choose a folder</button></p>
+        <p class="drop-sub"><span class="mouse-only">or </span><button type="button" class="link" id="btn-browse">browse files</button><span class="mouse-only"> · <button type="button" class="link" id="btn-folder">choose a folder</button></span></p>
         <p class="drop-hint" id="drop-hint">JPG, PNG, BMP, TIFF or WebP</p>
         <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp,image/jpeg,image/png,image/bmp,image/tiff,image/webp" hidden>
         <input type="file" id="folder-input" webkitdirectory multiple hidden>
@@ -71,7 +71,7 @@
 
       <button class="btn btn-tile" id="btn-camera" type="button">
         <span class="tile-icon"><svg class="ic"><use href="#i-camera"/></svg></span>
-        <span class="tile-text"><span class="tile-title" id="camera-title">Take photos with camera</span><span class="tile-sub">Laptop camera, or an iPhone as a Continuity Camera</span></span>
+        <span class="tile-text"><span class="tile-title" id="camera-title">Take photos with camera</span><span class="tile-sub" id="camera-sub">Laptop camera, or an iPhone as a Continuity Camera</span></span>
       </button>
       </div>
 
@@ -92,11 +92,10 @@
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
             <span class="switch-text"><span class="switch-title">Wide turn</span><span class="field-help">Cylinder projection, for turns well past 90°</span></span>
           </label>
-          <label class="fov" id="fov-wrap" hidden>
-            <span>Field of view</span>
-            <span class="fov-input"><input type="number" id="fov" min="20" max="120" step="0.1" value="65" inputmode="decimal"><span>°</span></span>
-            <span class="field-help" id="fov-src" hidden>from the photo info</span>
-          </label>
+          <div class="fov" id="fov-wrap" hidden>
+            <span class="fov-text"><label for="fov">Field of view</label><span class="field-help" id="fov-src"></span></span>
+            <span class="fov-input"><input type="number" id="fov" min="20" max="120" step="0.1" value="65" inputmode="decimal" aria-describedby="fov-src"><span>°</span></span>
+          </div>
         </div>
       </div>
 
@@ -146,8 +145,12 @@
     <!-- 5. Result -->
     <section class="screen" id="screen-result">
       <div class="result-head">
-        <h2 class="title-2">Your panorama</h2>
+        <h2 class="title-2" id="result-title" aria-describedby="rough">Your panorama</h2>
         <p class="facts" id="facts"></p>
+      </div>
+      <div class="notice" id="rough" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div><p class="notice-title" id="rough-title"></p><p class="notice-text" id="rough-text"></p></div>
       </div>
       <figure class="frame"><img id="pano" alt="Stitched panorama"></figure>
       <div class="actions">

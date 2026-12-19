@@ -59,7 +59,7 @@ def test_job_done_returns_pano_and_info(ws, tmp_path, chain_jpgs):
     assert pano[:3] == b'\xff\xd8\xff'
     img = cv2.imdecode(np.frombuffer(pano, np.uint8), cv2.IMREAD_COLOR)
     assert r['info'] == {'photos': 3, 'width': img.shape[1], 'height': img.shape[0], 'blend': 'seam', 'fov': None,
-                         'approximate': 0}
+                         'approximate': []}
 
 
 def test_job_failure_names_the_photos_not_the_stored_paths(ws, tmp_path, monkeypatch):
