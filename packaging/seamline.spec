@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(SPECPATH).parent
 CODE = ROOT / 'code'
 HERE = Path(SPECPATH)
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 a = Analysis([str(CODE / 'desktop.py')], pathex=[str(CODE)], datas=[(str(CODE / 'gui'), 'gui')],
              hiddenimports=['stitch'], excludes=['tkinter', 'pytest', 'IPython', 'pygame'])
