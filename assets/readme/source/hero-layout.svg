@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Seamline</title>
+  <desc id="desc">Seamline turns overlapping photos into one panorama. Two outlined photo frames overlap on a stitched view of a rocky coast.</desc>
+  <defs>
+    <!-- the panorama (results/cli_sea_pano.jpg) shows through this window -->
+    <mask id="window"><rect width="1200" height="430" fill="#fff"/><polygon points="464.0,61.8 885.9,61.8 885.9,378.0 464.0,378.0" fill="#000"/><polygon points="693.4,38.1 1142.6,78.2 1094.1,390.7 685.6,350.7" fill="#000"/></mask>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="#F6F3EF" mask="url(#window)"/>
+
+  <g id="title-block" transform="translate(56 0)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <g id="icon-tiles" transform="translate(-5 84) scale(2.6)"><rect x="2" y="9" width="14" height="14" rx="3" fill="#e3a27a"/><rect x="9" y="7" width="14" height="18" rx="3" fill="#d4733f"/><rect x="16" y="9" width="14" height="14" rx="3" fill="#a64012"/></g>
+    <text x="-4" y="238" font-size="80" font-weight="700" letter-spacing="-2" fill="#1C1916">Seamline</text>
+    <text x="0" y="286" font-size="28" fill="#1C1916">Turn overlapping photos</text>
+    <text x="0" y="322" font-size="28" fill="#1C1916">into one panorama.</text>
+    <text x="0" y="368" font-size="20" fill="#5C5752">Browser · macOS · Windows</text>
+  </g>
+
+  <g id="photo-frames" fill="none" stroke-width="4" stroke-linejoin="round">
+    <polygon points="464.0,61.8 885.9,61.8 885.9,378.0 464.0,378.0" stroke="#F6F3EF"/>
+    <polygon points="693.4,38.1 1142.6,78.2 1094.1,390.7 685.6,350.7" stroke="#BF4A02"/>
+  </g>
+  <g id="frame-labels" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" font-weight="600">
+    <text x="464" y="53" fill="#5C5752">Photo 1</text>
+    <text x="1144" y="58" text-anchor="end" fill="#A43E0F">Photo 2</text>
+  </g>
+</svg>
