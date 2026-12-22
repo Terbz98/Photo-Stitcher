@@ -162,8 +162,13 @@ Convention: points are (x, y); `H_ab` maps image b coordinates into image a coor
 
 </details>
 
+## Real photos
+
+Tested on two handheld phone sets of one room (3 and 5 photos, 39-47° between shots; the photos are not in this repo).
+With Wide turn on, both sets stitch with every photo, in 0.8 s and 2.0 s on an Apple M5. With Wide turn off, neither does.
+
 ## Not done yet
 
-- Real photo sets and every number on them.
+- More real photo sets: outdoors, little texture, moving people.
 - `capture.py` with a real camera (by hand).
 - Cross-model review.
